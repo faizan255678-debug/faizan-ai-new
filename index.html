@@ -1,563 +1,179 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Faizan AI Pro</title>
-  <style>
-    :root {
-      --bg: #06090e;
-      --panel: #0d131c;
-      --panel-2: #131c28;
-      --border: #1e2c3d;
-      --text: #eef2f6;
-      --muted: #8b9bb4;
-      --green: #00f5a0;
-      --cyan: #00d9ff;
-      --purple: #a78bfa;
-      --amber: #fbbf24;
-      --red: #ff4d6d;
-      --user-bg: #102a3c;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    /* Header */
-    header {
-      background: rgba(13, 19, 28, 0.96);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 20;
-    }
-
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-    }
-    .brand h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.3px; }
-    .badge {
-      font-size: 0.66rem; font-weight: 700; color: var(--green);
-      background: rgba(0,245,160,0.1);
-      border: 1px solid rgba(0,245,160,0.35);
-      padding: 2px 7px; border-radius: 12px;
-    }
-
-    .hdr-btns { display: flex; gap: 6px; }
-    .icon-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .icon-btn.active { border-color: var(--green); color: var(--green); }
-
-    /* Simple Dashboard Quick Chips */
-    .dash-bar {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 9px 12px;
-      background: #090e15;
-      border-bottom: 1px solid var(--border);
-      scrollbar-width: none;
-    }
-    .dash-bar::-webkit-scrollbar { display: none; }
-
-    .chip {
-      white-space: nowrap;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--cyan);
-      padding: 6px 12px;
-      border-radius: 16px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip.green { color: var(--green); }
-    .chip.purple { color: var(--purple); }
-    .chip.amber { color: var(--amber); }
-
-    /* Chat Area */
-    #chat {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      scroll-behavior: smooth;
-    }
-
-    .msg {
-      max-width: 92%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 0.94rem;
-      line-height: 1.55;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: var(--user-bg);
-      border: 1px solid rgba(0,217,255,0.3);
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg.bot {
-      align-self: flex-start;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--green);
-      border-bottom-left-radius: 4px;
-    }
-
-    .bot-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 5px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--green);
-      gap: 10px;
-    }
-    .model-tag { color: var(--muted); font-weight: 500; font-size: 0.68rem; }
-
-    .msg-body p { margin-bottom: 6px; }
-    .msg-body p:last-child { margin-bottom: 0; }
-    .msg-body strong { color: #fff; }
-    .msg-body .hl-num { color: var(--amber); font-weight: 600; }
-
-    /* Color-Coded Code Block */
-    .code-box {
-      margin: 8px 0;
-      background: #04070b;
-      border: 1px solid #24364d;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    .code-hdr {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 10px;
-      background: #0e1724;
-      border-bottom: 1px solid #1e2c3d;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--cyan);
-    }
-    .copy-btn {
-      background: rgba(0,245,160,0.12);
-      border: 1px solid rgba(0,245,160,0.4);
-      color: var(--green);
-      padding: 2px 8px;
-      border-radius: 5px;
-      font-size: 0.68rem;
-      cursor: pointer;
-    }
-    .code-box pre {
-      padding: 10px;
-      overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
-      line-height: 1.45;
-      color: #dbeafe;
-    }
-    .tok-kw { color: #c084fc; font-weight: 600; }
-    .tok-str { color: #34d399; }
-    .tok-com { color: #64748b; font-style: italic; }
-
-    .msg-actions {
-      display: flex;
-      gap: 7px;
-      margin-top: 8px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
-    .act-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    /* Footer Input Bar */
-    footer {
-      background: rgba(13, 19, 28, 0.98);
-      border-top: 1px solid var(--border);
-      padding: 9px 10px 11px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .round-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0;
-    }
-    .round-btn.listening {
-      border-color: var(--red);
-      background: rgba(255,77,109,0.2);
-      color: var(--red);
-      animation: pulse 1s infinite;
-    }
-    @keyframes pulse { 50% { opacity: 0.5; } }
-
-    #prompt {
-      flex: 1;
-      background: #06090e;
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 11px 14px;
-      border-radius: 22px;
-      font-size: 0.94rem;
-      outline: none;
-    }
-    #prompt:focus { border-color: var(--green); }
-
-    #sendBtn {
-      background: linear-gradient(135deg, var(--green), var(--cyan));
-      border: none;
-      color: #03100a;
-      font-weight: 800;
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Modal */
-    .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.82);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal {
-      background: var(--panel);
-      border: 1px solid var(--green);
-      width: 100%;
-      max-width: 390px;
-      padding: 18px;
-      border-radius: 14px;
-    }
-    .modal h3 { color: var(--green); margin-bottom: 12px; font-size: 1.05rem; }
-    .modal label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
-    .modal input {
-      width: 100%; padding: 11px;
-      background: #06090e;
-      border: 1px solid var(--border);
-      color: #fff; border-radius: 8px;
-      margin-bottom: 14px; font-size: 0.9rem;
-    }
-    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; }
-    .btn-save {
-      background: var(--green); color: #03100a; border: none;
-      padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer;
-    }
-    .btn-close {
-      background: var(--panel-2); color: #fff; border: 1px solid var(--border);
-      padding: 9px 14px; border-radius: 8px; cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FAIZAN_AI // TERMINAL</title>
+<style>
+:root{--bg:#020604;--pnl:#05100a;--b:#00ff88;--c:#00e5ff;--p:#d946ef;--a:#facc15;--r:#ff3366;--t:#d1fae5;--m:#4ade8099}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--t);font-family:'Courier New',monospace;height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative}
+#mx{position:fixed;inset:0;z-index:0;opacity:.14;pointer-events:none}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,136,.03) 3px)}
+header,footer,.bar,#chat,.mb{position:relative;z-index:5}
+header{background:#030c07ee;border-bottom:1px solid var(--b);padding:9px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 0 14px #00ff8833}
+.br{display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 10px var(--b);animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.25}}
+h1{font-size:.95rem;color:var(--b);text-shadow:0 0 8px #00ff8888;letter-spacing:1px}
+.bdg{font-size:.64rem;padding:2px 6px;border:1px solid var(--c);color:var(--c);border-radius:4px;background:#00e5ff14}
+.hb{display:flex;gap:5px}
+.ib{background:#07170e;border:1px solid #00ff8855;color:var(--b);padding:5px 8px;border-radius:4px;font-size:.74rem;font-family:inherit;cursor:pointer}
+.ib.on{background:#00ff8822;border-color:var(--b)}
+.bar{display:flex;gap:6px;overflow-x:auto;padding:7px 10px;background:#030a06ee;border-bottom:1px solid #00ff8844;scrollbar-width:none}.bar::-webkit-scrollbar{display:none}
+.ch{white-space:nowrap;background:#06140c;border:1px solid #00ff8855;color:var(--b);padding:5px 10px;border-radius:4px;font-size:.72rem;font-family:inherit;cursor:pointer}
+.ch.c{color:var(--c);border-color:#00e5ff55}.ch.p{color:var(--p);border-color:#d946ef55}.ch.a{color:var(--a);border-color:#facc1555}
+#chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.ms{max-width:94%;padding:10px 12px;border-radius:4px;font-size:.86rem;line-height:1.5;word-wrap:break-word;overflow-wrap:break-word}
+.ms.u{align-self:flex-end;background:#042029ee;border:1px solid var(--c);color:#e0faff;box-shadow:0 0 8px #00e5ff22}
+.ms.u::before{content:"> USER: ";color:var(--c);font-weight:700;font-size:.75rem}
+.ms.b{align-self:flex-start;background:#04110aee;border:1px solid #00ff8866;border-left:3px solid var(--b);box-shadow:0 0 10px #00ff881a}
+.bt{display:flex;justify-content:space-between;gap:10px;font-size:.68rem;color:var(--b);margin-bottom:4px;border-bottom:1px dashed #00ff8833;padding-bottom:3px}
+.mt{color:var(--a)}
+.md p{margin-bottom:5px}.md strong{color:#fff;text-shadow:0 0 5px #00ff8855}
+.cb{margin:7px 0;background:#010402;border:1px solid #00ff8877;border-radius:4px;overflow:hidden}
+.cdh{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:#071a10;border-bottom:1px solid #00ff8844;font-size:.68rem;color:var(--c)}
+.cpb{background:#00ff8818;border:1px solid var(--b);color:var(--b);padding:2px 7px;border-radius:3px;font-size:.66rem;font-family:inherit;cursor:pointer}
+pre{padding:8px;overflow-x:auto;font-size:.78rem;line-height:1.4;color:#a7f3d0}
+.k{color:#e879f9;font-weight:700}.s{color:#00ff88}.cm{color:#4b6b59;font-style:italic}
+.ac{display:flex;gap:6px;margin-top:7px;padding-top:5px;border-top:1px dashed #00ff8828}
+.ab{background:transparent;border:1px solid #00ff8844;color:var(--m);font-size:.68rem;padding:2px 7px;border-radius:3px;font-family:inherit;cursor:pointer}
+footer{background:#030c07f5;border-top:1px solid var(--b);padding:8px;display:flex;align-items:center;gap:6px}
+.rb{background:#07170e;border:1px solid var(--b);color:var(--b);width:40px;height:40px;border-radius:4px;font-size:1.05rem;cursor:pointer;flex-shrink:0}
+.rb.ls{border-color:var(--r);color:var(--r);background:#ff336622;animation:bl .8s infinite}
+#pr{flex:1;background:#010503;border:1px solid #00ff8877;color:var(--b);padding:10px 11px;border-radius:4px;font-size:.88rem;font-family:inherit;outline:none}
+#pr:focus{border-color:var(--b);box-shadow:0 0 8px #00ff8844}#pr::placeholder{color:#4ade8066}
+#sd{background:var(--b);border:none;color:#021008;font-weight:900;width:42px;height:40px;border-radius:4px;font-size:1rem;cursor:pointer;flex-shrink:0}
+.mb{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mdm{background:#04110a;border:1px solid var(--b);box-shadow:0 0 20px #00ff8844;width:100%;max-width:380px;padding:16px;border-radius:4px}
+.mdm h3{color:var(--b);margin-bottom:10px;font-size:.95rem}.mdm label{font-size:.76rem;color:var(--c);display:block;margin-bottom:5px}
+.mdm input{width:100%;padding:10px;background:#010503;border:1px solid #00ff8877;color:var(--b);border-radius:4px;margin-bottom:12px;font-family:inherit}
+.mbs{display:flex;justify-content:flex-end;gap:8px}
+</style>
 </head>
 <body>
-
-  <header>
-    <div class="brand">
-      <span class="dot"></span>
-      <h1>Faizan AI</h1>
-      <span class="badge" id="modelBadge">AUTO</span>
-    </div>
-    <div class="hdr-btns">
-      <button class="icon-btn active" id="voiceToggle" type="button" title="Auto Voice Reply">🔊 ON</button>
-      <button class="icon-btn" id="clearBtn" type="button" title="Clear Chat">🗑️</button>
-      <button class="icon-btn" id="keyBtn" type="button">⚙️ Key</button>
-    </div>
-  </header>
-
-  <div class="dash-bar">
-    <button class="chip green" type="button" data-q="NEET Biology Cell chapter se 5 VVI MCQ Hindi mein answer ke saath do">NEET 5 MCQ</button>
-    <button class="chip" type="button" data-q="Ek fast modern neon login page ka single-file HTML CSS code do">Neon Login HTML</button>
-    <button class="chip purple" type="button" data-q="Mera ye topic short aur fast Hindi mein analyze karke samjhao">Fast Analysis</button>
-    <button class="chip amber" type="button" data-q="Ek mast Hindi motivational shayari likho">Hindi Shayari</button>
+<canvas id="mx"></canvas><div class="scan"></div>
+<header>
+  <div class="br"><span class="dot"></span><h1>FAIZAN_AI//v3</h1><span class="bdg" id="bdg">FAST</span></div>
+  <div class="hb">
+    <button class="ib on" id="vt">🔊ON</button>
+    <button class="ib" id="cl">CLR</button>
+    <button class="ib" id="kb">KEY</button>
   </div>
+</header>
+<div class="bar">
+  <button class="ch" data-q="NEET Biology se 5 VVI MCQ Hindi mein answer ke saath do">/mcq</button>
+  <button class="ch c" data-q="Ek hacker neon login page ka single-file HTML CSS code do">/code</button>
+  <button class="ch p" data-q="Short aur ultra fast point-wise analysis Hindi mein do">/analyze</button>
+  <button class="ch a" data-q="Ek dhamakedar attitude Hindi shayari likho">/shayari</button>
+</div>
+<div id="chat"></div>
+<footer>
+  <button class="rb" id="mic">🎤</button>
+  <input id="pr" placeholder="root@faizan:~$ enter command..." autocomplete="off">
+  <button id="sd">➤</button>
+</footer>
+<div class="mb" id="km"><div class="mdm">
+  <h3>// GEMINI_API_KEY</h3>
+  <label>Paste API key (local device storage only):</label>
+  <input type="password" id="ki" placeholder="AIzaSy...">
+  <div class="mbs"><button class="ib" id="cm">CLOSE</button><button class="ib on" id="sv">SAVE</button></div>
+</div></div>
+<script>
+(()=>{
+const cv=document.getElementById('mx'),cx=cv.getContext('2d');
+let W,H,cols,drops;
+const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.floor(W/14);drops=Array(cols).fill(1)};
+rs();addEventListener('resize',rs);
+setInterval(()=>{
+  cx.fillStyle='rgba(2,6,4,.09)';cx.fillRect(0,0,W,H);
+  cx.fillStyle='#00ff88';cx.font='13px monospace';
+  for(let i=0;i<drops.length;i++){
+    const ch=Math.random()>.5?'1':'0';
+    cx.fillText(ch,i*14,drops[i]*14);
+    if(drops[i]*14>H&&Math.random()>.975)drops[i]=0;
+    drops[i]++;
+  }
+},55);
 
-  <div id="chat"></div>
+const M=["gemini-2.0-flash-lite","gemini-2.0-flash","gemini-2.5-flash-lite","gemini-2.5-flash"];
+const $=id=>document.getElementById(id),chat=$('chat'),pr=$('pr'),bdg=$('bdg'),mic=$('mic'),vt=$('vt'),km=$('km'),ki=$('ki');
+let av=1,hist=[];try{hist=JSON.parse(localStorage.getItem('f_chat_v3')||'[]')}catch(e){}
+const gk=()=>localStorage.getItem('f_key')||localStorage.getItem('faizan_gemini_key')||'';
+ki.value=gk();
 
-  <footer>
-    <button class="round-btn" id="micBtn" type="button" title="Voice Chat">🎤</button>
-    <input type="text" id="prompt" placeholder="Likho ya mic dabakar bolo..." autocomplete="off" />
-    <button id="sendBtn" type="button">➤</button>
-  </footer>
+const hl=c=>c.replace(/(\/\/.*$)/gm,'<span class="cm">$1</span>').replace(/(&quot;.*?&quot;|&#39;.*?&#39;|"[^"]*"|'[^']*')/g,'<span class="s">$1</span>').replace(/\b(const|let|var|function|return|if|else|for|async|await|try|catch|class)\b/g,'<span class="k">$1</span>');
+const fmt=t=>{
+  const s=String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').split(/```(\w+)?\n([\s\S]*?)```/g);
+  let h='';for(let i=0;i<s.length;i+=3){
+    const x=(s[i]||'').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+    if(x.trim())h+='<p>'+x+'</p>';
+    if(i+2<s.length){const id='c'+Math.random().toString(36).slice(2,8);h+=`<div class="cb"><div class="cdh"><span>${(s[i+1]||'CODE').toUpperCase()}</span><button class="cpb" data-i="${id}">COPY</button></div><pre id="${id}">${hl(s[i+2]||'')}</pre></div>`}
+  }return h;
+};
+const spk=t=>{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/```[\s\S]*?```/g,'code block').replace(/\*/g,''));u.lang='hi-IN';u.rate=1.08;speechSynthesis.speak(u)};
+const add=(t,r,mt,sv)=>{
+  const d=document.createElement('div');d.className='ms '+r;
+  if(r==='b'){
+    d.innerHTML=`<div class="bt"><span>[FAIZAN_AI]</span><span class="mt">${mt||''}</span></div><div class="md">${fmt(t)}</div><div class="ac"><button class="ab sp">🔊SPEAK</button><button class="ab cp">COPY</button></div>`;
+    d.querySelector('.sp').onclick=()=>spk(t);
+    d.querySelector('.cp').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(t);e.target.textContent='OK!';setTimeout(()=>e.target.textContent='COPY',900)};
+    d.querySelectorAll('.cpb').forEach(b=>b.onclick=()=>{const el=$(b.dataset.i);if(el&&navigator.clipboard)navigator.clipboard.writeText(el.innerText);b.textContent='DONE';setTimeout(()=>b.textContent='COPY',900)});
+  }else d.textContent=t;
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+  if(sv){hist.push({t,r,mt:mt||''});if(hist.length>30)hist.shift();try{localStorage.setItem('f_chat_v3',JSON.stringify(hist))}catch(e){}}
+  return d;
+};
 
-  <div class="modal-bg" id="keyModal">
-    <div class="modal">
-      <h3>⚙️ Gemini API Key</h3>
-      <label for="apiKeyInput">Apni Gemini API Key yahan paste karo:</label>
-      <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
-      <div class="modal-btns">
-        <button class="btn-close" id="closeModal" type="button">Band</button>
-        <button class="btn-save" id="saveKey" type="button">Save</button>
-      </div>
-    </div>
-  </div>
+if(hist.length)hist.forEach(m=>add(m.t,m.r,m.mt,0));
+else{add('SYSTEM ONLINE. Matrix core, ultra-fast model lock, syntax highlight & voice link active.','b','READY',0);if(!gk())add('Upar **KEY** par tap karke apni Gemini API key save karo.','b','AUTH',0)}
 
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const ALL_MODELS = [
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-lite",
-        "gemini-3.5-flash",
-        "gemini-3.8-flash",
-        "gemini-2.0-flash",
-        "gemini-2.0-flash-lite",
-        "gemini-2.5-pro"
-      ];
+vt.onclick=()=>{av=!av;vt.textContent=av?'🔊ON':'🔇OFF';vt.classList.toggle('on',!!av);if(!av&&'speechSynthesis'in window)speechSynthesis.cancel()};
+$('kb').onclick=()=>km.style.display='flex';
+$('cm').onclick=()=>km.style.display='none';
+$('sv').onclick=()=>{localStorage.setItem('f_key',ki.value.trim());km.style.display='none';add('KEY SAVED & LOCKED.','b','OK',0)};
+$('cl').onclick=()=>{hist=[];localStorage.removeItem('f_chat_v3');chat.innerHTML='';add('TERMINAL CLEARED.','b','RESET',0)};
+document.querySelectorAll('.ch').forEach(c=>c.onclick=()=>{pr.value=c.dataset.q;send()});
 
-      const chatEl = document.getElementById("chat");
-      const promptEl = document.getElementById("prompt");
-      const sendBtn = document.getElementById("sendBtn");
-      const modelBadge = document.getElementById("modelBadge");
-      const micBtn = document.getElementById("micBtn");
-      const voiceToggle = document.getElementById("voiceToggle");
-      const keyModal = document.getElementById("keyModal");
-      const apiKeyInput = document.getElementById("apiKeyInput");
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  const rec=new SR();rec.lang='hi-IN';rec.interimResults=false;
+  mic.onclick=()=>{mic.classList.add('ls');try{rec.start()}catch(e){mic.classList.remove('ls')}};
+  rec.onresult=e=>{pr.value=e.results[0][0].transcript;mic.classList.remove('ls');send()};
+  rec.onerror=rec.onend=()=>mic.classList.remove('ls');
+}else mic.style.display='none';
 
-      let autoVoice = true;
-      let history = [];
-      try { history = JSON.parse(localStorage.getItem("f_chat_v2") || "[]"); } catch (e) {}
-
-      function getKey() {
-        return localStorage.getItem("f_key") || localStorage.getItem("faizan_gemini_key") || "";
-      }
-      apiKeyInput.value = getKey();
-
-      function highlightCode(code) {
-        return code
-          .replace(/(\/\/.*$)/gm, '<span class="tok-com">$1</span>')
-          .replace(/(&quot;.*?&quot;|&#39;.*?&#39;|"[^"]*"|'[^']*')/g, '<span class="tok-str">$1</span>')
-          .replace(/\b(const|let|var|function|return|if|else|for|async|await|try|catch|class|import|export)\b/g, '<span class="tok-kw">$1</span>');
-      }
-
-      function formatText(text) {
-        const safe = String(text || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
-
-        const parts = safe.split(/```(\w+)?\n([\s\S]*?)```/g);
-        let html = "";
-        for (let i = 0; i < parts.length; i += 3) {
-          let t = (parts[i] || "")
-            .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-            .replace(/\n/g, "<br>");
-          if (t.trim()) html += "<p>" + t + "</p>";
-          if (i + 2 < parts.length) {
-            const lang = (parts[i + 1] || "code").toUpperCase();
-            const rawCode = parts[i + 2] || "";
-            const cid = "c_" + Math.random().toString(36).slice(2, 9);
-            html += '<div class="code-box"><div class="code-hdr"><span>' + lang + '</span><button class="copy-btn" type="button" data-cid="' + cid + '">Copy</button></div><pre id="' + cid + '">' + highlightCode(rawCode) + '</pre></div>';
-          }
-        }
-        return html;
-      }
-
-      function speak(text) {
-        if (!("speechSynthesis" in window)) return;
-        speechSynthesis.cancel();
-        const clean = String(text).replace(/```[\s\S]*?```/g, "code block").replace(/\*/g, "");
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = "hi-IN";
-        u.rate = 1.05;
-        speechSynthesis.speak(u);
-      }
-
-      function addMsg(text, role, meta, save) {
-        const d = document.createElement("div");
-        d.className = "msg " + role;
-
-        if (role === "bot") {
-          d.innerHTML = '<div class="bot-top"><span>Faizan AI</span><span class="model-tag">' + (meta || "") + '</span></div><div class="msg-body">' + formatText(text) + '</div><div class="msg-actions"><button class="act-btn sp" type="button">🔊 Suno</button><button class="act-btn cp" type="button">📋 Copy</button></div>';
-          d.querySelector(".sp").addEventListener("click", function () { speak(text); });
-          d.querySelector(".cp").addEventListener("click", function (e) {
-            if (navigator.clipboard) navigator.clipboard.writeText(text);
-            e.target.textContent = "✅ OK";
-            setTimeout(function () { e.target.textContent = "📋 Copy"; }, 1000);
-          });
-          d.querySelectorAll(".copy-btn").forEach(function (b) {
-            b.addEventListener("click", function () {
-              const el = document.getElementById(b.getAttribute("data-cid"));
-              if (el && navigator.clipboard) navigator.clipboard.writeText(el.innerText);
-              b.textContent = "Copied!";
-              setTimeout(function () { b.textContent = "Copy"; }, 1000);
-            });
-          });
-        } else {
-          d.textContent = text;
-        }
-
-        chatEl.appendChild(d);
-        chatEl.scrollTop = chatEl.scrollHeight;
-
-        if (save) {
-          history.push({ text: text, role: role, meta: meta || "" });
-          if (history.length > 30) history.shift();
-          try { localStorage.setItem("f_chat_v2", JSON.stringify(history)); } catch (e) {}
-        }
-        return d;
-      }
-
-      if (history.length) {
-        history.forEach(function (m) { addMsg(m.text, m.role, m.meta, false); });
-      } else {
-        addMsg("Faizan AI Pro ready hai! Auto-model switcher, fast analysis, color coding aur live voice chat sab on hai.", "bot", "ONLINE", false);
-        if (!getKey()) addMsg("Pehle upar **⚙️ Key** mein apni Gemini API Key save kar lo.", "bot", "SETUP", false);
-      }
-
-      voiceToggle.addEventListener("click", function () {
-        autoVoice = !autoVoice;
-        voiceToggle.textContent = autoVoice ? "🔊 ON" : "🔇 OFF";
-        voiceToggle.classList.toggle("active", autoVoice);
-        if (!autoVoice && "speechSynthesis" in window) speechSynthesis.cancel();
-      });
-
-      document.getElementById("keyBtn").addEventListener("click", function () { keyModal.style.display = "flex"; });
-      document.getElementById("closeModal").addEventListener("click", function () { keyModal.style.display = "none"; });
-      document.getElementById("saveKey").addEventListener("click", function () {
-        localStorage.setItem("f_key", apiKeyInput.value.trim());
-        keyModal.style.display = "none";
-        addMsg("✅ API Key save ho gayi!", "bot", "SAVED", false);
-      });
-
-      document.getElementById("clearBtn").addEventListener("click", function () {
-        history = [];
-        localStorage.removeItem("f_chat_v2");
-        chatEl.innerHTML = "";
-        addMsg("Chat clear ho gayi. Naya sawaal puchho!", "bot", "READY", false);
-      });
-
-      document.querySelectorAll(".chip").forEach(function (c) {
-        c.addEventListener("click", function () {
-          promptEl.value = c.getAttribute("data-q") || "";
-          sendMsg();
-        });
-      });
-
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SR) {
-        const rec = new SR();
-        rec.lang = "hi-IN";
-        rec.interimResults = false;
-        micBtn.addEventListener("click", function () {
-          micBtn.classList.add("listening");
-          try { rec.start(); } catch (e) { micBtn.classList.remove("listening"); }
-        });
-        rec.onresult = function (e) {
-          promptEl.value = e.results[0][0].transcript;
-          micBtn.classList.remove("listening");
-          sendMsg();
-        };
-        rec.onerror = function () { micBtn.classList.remove("listening"); };
-        rec.onend = function () { micBtn.classList.remove("listening"); };
-      } else {
-        micBtn.style.display = "none";
-      }
-
-      async function sendMsg() {
-        const text = promptEl.value.trim();
-        if (!text) return;
-        const key = getKey();
-        if (!key) { keyModal.style.display = "flex"; return; }
-
-        addMsg(text, "user", "", true);
-        promptEl.value = "";
-        const loader = addMsg("Analyzing fast...", "bot", "SWITCHING", false);
-
-        const lastGood = localStorage.getItem("f_last_model");
-        const order = lastGood
-          ? [lastGood].concat(ALL_MODELS.filter(function (m) { return m !== lastGood; }))
-          : ALL_MODELS;
-
-        let lastErr = "";
-        for (let i = 0; i < order.length; i++) {
-          const m = order[i];
-          modelBadge.textContent = m.replace("gemini-", "G").toUpperCase();
-          try {
-            const res = await fetch(
-              "https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent?key=" + encodeURIComponent(key),
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  systemInstruction: { parts: [{ text: "Fast, crisp, clear aur direct jawab do. Hindi/Hinglish mein friendly tone rakho." }] },
-                  contents: [{ parts: [{ text: text }] }]
-                })
-              }
-            );
-            const data = await res.json();
-            const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-            if (res.ok && reply) {
-              localStorage.setItem("f_last_model", m);
-              loader.remove();
-              addMsg(reply, "bot", m, true);
-              if (autoVoice) speak(reply);
-              return;
-            }
-            lastErr = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + res.status);
-          } catch (err) {
-            lastErr = err.message;
-          }
-        }
-
-        loader.remove();
-        modelBadge.textContent = "RETRY";
-        addMsg("⚠️ Abhi saare models busy hain. Error: " + lastErr, "bot", "ERR", false);
-      }
-
-      sendBtn.addEventListener("click", sendMsg);
-      promptEl.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") sendMsg();
-      });
+async function hit(m,txt,key){
+  const ac=new AbortController(),ti=setTimeout(()=>ac.abort(),4000);
+  try{
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`,{
+      method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({generationConfig:{temperature:.5,maxOutputTokens:512,thinkingConfig:{thinkingBudget:0}},systemInstruction:{parts:[{text:'Ultra fast, sharp, crisp Hindi/Hinglish reply do.'}]},contents:[{parts:[{text:txt}]}]})
     });
-  </script>
+    clearTimeout(ti);const j=await r.json();
+    const tx=j?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if(r.ok&&tx)return{ok:1,m,tx};
+    return{ok:0,e:j?.error?.message||'HTTP '+r.status};
+  }catch(e){clearTimeout(ti);return{ok:0,e:e.name==='AbortError'?'4s timeout':e.message}}
+}
+async function send(){
+  const txt=pr.value.trim();if(!txt)return;
+  const key=gk();if(!key){km.style.display='flex';return}
+  add(txt,'u','',1);pr.value='';
+  const ld=add('Executing fast route...','b','SCANNING',0),t0=performance.now();
+  const lm=localStorage.getItem('f_fast_model');
+  const ord=lm?[lm,...M.filter(x=>x!==lm)]:M;
+  let err='';
+  for(const m of ord){
+    bdg.textContent=m.replace('gemini-','').toUpperCase();
+    const o=await hit(m,txt,key);
+    if(o.ok){
+      localStorage.setItem('f_fast_model',m);
+      const sec=((performance.now()-t0)/1000).toFixed(1)+'s';
+      ld.remove();add(o.tx,'b',m+' • '+sec,1);if(av)spk(o.tx);return;
+    }err=o.e;
+  }
+  ld.remove();bdg.textContent='ERR';add('All nodes busy: '+err,'b','FAIL',0);
+}
+$('sd').onclick=send;pr.onkeydown=e=>{if(e.key==='Enter')send()};
+})();
+</script>
 </body>
 </html>
