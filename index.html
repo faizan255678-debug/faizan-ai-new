@@ -73,7 +73,7 @@ footer{padding:6px 12px 12px;background:var(--bg)}
     <div class="brand"><span class="grad">✦</span><span>Faizan AI</span></div>
   </div>
   <div style="display:flex;align-items:center;gap:6px">
-    <button class="mpill" id="mp">Auto Model</button>
+    <button class="mpill" id="mp">Faizan Pro</button>
     <button class="ib" id="kb" title="API Key">⚙️</button>
   </div>
 </header>
@@ -114,9 +114,8 @@ footer{padding:6px 12px 12px;background:var(--bg)}
 </div>
 
 <div class="mod" id="km"><div class="mc">
-  <h3>Settings &amp; API Key</h3>
-  <label style="font-size:.8rem;color:var(--mut)">Gemini API Key (saved on device):</label>
-  <input type="password" id="ki" placeholder="AIzaSy...">
+  <h3>Settings</h3>
+  
   <label style="font-size:.8rem;color:var(--mut)">AI Mode:</label>
   <select id="msel">
     <option value="fast">Fast Assistant (Hindi/Hinglish)</option>
@@ -126,7 +125,7 @@ footer{padding:6px 12px 12px;background:var(--bg)}
   </select>
   <div style="display:flex;justify-content:flex-end;gap:8px">
     <button class="cpb" id="cm">Cancel</button>
-    <button class="cpb rn" id="sv">Save &amp; Scan</button>
+    <button class="cpb rn" id="sv">Save</button>
   </div>
 </div></div>
 
@@ -141,7 +140,7 @@ const SYS={
 };
 let mode=localStorage.getItem('f_mode8')||'fast',av=1,lvOn=0,busyLv=0,imgB64='',imgMime='';
 msel.value=mode;
-const gk=()=>localStorage.getItem('f_key')||localStorage.getItem('faizan_gemini_key')||'';ki.value=gk();
+localStorage.removeItem('f_key');localStorage.removeItem('faizan_gemini_key');const gk=()=>'PY';
 
 let sessions=JSON.parse(localStorage.getItem('f_sess8')||'[]'),curId=localStorage.getItem('f_cur8')||'';
 const saveS=()=>{localStorage.setItem('f_sess8',JSON.stringify(sessions));localStorage.setItem('f_cur8',curId)};
@@ -238,13 +237,7 @@ $('mn').onclick=()=>{renderSL();sb.classList.add('show')};$('csb').onclick=()=>s
 $('nc').onclick=()=>{const s={id:'s'+Date.now(),title:'New chat',msgs:[]};sessions.unshift(s);curId=s.id;saveS();renderChat();sb.classList.remove('show')};
 $('kb').onclick=$('mp').onclick=$('setModeBtn').onclick=()=>{sb.classList.remove('show');km.classList.add('show')};
 $('cm').onclick=()=>km.classList.remove('show');$('cpv').onclick=()=>pv.classList.remove('show');
-$('sv').onclick=async()=>{
-  const k=ki.value.trim();localStorage.setItem('f_key',k);
-  mode=msel.value;localStorage.setItem('f_mode8',mode);
-  $('setModeBtn').textContent='🎭 Mode: '+mode.toUpperCase();
-  km.classList.remove('show');
-  if(k){mp.textContent='Scanning...';const ms=await discover(k);mp.textContent=ms[0]?ms[0].replace('gemini-',''):'Auto Model'}
-};
+$('sv').onclick=()=>{mode=msel.value;localStorage.setItem('f_mode8',mode);$('setModeBtn').textContent='🎭 Mode: '+mode.toUpperCase();km.classList.remove('show')};
 $('up').onclick=()=>$('fi').click();
 $('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{imgMime=f.type||'image/jpeg';imgB64=rd.result.split(',')[1];$('ip').src=rd.result;$('imgp').style.display='flex'};rd.readAsDataURL(f)};
 $('ix').onclick=()=>{imgB64='';$('fi').value='';$('imgp').style.display='none'};
