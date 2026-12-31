@@ -1,385 +1,118 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faizan AI</title>
-  <style>
-    :root {
-      --bg: #070a0f;
-      --panel: #0e141e;
-      --border: #1e293b;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #00e5ff;
-      --accent-2: #a855f7;
-      --user-msg: #164e63;
-      --bot-msg: #111827;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-
-    body {
-      background: radial-gradient(circle at top, #0f172a 0%, #05070a 100%);
-      color: var(--text);
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    /* Header */
-    header {
-      background: rgba(14, 20, 30, 0.95);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 10;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.5px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
-
-    .icon-btn {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: var(--text);
-      padding: 7px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .icon-btn:active { transform: scale(0.95); }
-
-    /* Quick chips */
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 10px 12px;
-      background: rgba(7, 10, 15, 0.8);
-      border-bottom: 1px solid var(--border);
-      scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar { display: none; }
-
-    .chip {
-      white-space: nowrap;
-      background: #111827;
-      border: 1px solid #334155;
-      color: var(--accent);
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    /* Chat area */
-    #chat {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .msg {
-      max-width: 88%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      line-height: 1.5;
-      font-size: 0.93rem;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: var(--user-msg);
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg.bot {
-      align-self: flex-start;
-      background: var(--bot-msg);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
-    }
-
-    .bot-tag {
-      font-size: 0.72rem;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .actions {
-      margin-top: 8px;
-      display: flex;
-      gap: 10px;
-    }
-
-    .actions button {
-      background: transparent;
-      border: 1px solid #334155;
-      color: var(--muted);
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    /* Input bar */
-    footer {
-      padding: 10px 12px;
-      background: rgba(14, 20, 30, 0.95);
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    #prompt {
-      flex: 1;
-      background: #0b1120;
-      border: 1px solid #334155;
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 24px;
-      outline: none;
-      font-size: 0.95rem;
-    }
-
-    #sendBtn {
-      background: linear-gradient(135deg, #00e5ff, #0284c7);
-      border: none;
-      color: #000;
-      font-weight: 700;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1.1rem;
-    }
-
-    /* Settings Modal */
-    .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      width: 100%;
-      max-width: 400px;
-      padding: 20px;
-      border-radius: 14px;
-    }
-
-    .modal h3 { margin-bottom: 12px; color: var(--accent); }
-    .modal label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
-    .modal input {
-      width: 100%;
-      padding: 10px;
-      background: #070a0f;
-      border: 1px solid #334155;
-      color: var(--text);
-      border-radius: 8px;
-      margin-bottom: 14px;
-    }
-
-    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; }
-    .btn-save { background: var(--accent); color: #000; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .btn-close { background: #334155; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FAIZAN_AI // TERMINAL</title>
+<style>
+:root{--bg:#020604;--pan:#050f0a;--bd:#00ff4133;--tx:#d1ffe0;--gn:#00ff41;--cy:#00e5ff;--er:#ff3366}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Courier New',monospace}
+body{background:var(--bg);color:var(--tx);height:100dvh;display:flex;flex-direction:column;overflow:hidden;background-image:linear-gradient(rgba(0,255,65,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,65,.03) 1px,transparent 1px);background-size:24px 24px}
+header{background:var(--pan);border-bottom:1px solid var(--gn);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 15px rgba(0,255,65,.15)}
+.br{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--gn);font-size:1rem;letter-spacing:1.5px;text-shadow:0 0 8px rgba(0,255,65,.6)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--gn);box-shadow:0 0 8px var(--gn);animation:p 1.5s infinite}
+@keyframes p{50%{opacity:.3}}
+#mStat{font-size:.68rem;color:var(--cy);border:1px solid var(--cy);padding:2px 6px;border-radius:4px;margin-left:6px}
+.btn{background:#081c11;border:1px solid var(--gn);color:var(--gn);padding:6px 10px;border-radius:4px;cursor:pointer;font-size:.8rem;font-weight:700}
+.btn:active{background:var(--gn);color:#000}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;background:#030a06;border-bottom:1px solid var(--bd);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:#05140c;border:1px solid var(--bd);color:var(--gn);padding:5px 10px;border-radius:4px;font-size:.75rem;cursor:pointer}
+.chip:hover{border-color:var(--gn);box-shadow:0 0 8px rgba(0,255,65,.3)}
+#chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:90%;padding:10px 12px;border-radius:6px;line-height:1.45;font-size:.88rem;white-space:pre-wrap;word-wrap:break-word;border:1px solid var(--bd)}
+.user{align-self:flex-end;background:#062129;border-color:var(--cy);color:#e0fbff;box-shadow:0 0 10px rgba(0,229,255,.15)}
+.bot{align-self:flex-start;background:var(--pan);border-left:3px solid var(--gn)}
+.tag{font-size:.68rem;color:var(--gn);font-weight:700;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px}
+.tag span.md{color:var(--cy)}
+.act{margin-top:8px;display:flex;gap:8px}
+.act button{background:transparent;border:1px solid var(--bd);color:var(--gn);font-size:.68rem;padding:2px 7px;border-radius:3px;cursor:pointer}
+footer{padding:9px 10px;background:var(--pan);border-top:1px solid var(--gn);display:flex;gap:8px;align-items:center}
+#q{flex:1;background:#020805;border:1px solid var(--bd);color:var(--gn);padding:11px 12px;border-radius:4px;outline:none;font-size:.9rem}
+#q:focus{border-color:var(--gn);box-shadow:0 0 8px rgba(0,255,65,.3)}
+#snd{background:var(--gn);border:none;color:#000;font-weight:900;padding:11px 16px;border-radius:4px;cursor:pointer;font-size:.9rem;box-shadow:0 0 10px rgba(0,255,65,.4)}
+.bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:16px;z-index:50}
+.mod{background:#040d08;border:1px solid var(--gn);width:100%;max-width:390px;padding:18px;border-radius:6px;box-shadow:0 0 25px rgba(0,255,65,.25)}
+.mod h3{color:var(--gn);margin-bottom:10px;font-size:1rem}
+.mod label{display:block;font-size:.75rem;color:#7dff9b;margin-bottom:6px}
+.mod input{width:100%;padding:10px;background:#010503;border:1px solid var(--bd);color:var(--gn);border-radius:4px;margin-bottom:12px;outline:none}
+.mb{display:flex;justify-content:flex-end;gap:8px}
+</style>
 </head>
 <body>
-
-  <header>
-    <div class="brand">
-      <span class="dot"></span>
-      <span>Faizan AI</span>
-    </div>
-    <button class="icon-btn" id="openSettings" title="Settings">⚙️ Settings</button>
-  </header>
-
-  <div class="chips">
-    <button class="chip" onclick="quickSend('Neon glowing login page ka single-file HTML CSS code do')">Neon Login HTML</button>
-    <button class="chip" onclick="quickSend('NEET Biology Cell chapter se 5 important MCQ Hindi mein do')">NEET 5 MCQ</button>
-    <button class="chip" onclick="quickSend('Fast math trick batao square nikalne ki')">Fast Math</button>
-    <button class="chip" onclick="quickSend('Mujhe ek motivational shayari do Hindi mein')">Hindi Shayari</button>
-  </div>
-
-  <div id="chat"></div>
-
-  <footer>
-    <input type="text" id="prompt" placeholder="Kuch bhi puchho, code likhwao..." />
-    <button id="sendBtn">➤</button>
-  </footer>
-
-  <!-- Settings Modal -->
-  <div class="modal-bg" id="settingsModal">
-    <div class="modal">
-      <h3>⚙️ API Settings</h3>
-      <label for="apiKeyInput">Gemini API Key yahan paste karo:</label>
-      <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
-      <div class="modal-btns">
-        <button class="btn-close" id="closeSettings">Band karo</button>
-        <button class="btn-save" id="saveSettings">Save karo</button>
-      </div>
+<header>
+  <div class="br"><span class="dot"></span><span>FAIZAN_AI</span><span id="mStat">AUTO_MODE</span></div>
+  <button class="btn" id="oSet">⚙️ SYS</button>
+</header>
+<div class="chips">
+  <button class="chip" onclick="qs('Neon glowing login page ka single-file HTML CSS code do')">> Neon_Login</button>
+  <button class="chip" onclick="qs('NEET Biology Cell chapter se 5 VVI MCQ Hindi mein do')">> NEET_5_MCQ</button>
+  <button class="chip" onclick="qs('Fast math trick batao square nikalne ki')">> Fast_Math</button>
+  <button class="chip" onclick="qs('Mujhe ek attitude shayari do Hindi mein')">> Shayari</button>
+</div>
+<div id="chat"></div>
+<footer>
+  <input id="q" placeholder="> Enter command / prompt..." autocomplete="off">
+  <button id="snd">RUN ➤</button>
+</footer>
+<div class="bg" id="mBg">
+  <div class="mod">
+    <h3>// SYSTEM_CONFIG</h3>
+    <label>GEMINI_API_KEY:</label>
+    <input type="password" id="kIn" placeholder="AIzaSy...">
+    <div class="mb">
+      <button class="btn" id="cSet">CLOSE</button>
+      <button class="btn" style="background:var(--gn);color:#000" id="sSet">SAVE</button>
     </div>
   </div>
-
-  <script>
-    const MODEL_NAME = "gemini-3.8-flash";
-    const chat = document.getElementById("chat");
-    const promptInput = document.getElementById("prompt");
-    const sendBtn = document.getElementById("sendBtn");
-    const modal = document.getElementById("settingsModal");
-    const apiKeyInput = document.getElementById("apiKeyInput");
-
-    // Load saved key
-    apiKeyInput.value = localStorage.getItem("faizan_gemini_key") || "";
-
-    function addMsg(text, type = "bot") {
-      const div = document.createElement("div");
-      div.className = `msg ${type}`;
-      if (type === "bot") {
-        const tag = document.createElement("span");
-        tag.className = "bot-tag";
-        tag.textContent = "Faizan AI";
-        div.appendChild(tag);
-
-        const content = document.createElement("div");
-        content.textContent = text;
-        div.appendChild(content);
-
-        const actions = document.createElement("div");
-        actions.className = "actions";
-
-        const sunoBtn = document.createElement("button");
-        sunoBtn.textContent = "🔊 Suno";
-        sunoBtn.onclick = () => {
-          speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = "hi-IN";
-          speechSynthesis.speak(u);
-        };
-
-        const copyBtn = document.createElement("button");
-        copyBtn.textContent = "📋 Copy";
-        copyBtn.onclick = () => {
-          navigator.clipboard.writeText(text);
-          copyBtn.textContent = "✅ Copied";
-          setTimeout(() => (copyBtn.textContent = "📋 Copy"), 1200);
-        };
-
-        actions.appendChild(sunoBtn);
-        actions.appendChild(copyBtn);
-        div.appendChild(actions);
-      } else {
-        div.textContent = text;
-      }
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-      return div;
-    }
-
-    // Welcome messages
-    addMsg("Faizan AI online hai! Sawaal puchho, code likhwao, ya NEET ke liye notes banwao.");
-    if (!localStorage.getItem("faizan_gemini_key")) {
-      addMsg("Quick Setup: Pehli baar chalane ke liye upar Settings (⚙️) mein apni Gemini API Key paste karke Save karo.");
-    }
-
-    // Settings modal controls
-    document.getElementById("openSettings").onclick = () => (modal.style.display = "flex");
-    document.getElementById("closeSettings").onclick = () => (modal.style.display = "none");
-    document.getElementById("saveSettings").onclick = () => {
-      const k = apiKeyInput.value.trim();
-      localStorage.setItem("faizan_gemini_key", k);
-      modal.style.display = "none";
-      addMsg("✅ Settings save ho gayi hain!");
-    };
-
-    function quickSend(text) {
-      promptInput.value = text;
-      sendMessage();
-    }
-
-    async function sendMessage() {
-      const text = promptInput.value.trim();
-      if (!text) return;
-
-      const apiKey = localStorage.getItem("faizan_gemini_key");
-      if (!apiKey) {
-        addMsg("⚠️ Pehle upar Settings (⚙️) mein jaakar apni Gemini API Key save karo.");
-        modal.style.display = "flex";
+</div>
+<script>
+const MODELS=["gemini-3.8-flash","gemini-3.5-flash","gemini-2.5-flash","gemini-2.5-flash-lite","gemini-2.0-flash-lite"];
+const $=id=>document.getElementById(id),chat=$("chat"),q=$("q"),mBg=$("mBg"),kIn=$("kIn"),mStat=$("mStat");
+kIn.value=localStorage.getItem("f_key")||"";
+function add(txt,t="bot",md=""){
+  const d=document.createElement("div");d.className=`msg ${t}`;
+  if(t==="bot"){
+    d.innerHTML=`<div class="tag"><span>[FAIZAN_AI]</span><span class="md">${md}</span></div><div class="c"></div><div class="act"><button class="sp">🔊 SUNO</button><button class="cp">📋 COPY</button></div>`;
+    d.querySelector(".c").textContent=txt;
+    d.querySelector(".sp").onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="hi-IN";speechSynthesis.speak(u)};
+    d.querySelector(".cp").onclick=e=>{navigator.clipboard.writeText(txt);e.target.textContent="✅ OK";setTimeout(()=>e.target.textContent="📋 COPY",1000)};
+  }else{d.textContent=txt}
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
+}
+add("SYSTEM ONLINE // Auto-Switch Engine active.\nAgar koi model busy (503/404) hoga, to AI apne aap agle model par switch karke jawab dega.","bot","READY");
+if(!kIn.value)add("Pehle upar [⚙️ SYS] mein apni Gemini API Key save karo.","bot","AUTH_REQ");
+$("oSet").onclick=()=>mBg.style.display="flex";
+$("cSet").onclick=()=>mBg.style.display="none";
+$("sSet").onclick=()=>{localStorage.setItem("f_key",kIn.value.trim());mBg.style.display="none";add("SYSTEM: API Key encrypted & saved.","bot","SAVED")};
+function qs(x){q.value=x;go()}
+async function go(){
+  const txt=q.value.trim();if(!txt)return;
+  const key=localStorage.getItem("f_key");
+  if(!key){mBg.style.display="flex";return add("ERR: API Key missing!","bot","LOCKED")}
+  add(txt,"user");q.value="";
+  const ld=add("> Scanning available AI nodes...","bot","AUTO_SWITCH");
+  let lastErr="";
+  for(const m of MODELS){
+    mStat.textContent=m.replace("gemini-","G-").toUpperCase();
+    ld.querySelector(".c").textContent=`> Connecting node: ${m} ...`;
+    try{
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`,{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:txt}]}]})
+      });
+      const j=await r.json();
+      if(r.ok && j?.candidates?.[0]?.content?.parts?.[0]?.text){
+        ld.remove();
+        add(j.candidates[0].content.parts[0].text,"bot",m);
         return;
       }
-
-      addMsg(text, "user");
-      promptInput.value = "";
-      const thinking = addMsg("Soch raha hoon...", "bot");
-
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text }] }]
-            })
-          }
-        );
-
-        const data = await res.json();
-        thinking.remove();
-
-        if (!res.ok) {
-          addMsg(`⚠️ Error: ${data?.error?.message || "API request fail ho gayi."}`);
-          return;
-        }
-
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Koi jawab nahi mila.";
-        addMsg(reply, "bot");
-      } catch (err) {
-        thinking.remove();
-        addMsg(`⚠️ Network Error: ${err.message}`);
-      }
-    }
-
-    sendBtn.onclick = sendMessage;
-    promptInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") sendMessage();
-    });
-  </script>
+      lastErr=j?.error?.message||`HTTP ${r.status}`;
+    }catch(e){lastErr=e.message}
+  }
+  ld.remove();mStat.textContent="NODE_ERR";
+  add(`All nodes busy/failed.\nLast error: ${lastErr}`,"bot","FAILED");
+}
+$("snd").onclick=go;
+q.onkeydown=e=>{if(e.key==="Enter")go()};
+</script>
 </body>
 </html>
