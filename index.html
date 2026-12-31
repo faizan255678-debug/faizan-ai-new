@@ -96,9 +96,25 @@ footer{padding:6px 10px 10px;background:rgba(6,8,15,.55);backdrop-filter:blur(14
 .end{background:#ef4444;color:#fff;border:none;padding:11px 28px;border-radius:99px;font-size:.9rem;font-weight:700;cursor:pointer}
 .mod iframe{width:100%;height:78vh;background:#fff;border-radius:12px;border:none;margin-top:8px}
 @media print{#bgc,header,.tbar,footer,.ac,.chips,.sb,.mod{display:none!important}body,#chat{height:auto;overflow:visible;background:#fff;color:#000}.bb,.ub{color:#000!important;background:#fff!important;border:1px solid #ccc!important}}
+
+#boot{position:fixed;inset:0;z-index:999;background:#04060c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s ease,transform .7s ease}
+#boot.hide{opacity:0;transform:scale(1.08);pointer-events:none}
+.ring{width:110px;height:110px;border-radius:50%;border:2px solid transparent;border-top-color:#38bdf8;border-bottom-color:#f472b6;animation:sp 1.1s linear infinite;display:grid;place-items:center;box-shadow:0 0 40px rgba(56,189,248,.35)}
+.ring2{width:76px;height:76px;border-radius:50%;border:2px solid transparent;border-left-color:#818cf8;border-right-color:#22c55e;animation:sp .8s linear infinite reverse;display:grid;place-items:center}
+.core{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff,#38bdf8,#818cf8);box-shadow:0 0 28px #38bdf8}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bt{font-family:monospace;letter-spacing:3px;font-size:.82rem;color:#38bdf8;text-transform:uppercase}
+.bs{font-family:monospace;font-size:.66rem;color:#64748b;letter-spacing:1.5px}
+.mgc{margin-top:12px;width:100%;padding:12px;border-radius:16px;border:1px solid rgba(56,189,248,.5);background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(244,114,182,.18));color:#fff;font-weight:700;font-size:.86rem;cursor:pointer;box-shadow:0 0 24px rgba(56,189,248,.22);letter-spacing:.3px}
+.mgc:active{transform:scale(.97)}
 </style>
 </head>
 <body>
+<div id="boot">
+  <div class="ring"><div class="ring2"><div class="core"></div></div></div>
+  <div class="bt">FAIZAN AI // 2085</div>
+  <div class="bs">INITIALIZING NEURAL LINK...</div>
+</div>
 <canvas id="bgc"></canvas>
 
 <header>
@@ -195,6 +211,9 @@ footer{padding:6px 10px 10px;background:rgba(6,8,15,.55);backdrop-filter:blur(14
 
 <script>
 (()=>{
+setTimeout(()=>{const b=document.getElementById("boot");if(b){b.classList.add("hide");setTimeout(()=>b.remove(),750)}},1450);
+document.addEventListener("click",e=>{if(e.target.closest("button,.cd")&&navigator.vibrate)navigator.vibrate(12)});
+
 const cvs=document.getElementById('bgc'),ctx=cvs.getContext('2d');
 let W,H,pts=[];
 function rs(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;pts=Array.from({length:32},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,r:Math.random()*1.6+.5}))}
@@ -348,7 +367,8 @@ function addDOM(t,r,mt,img,pulse){
 function renderChat(){
   chat.innerHTML='';const s=cur();
   if(!s.msgs.length){
-    chat.innerHTML=`<div class="wel"><div class="orb-mini"></div><h2 class="grad">Hello, Faizan</h2><p>Quantum Core 2085 is online.</p><div class="cards">
+    chat.innerHTML=`<div class="wel"><div class="orb-mini"></div><h2 class="grad">Hello, Faizan</h2><p>Quantum Core 2085 is online.</p><button class="mgc" onclick="document.getElementById('pr').value='Ek single-file HTML/CSS/JS mein animated glowing 3D galaxy spiral banao jo dekhne mein jaadu lage';document.getElementById('sd').click()">✨ Show Magic (Tap to Blow Mind)</button>
+    <div class="cards" style="margin-top:10px">
       <div class="cd" data-q="NEET Biology ke 5 VVI MCQ Hindi mein answer ke saath do"><div>NEET Biology MCQ</div><span>🧬</span></div>
       <div class="cd" data-q="Ek futuristic neon card ka single-file HTML CSS code do"><div>Build Neon UI</div><span>💻</span></div>
       <div class="cd" data-q="Short Hindi mein samjhao ki AI kaise kaam karta hai"><div>Explain a topic</div><span>💡</span></div>
