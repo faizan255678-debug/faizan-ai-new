@@ -2,229 +2,208 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Faizan AI</title>
+<title>Faizan AI 2050</title>
 <style>
-:root{--bg:#131314;--srf:#1e1f20;--srf2:#282a2c;--txt:#e3e3e3;--mut:#c4c7c5;--bdr:#333537;--g1:#4285f4;--g2:#9b72cb;--g3:#d96570;--fs:0.94rem}
+:root{--bg:#06080f;--srf:rgba(18,22,36,.78);--srf2:rgba(32,39,62,.85);--txt:#eef2ff;--mut:#94a3b8;--bdr:rgba(99,102,241,.28);--g1:#38bdf8;--g2:#818cf8;--g3:#f472b6;--fs:0.94rem}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative}
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.65}
+header,.tbar,#chat,#imgp,footer{position:relative;z-index:2}
 .grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
-header{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-bottom:1px solid #222;z-index:10}
+header{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,8,15,.65);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr)}
 .hl,.hr{display:flex;align-items:center;gap:6px}
-.ib{background:transparent;border:none;color:var(--mut);width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
-.ib:active{background:var(--srf2)}
-.brand{display:flex;align-items:center;gap:5px;font-size:1.08rem;font-weight:600;color:var(--txt)}
-.mpill{background:linear-gradient(135deg,#252834,#1e1f20);border:1px solid #4285f455;color:#e3e3e3;padding:5px 11px;border-radius:99px;font-size:.72rem;font-weight:600;cursor:pointer}
-.tbar{display:none;align-items:center;gap:8px;padding:7px 12px;background:#191b1f;border-bottom:1px solid var(--bdr);font-size:.82rem}
+.ib{background:transparent;border:none;color:var(--mut);width:35px;height:35px;border-radius:50%;font-size:1.08rem;cursor:pointer;display:grid;place-items:center;transition:.15s}
+.ib:active{background:var(--srf2);transform:scale(.92)}
+.brand{display:flex;align-items:center;gap:6px;font-size:1.06rem;font-weight:700;letter-spacing:.3px}
+.dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:pl 1.8s infinite}@keyframes pl{50%{opacity:.4;transform:scale(.8)}}
+.mpill{background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(129,140,248,.16));border:1px solid var(--bdr);color:#e0e7ff;padding:5px 11px;border-radius:99px;font-size:.7rem;font-weight:600;cursor:pointer;backdrop-filter:blur(10px)}
+.tbar{display:none;align-items:center;gap:8px;padding:7px 12px;background:rgba(15,20,36,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--bdr);font-size:.82rem}
 .tbar.show{display:flex}
-.tbar input{flex:1;background:var(--bg);border:1px solid var(--bdr);color:var(--txt);padding:6px 10px;border-radius:99px;font-size:.82rem;outline:none}
+.tbar input{flex:1;background:rgba(6,8,15,.8);border:1px solid var(--bdr);color:var(--txt);padding:6px 10px;border-radius:99px;font-size:.82rem;outline:none}
 #chat{flex:1;overflow-y:auto;padding:12px 14px 20px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
-.wel{margin:auto 0;padding:16px 4px}
-.wel h2{font-size:1.9rem;line-height:1.2;margin-bottom:5px}
-.wel p{color:var(--mut);font-size:1.15rem;font-weight:500;margin-bottom:18px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.cd{background:var(--srf);border:1px solid var(--bdr);padding:12px;border-radius:14px;font-size:.8rem;color:var(--txt);cursor:pointer;min-height:76px;display:flex;flex-direction:column;justify-content:space-between}
-.cd:active{background:var(--srf2)}.cd span{font-size:1.1rem}
-.ms{display:flex;gap:9px;max-width:100%;font-size:var(--fs);line-height:1.58}
+.wel{margin:auto 0;padding:18px 4px;text-align:center}
+.orb-mini{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--g1),var(--g2),var(--g3));box-shadow:0 0 40px rgba(56,189,248,.45);animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px) scale(1.06)}}
+.wel h2{font-size:1.85rem;margin-bottom:4px;letter-spacing:.3px}
+.wel p{color:var(--mut);font-size:.98rem;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px;text-align:left}
+.cd{background:var(--srf);backdrop-filter:blur(12px);border:1px solid var(--bdr);padding:12px;border-radius:16px;font-size:.79rem;color:var(--txt);cursor:pointer;min-height:74px;display:flex;flex-direction:column;justify-content:space-between;transition:.18s}
+.cd:active{transform:scale(.96);border-color:var(--g1)}.cd span{font-size:1.1rem}
+.ms{display:flex;gap:9px;max-width:100%;font-size:var(--fs);line-height:1.6;animation:in .22s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 .ms.u{justify-content:flex-end}
-.ub{background:var(--srf2);padding:10px 14px;border-radius:20px 20px 4px 20px;max-width:85%;word-wrap:break-word;overflow-wrap:break-word}
+.ub{background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(129,140,248,.26));border:1px solid rgba(99,102,241,.4);backdrop-filter:blur(12px);padding:10px 14px;border-radius:20px 20px 4px 20px;max-width:85%;word-wrap:break-word;overflow-wrap:break-word}
 .ub img{max-width:100%;max-height:200px;border-radius:10px;margin-bottom:6px;display:block}
 .ms.b{align-items:flex-start}
-.av{width:26px;height:26px;flex-shrink:0;display:grid;place-items:center;font-size:1.15rem;margin-top:2px}
+.av{width:26px;height:26px;flex-shrink:0;display:grid;place-items:center;font-size:1.1rem;margin-top:2px;border-radius:50%;background:rgba(56,189,248,.12);border:1px solid var(--bdr)}
 .bb{flex:1;min-width:0;word-wrap:break-word;overflow-wrap:break-word}
 .bb p{margin-bottom:7px}.bb strong{color:#fff}
-.bb img{max-width:100%;border-radius:12px;margin-top:6px;display:block}
-.cb{margin:9px 0;background:#0b0c0d;border:1px solid var(--bdr);border-radius:12px;overflow:hidden}
-.cdh{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#1a1b1e;font-size:.7rem;color:var(--mut)}
+.bb img{max-width:100%;border-radius:14px;margin-top:6px;display:block;border:1px solid var(--bdr)}
+.thk{display:inline-flex;gap:5px;align-items:center;color:var(--g1);font-size:.84rem}
+.thk i{width:6px;height:6px;border-radius:50%;background:var(--g1);animation:bnc 1s infinite}@keyframes bnc{50%{opacity:.2;transform:translateY(-4px)}}
+.thk i:nth-child(2){animation-delay:.15s}.thk i:nth-child(3){animation-delay:.3s}
+.cb{margin:9px 0;background:rgba(3,5,10,.9);border:1px solid var(--bdr);border-radius:12px;overflow:hidden}
+.cdh{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:rgba(30,41,59,.6);font-size:.7rem;color:var(--mut)}
 .cdh div{display:flex;gap:5px}
-.cpb{background:var(--srf2);color:var(--txt);border:1px solid var(--bdr);padding:3px 8px;border-radius:6px;font-size:.68rem;cursor:pointer}
-.cpb.rn{background:var(--g1);color:#fff;border:none}
+.cpb{background:var(--srf2);color:var(--txt);border:1px solid var(--bdr);padding:3px 9px;border-radius:6px;font-size:.68rem;cursor:pointer}
+.cpb.rn{background:linear-gradient(90deg,var(--g1),var(--g2));color:#06080f;border:none;font-weight:700}
 pre{padding:9px 11px;overflow-x:auto;font-size:.78rem;line-height:1.45;font-family:'Courier New',monospace;color:#e2e8f0}
 .k{color:#c084fc}.s{color:#86efac}.cm{color:#64748b;font-style:italic}
 .ac{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:wrap}
-.ab{background:transparent;border:none;color:var(--mut);font-size:.76rem;padding:4px 7px;border-radius:8px;cursor:pointer}
+.ab{background:transparent;border:none;color:var(--mut);font-size:.75rem;padding:4px 7px;border-radius:8px;cursor:pointer}
 .ab:active{background:var(--srf2)}
-.mt{font-size:.65rem;color:#8e918f;margin-left:auto}
-#imgp{display:none;align-items:center;gap:10px;padding:7px 12px;background:var(--srf);margin:0 12px 6px;border-radius:14px}
-#imgp img{height:42px;border-radius:8px}
-footer{padding:6px 10px 10px;background:var(--bg)}
-.bar{background:var(--srf);border-radius:28px;padding:5px 7px 5px 10px;display:flex;align-items:center;gap:2px;border:1px solid var(--bdr)}
+.mt{font-size:.64rem;color:#64748b;margin-left:auto;font-family:monospace}
+#slpop{display:none;position:fixed;bottom:78px;left:12px;right:12px;background:rgba(12,16,30,.96);backdrop-filter:blur(16px);border:1px solid var(--bdr);border-radius:16px;padding:6px;z-index:30;max-height:220px;overflow-y:auto}
+#slpop.show{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.slit{padding:8px 10px;border-radius:10px;background:transparent;border:none;color:var(--txt);text-align:left;font-size:.78rem;cursor:pointer}
+.slit b{color:var(--g1);display:block}.slit:active{background:var(--srf2)}
+#imgp{display:none;align-items:center;gap:10px;padding:7px 12px;background:var(--srf);margin:0 12px 6px;border-radius:14px;border:1px solid var(--bdr)}
+#imgp img{height:40px;border-radius:8px}
+footer{padding:6px 10px 10px;background:rgba(6,8,15,.55);backdrop-filter:blur(14px)}
+.bar{background:var(--srf);border-radius:28px;padding:5px 7px 5px 10px;display:flex;align-items:center;gap:2px;border:1px solid var(--bdr);box-shadow:0 0 24px rgba(56,189,248,.1)}
 #pr{flex:1;background:transparent;border:none;color:var(--txt);font-size:.94rem;outline:none;padding:8px 4px;min-width:0}
-#pr::placeholder{color:#8e918f}
-.sb-btn{background:var(--txt);color:var(--bg);border:none;width:35px;height:35px;border-radius:50%;font-size:1rem;font-weight:700;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
-.disc{display:flex;justify-content:space-between;font-size:.62rem;color:#8e918f;margin:5px 8px 0}
-.sb{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none}.sb.show{display:flex}
-.sbi{width:270px;max-width:82vw;background:var(--srf);height:100%;padding:14px;display:flex;flex-direction:column;gap:8px}
-.nc{background:var(--srf2);border:1px solid var(--bdr);color:var(--txt);padding:9px 13px;border-radius:99px;font-size:.82rem;cursor:pointer;text-align:left}
+#pr::placeholder{color:#64748b}
+.sb-btn{background:linear-gradient(135deg,var(--g1),var(--g2));color:#06080f;border:none;width:35px;height:35px;border-radius:50%;font-size:1rem;font-weight:800;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.disc{display:flex;justify-content:space-between;font-size:.61rem;color:#64748b;margin:5px 8px 0;font-family:monospace}
+.sb{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);z-index:40;display:none}.sb.show{display:flex}
+.sbi{width:270px;max-width:82vw;background:#0b0f1d;border-right:1px solid var(--bdr);height:100%;padding:14px;display:flex;flex-direction:column;gap:8px}
+.nc{background:var(--srf2);border:1px solid var(--bdr);color:var(--txt);padding:9px 13px;border-radius:99px;font-size:.81rem;cursor:pointer;text-align:left}
 .sl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
-.si{padding:8px 10px;border-radius:10px;font-size:.8rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--mut)}
-.si.on{background:#2d3138;color:#fff}
-.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.si{padding:8px 10px;border-radius:10px;font-size:.79rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--mut)}
+.si.on{background:rgba(56,189,248,.15);color:#fff;border:1px solid var(--bdr)}
+.mod{display:none;position:fixed;inset:0;background:rgba(4,6,12,.9);backdrop-filter:blur(12px);z-index:50;flex-direction:column;align-items:center;justify-content:center;padding:14px}
 .mod.show{display:flex}
-.mc{background:var(--srf);border:1px solid var(--bdr);border-radius:20px;padding:16px;width:100%;max-width:440px;max-height:86vh;display:flex;flex-direction:column;gap:10px}
+.mc{background:#0b0f1d;border:1px solid var(--bdr);border-radius:20px;padding:16px;width:100%;max-width:440px;max-height:86vh;display:flex;flex-direction:column;gap:10px}
 .mch{display:flex;justify-content:space-between;align-items:center}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}
-.tb{white-space:nowrap;background:var(--bg);border:1px solid var(--bdr);color:var(--mut);padding:5px 11px;border-radius:99px;font-size:.74rem;cursor:pointer}
-.tb.on{background:var(--g1);color:#fff;border-color:var(--g1)}
+.tb{white-space:nowrap;background:rgba(6,8,15,.8);border:1px solid var(--bdr);color:var(--mut);padding:5px 11px;border-radius:99px;font-size:.74rem;cursor:pointer}
+.tb.on{background:linear-gradient(90deg,var(--g1),var(--g2));color:#06080f;border-color:transparent;font-weight:700}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow-y:auto;padding-right:2px}
-.tl{background:#161718;border:1px solid var(--bdr);border-radius:12px;padding:9px;font-size:.76rem;color:var(--txt);cursor:pointer;text-align:left;line-height:1.3}
-.tl:active{background:#2a2d34;border-color:var(--g1)}
-.tl b{display:block;color:#8ab4f8;font-size:.74rem;margin-bottom:2px}
-.orb{width:136px;height:136px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--g1),var(--g2),var(--g3));box-shadow:0 0 60px rgba(66,133,244,.5);animation:orb 2s infinite ease-in-out;margin-bottom:20px}@keyframes orb{50%{transform:scale(1.14)}}
-.orb.spk{animation:spk .45s infinite}@keyframes spk{50%{transform:scale(1.24)}}
-.lvt{font-size:1.1rem;font-weight:600;margin-bottom:6px}.lvs{font-size:.86rem;color:var(--mut);max-width:300px;text-align:center;min-height:40px;margin-bottom:22px}
-.end{background:#d93025;color:#fff;border:none;padding:11px 28px;border-radius:99px;font-size:.9rem;font-weight:600;cursor:pointer}
+.tl{background:rgba(18,22,36,.8);border:1px solid var(--bdr);border-radius:12px;padding:9px;font-size:.75rem;color:var(--txt);cursor:pointer;text-align:left;line-height:1.3}
+.tl:active{border-color:var(--g1)}.tl b{display:block;color:var(--g1);font-size:.74rem;margin-bottom:2px}
+.orb{width:142px;height:142px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--g1),var(--g2),var(--g3));box-shadow:0 0 80px rgba(56,189,248,.6);animation:orb 2s infinite ease-in-out;margin-bottom:22px}@keyframes orb{50%{transform:scale(1.14)}}
+.orb.spk{animation:spk .45s infinite}@keyframes spk{50%{transform:scale(1.26)}}
+.lvt{font-size:1.1rem;font-weight:700;margin-bottom:6px}.lvs{font-size:.86rem;color:var(--mut);max-width:300px;text-align:center;min-height:40px;margin-bottom:22px}
+.end{background:#ef4444;color:#fff;border:none;padding:11px 28px;border-radius:99px;font-size:.9rem;font-weight:700;cursor:pointer}
 .mod iframe{width:100%;height:78vh;background:#fff;border-radius:12px;border:none;margin-top:8px}
 </style>
 </head>
 <body>
+<canvas id="bgc"></canvas>
+
 <header>
   <div class="hl">
     <button class="ib" id="mn">☰</button>
-    <div class="brand"><span class="grad">✦</span><span>Faizan AI</span></div>
+    <div class="brand"><span class="dot"></span><span class="grad">FAIZAN AI</span><span style="font-size:.6rem;color:#64748b;font-family:monospace">2050</span></div>
   </div>
   <div class="hr">
     <button class="mpill" id="hubBtn">⚡ 50+ Tools</button>
   </div>
 </header>
 
-<div class="tbar" id="srchBar">
-  <span>🔍</span><input id="srchIn" placeholder="Search in this chat..."><button class="ib" id="srchX">✕</button>
-</div>
-<div class="tbar" id="tmrBar">
-  <span>⏱️ Study Timer:</span><strong id="tmrTxt" style="color:#8ab4f8;margin-right:auto">25:00</strong>
-  <button class="cpb rn" id="tmrGo">Start</button>
-  <button class="cpb" id="tmrRs">Reset</button>
-  <button class="ib" id="tmrX">✕</button>
-</div>
+<div class="tbar" id="srchBar"><span>🔍</span><input id="srchIn" placeholder="Search in chat..."><button class="ib" id="srchX">✕</button></div>
+<div class="tbar" id="tmrBar"><span>⏱️ Focus:</span><strong id="tmrTxt" style="color:#38bdf8;margin-right:auto">25:00</strong><button class="cpb rn" id="tmrGo">Start</button><button class="cpb" id="tmrRs">Reset</button><button class="ib" id="tmrX">✕</button></div>
 
 <div id="chat"></div>
 <div id="imgp"><img id="ip"><span style="font-size:.76rem;color:var(--mut);flex:1">Image attached</span><button class="ib" id="ix">✕</button></div>
 
+<div id="slpop">
+  <button class="slit" data-cmd="/quiz "><b>/quiz</b>5 VVI MCQs</button>
+  <button class="slit" data-cmd="/trick "><b>/trick</b>Short Trick</button>
+  <button class="slit" data-cmd="/code "><b>/code</b>HTML/JS App</button>
+  <button class="slit" data-cmd="/shayari "><b>/shayari</b>Attitude Lines</button>
+  <button class="slit" data-cmd="/img "><b>/img</b>Generate Image</button>
+  <button class="slit" data-cmd="/clear"><b>/clear</b>New Chat</button>
+</div>
+
 <footer>
   <div class="bar">
     <input type="file" id="fi" accept="image/*" hidden>
-    <button class="ib" id="up" title="Upload image">＋</button>
-    <input id="pr" placeholder="Ask Faizan AI... (or =25*4)" autocomplete="off">
+    <button class="ib" id="up" title="Upload">＋</button>
+    <input id="pr" placeholder="Type / for commands or =25*4..." autocomplete="off">
     <button class="ib" id="ig" title="Generate Image">🎨</button>
     <button class="ib" id="lvb" title="Live Voice">🎙️</button>
     <button class="sb-btn" id="sd">↑</button>
   </div>
-  <div class="disc"><span>Faizan AI • Python Cloud v13</span><span id="wc">0 chars</span></div>
+  <div class="disc"><span>NEURAL CORE • PYTHON CLOUD v14</span><span id="wc">0 chars</span></div>
 </footer>
 
 <div class="sb" id="sb"><div class="sbi">
   <button class="nc" id="nc">＋  New chat</button>
-  <div style="font-size:.7rem;color:#8e918f;padding:2px 6px">Recent Chats</div>
+  <div style="font-size:.68rem;color:#64748b;padding:2px 6px">NEURAL MEMORY</div>
   <div class="sl" id="sl"></div>
   <button class="nc" id="sSrch">🔍  Search chat</button>
-  <button class="nc" id="sTmr">⏱️  Study timer (25m)</button>
-  <button class="nc" id="expBtn">💾  Export chat (.txt)</button>
-  <div style="display:flex;gap:6px">
-    <button class="nc" id="fmBtn" style="flex:1;text-align:center">A-</button>
-    <button class="nc" id="fpBtn" style="flex:1;text-align:center">A+</button>
-  </div>
+  <button class="nc" id="sTmr">⏱️  Focus timer (25m)</button>
+  <button class="nc" id="sfxBtn">🔊  Sci-Fi SFX: ON</button>
+  <button class="nc" id="expBtn">💾  Export notes (.txt)</button>
+  <div style="display:flex;gap:6px"><button class="nc" id="fmBtn" style="flex:1;text-align:center">A-</button><button class="nc" id="fpBtn" style="flex:1;text-align:center">A+</button></div>
   <button class="nc" id="csb" style="text-align:center">Close</button>
 </div></div>
 
 <div class="mod" id="hubMod"><div class="mc">
-  <div class="mch"><h3>⚡ Power Hub (50+ Unique Tools)</h3><button class="cpb" id="hubX">✕</button></div>
+  <div class="mch"><h3>⚡ Power Hub (2050 Suite)</h3><button class="cpb" id="hubX">✕</button></div>
   <div class="tabs" id="hubTabs"></div>
   <div class="tgrid" id="hubGrid"></div>
 </div></div>
 
 <div class="mod" id="lvm">
   <div class="orb" id="orb"></div>
-  <div class="lvt" id="lvt">Live Voice</div>
+  <div class="lvt" id="lvt">Neural Voice</div>
   <div class="lvs" id="lvs">Bolo bhai, main sun raha hoon...</div>
   <button class="end" id="endLv">End</button>
 </div>
 
 <div class="mod" id="pv">
-  <div style="width:100%;display:flex;justify-content:space-between;align-items:center"><span>Live Code Preview</span><button class="cpb" id="cpv">Close</button></div>
+  <div style="width:100%;display:flex;justify-content:space-between;align-items:center"><span>Live Code Sandbox</span><button class="cpb" id="cpv">Close</button></div>
   <iframe id="pvf" sandbox="allow-scripts"></iframe>
 </div>
 
 <script>
 (()=>{
-const API="https://FaizankhanAi.pythonanywhere.com";
-const $=id=>document.getElementById(id),chat=$('chat'),pr=$('pr'),wc=$('wc'),sb=$('sb'),sl=$('sl'),lvm=$('lvm'),orb=$('orb'),lvt=$('lvt'),lvs=$('lvs'),pv=$('pv'),pvf=$('pvf'),hubMod=$('hubMod');
-let lvOn=0,busyLv=0,imgB64='',imgMime='',fs=+(localStorage.getItem('f_fs13')||0.94);
-const applyFs=()=>document.documentElement.style.setProperty('--fs',fs.toFixed(2)+'rem');applyFs();
+// 1. 60fps Neural Particle Field
+const cvs=document.getElementById('bgc'),ctx=cvs.getContext('2d');
+let W,H,pts=[];
+function rs(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;pts=Array.from({length:34},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,r:Math.random()*1.6+.5}))}
+rs();addEventListener('resize',rs);
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill();
+    for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<105){ctx.strokeStyle=`rgba(129,140,248,${(1-d/105)*.22})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+  });requestAnimationFrame(draw);
+})();
 
-const TOOLS = {
-  "🧬 Study": [
-    ["NCERT Line Explainer","Is NCERT line ko aasaan Hindi + example se samjhao: "],
-    ["Short Trick / Mnemonic","Is topic ko yaad rakhne ka funny Hindi trick/mnemonic banao: "],
-    ["5 VVI MCQs","Is topic par 5 VVI MCQ Hindi mein answer aur explanation ke saath do: "],
-    ["Flashcards","Is topic ke 5 quick revision flashcards (Q/A) banao: "],
-    ["Formula Sheet","Is chapter ke saare important formulas ek clean table mein do: "],
-    ["Mistake Checker","Mere is answer/concept mein kya galti hai aur sahi kya hai: "],
-    ["Diagram Flow","Is biology/science process ka arrow-based text flowchart banao: "],
-    ["1-Page Notes","Is topic ke crisp 1-page exam-ready revision notes Hindi mein do: "],
-    ["Sci Terms Hi↔En","In science terms ka Hindi aur English matlab samjhao: "],
-    ["PYQ Style Qs","Is topic par pichhle saalon ke jaise 3 tough exam questions do: "],
-    ["Study Timetable","Mere liye ek practical daily study timetable banao: "],
-    ["Viva / Oral Q&A","Is topic ke 5 oral/viva questions aur short answers do: "]
-  ],
-  "🔥 Creator": [
-    ["Reels Hook (3s)","Is topic par 5 scroll-stopping 3-second Hindi Reels hooks likho: "],
-    ["Village Comedy Script","Ek funny 15-second Hindi village comedy script likho topic par: "],
-    ["Viral Title & Tags","YouTube video ke liye 5 viral titles aur 15 SEO tags do: "],
-    ["Thumbnail Text","Is video ke liye 5 short punchy thumbnail texts do: "],
-    ["Attitude Shayari","Ek kadak Hindi attitude shayari (4 lines) likho: "],
-    ["Love / Sad Shayari","Ek dil chhoo lene wali Hindi shayari likho: "],
-    ["IG Bio Ideas","Ek stylish Instagram bio ke 5 ideas do for: "],
-    ["Trending Caption","Is photo/reel ke liye 5 captions aur hashtags do: "],
-    ["Funny Comeback","Is comment ka funny/savage (clean) Hindi reply do: "],
-    ["English AI Voiceover","Short English voiceover script (viral style) likho on: "],
-    ["Story / Moral","Ek short emotional/interesting Hindi story likho: "],
-    ["Podcast Dialogue","2 doston ke beech podcast style Hinglish dialogue likho on: "]
-  ],
-  "💻 Coder": [
-    ["Bug Fixer","Mere is code ka bug dhundh kar fixed code do:\n"],
-    ["Code Optimizer","Is code ko aur fast aur chhota (compressed) kar do:\n"],
-    ["Single-File Web App","Ek clean single-file HTML/CSS/JS mini app ka code do for: "],
-    ["Python Automation","Is kaam ke liye ek simple Python script likho: "],
-    ["JS Game Logic","Ek simple HTML/JS game logic code do for: "],
-    ["Code Explainer","Is code ko line-by-line aasaan Hindi mein samjhao:\n"],
-    ["Py ↔ JS Convert","Is code ko Python se JavaScript (ya ulta) mein badlo:\n"],
-    ["Regex Maker","Is pattern ke liye exact Regex aur example do: "],
-    ["Neon UI Card","Futuristic neon glowing CSS card ka HTML code do for: "],
-    ["API Fetch Code","Is API ke liye clean JS fetch aur Python request code do: "]
-  ],
-  "⚡ Daily": [
-    ["Pro Email Writer","Ek formal aur professional email likho is topic par: "],
-    ["Leave Application","College/School/Office ke liye short Hindi/English application likho: "],
-    ["WhatsApp Reply","Is message ka smart aur polite reply do: "],
-    ["Explain Like I'm 10","Ise 10 saal ke bachhe ki tarah simple bhasha mein samjhao: "],
-    ["Pros & Cons","Is faisle ke fayde (pros) aur nuksan (cons) table mein batao: "],
-    ["Workout Plan","Mere liye ek 40-minute practical gym workout plan banao: "],
-    ["Diet Chart","Ek simple Indian muscle-gain / fitness diet chart do: "],
-    ["Budget Planner","Mera monthly budget aur saving plan banao for amount: "],
-    ["Resume Summary","Mere liye ek sharp resume/bio summary likho: "],
-    ["Debate Points","Is topic par favor aur against ke 3-3 strong points do: "]
-  ]
+// 2. Web Audio Sci-Fi Sound Engine
+let sfxOn=localStorage.getItem('f_sfx14')!=='0',acx=null;
+function beep(f=520,d=0.06,t='sine'){
+  if(!sfxOn)return;try{if(!acx)acx=new(window.AudioContext||window.webkitAudioContext)();
+  const o=acx.createOscillator(),g=acx.createGain();o.type=t;o.frequency.value=f;g.gain.value=.04;
+  o.connect(g);g.connect(acx.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,acx.currentTime+d);o.stop(acx.currentTime+d)}catch(e){}
+}
+
+const API="https://FaizankhanAi.pythonanywhere.com";
+const $=id=>document.getElementById(id),chat=$('chat'),pr=$('pr'),wc=$('wc'),sb=$('sb'),sl=$('sl'),lvm=$('lvm'),orb=$('orb'),lvt=$('lvt'),lvs=$('lvs'),pv=$('pv'),pvf=$('pvf'),hubMod=$('hubMod'),slpop=$('slpop');
+let lvOn=0,busyLv=0,imgB64='',imgMime='',fs=+(localStorage.getItem('f_fs14')||0.94);
+const applyFs=()=>document.documentElement.style.setProperty('--fs',fs.toFixed(2)+'rem');applyFs();
+$('sfxBtn').textContent='🔊  Sci-Fi SFX: '+(sfxOn?'ON':'OFF');
+
+const TOOLS={
+  "🧬 Study":[["NCERT Line Explainer","Is NCERT line ko aasaan Hindi + example se samjhao: "],["Short Trick / Mnemonic","Is topic ko yaad rakhne ka funny Hindi trick/mnemonic banao: "],["5 VVI MCQs","Is topic par 5 VVI MCQ Hindi mein answer ke saath do: "],["Flashcards","Is topic ke 5 quick revision flashcards (Q/A) banao: "],["Formula Sheet","Is chapter ke saare important formulas table mein do: "],["Mistake Checker","Mere is answer mein kya galti hai aur sahi kya hai: "],["Diagram Flow","Is process ka arrow-based text flowchart banao: "],["1-Page Notes","Is topic ke crisp 1-page exam notes Hindi mein do: "],["Sci Terms Hi↔En","In science terms ka Hindi aur English matlab samjhao: "],["PYQ Style Qs","Is topic par 3 tough exam questions do: "],["Study Timetable","Ek practical daily study timetable banao: "],["Viva Q&A","Is topic ke 5 viva questions aur short answers do: "]],
+  "🔥 Creator":[["Reels Hook (3s)","5 scroll-stopping 3-second Hindi Reels hooks likho on: "],["Village Comedy Script","15-second Hindi village comedy script likho on: "],["Viral Title & Tags","YouTube video ke 5 viral titles aur 15 SEO tags do: "],["Thumbnail Text","5 short punchy thumbnail texts do: "],["Attitude Shayari","Ek kadak Hindi attitude shayari (4 lines) likho: "],["Love / Sad Shayari","Ek dil chhoo lene wali Hindi shayari likho: "],["IG Bio Ideas","5 stylish Instagram bio ideas do for: "],["Trending Caption","5 captions aur hashtags do for: "],["Funny Comeback","Is comment ka funny clean Hindi reply do: "],["English Voiceover","Short English viral voiceover script likho on: "],["Story / Moral","Ek short interesting Hindi story likho: "],["Podcast Dialogue","2 doston ka Hinglish podcast dialogue likho on: "]],
+  "💻 Coder":[["Bug Fixer","Is code ka bug fix karo:\n"],["Code Optimizer","Is code ko aur fast aur chhota karo:\n"],["Single-File App","Clean single-file HTML/CSS/JS app code do for: "],["Python Automation","Simple Python script likho for: "],["JS Game Logic","Simple HTML/JS game logic code do for: "],["Code Explainer","Is code ko line-by-line Hindi mein samjhao:\n"],["Py ↔ JS Convert","Is code ko Python/JS mein convert karo:\n"],["Regex Maker","Exact Regex aur example do for: "],["Neon UI Card","Futuristic neon CSS card HTML code do for: "],["API Fetch Code","Clean JS fetch + Python request code do for: "]],
+  "⚡ Daily":[["Pro Email","Formal professional email likho on: "],["Leave Application","Short Hindi/English application likho for: "],["WhatsApp Reply","Smart polite reply do to: "],["Explain Like 10","10 saal ke bachhe ki tarah samjhao: "],["Pros & Cons","Fayde aur nuksan table mein batao for: "],["Workout Plan","40-min practical gym workout plan do: "],["Diet Chart","Simple Indian fitness diet chart do: "],["Budget Planner","Monthly budget & saving plan for: "],["Resume Summary","Sharp resume/bio summary likho for: "],["Debate Points","Favor/against ke 3-3 strong points do: "]]
 };
 
 let activeCat=Object.keys(TOOLS)[0];
 function renderHub(){
   const tabs=$('hubTabs'),grid=$('hubGrid');tabs.innerHTML='';grid.innerHTML='';
-  Object.keys(TOOLS).forEach(cat=>{
-    const b=document.createElement('button');b.className='tb'+(cat===activeCat?' on':'');b.textContent=cat;
-    b.onclick=()=>{activeCat=cat;renderHub()};tabs.appendChild(b);
-  });
-  TOOLS[activeCat].forEach(([name,tpl])=>{
-    const d=document.createElement('button');d.className='tl';
-    d.innerHTML=`<b>${name}</b>Tap to use`;
-    d.onclick=()=>{hubMod.classList.remove('show');pr.value=tpl;pr.focus();wc.textContent=pr.value.length+' chars'};
-    grid.appendChild(d);
-  });
+  Object.keys(TOOLS).forEach(cat=>{const b=document.createElement('button');b.className='tb'+(cat===activeCat?' on':'');b.textContent=cat;b.onclick=()=>{beep(640,.04);activeCat=cat;renderHub()};tabs.appendChild(b)});
+  TOOLS[activeCat].forEach(([name,tpl])=>{const d=document.createElement('button');d.className='tl';d.innerHTML=`<b>${name}</b>Tap to inject`;d.onclick=()=>{beep(720,.05);hubMod.classList.remove('show');pr.value=tpl;pr.focus();wc.textContent=pr.value.length+' chars'};grid.appendChild(d)});
 }
-$('hubBtn').onclick=()=>{renderHub();hubMod.classList.add('show')};
+$('hubBtn').onclick=()=>{beep(600,.05);renderHub();hubMod.classList.add('show')};
 $('hubX').onclick=()=>hubMod.classList.remove('show');
 
-let sessions=JSON.parse(localStorage.getItem('f_sess13')||'[]'),curId=localStorage.getItem('f_cur13')||'';
-const saveS=()=>{localStorage.setItem('f_sess13',JSON.stringify(sessions));localStorage.setItem('f_cur13',curId)};
+let sessions=JSON.parse(localStorage.getItem('f_sess14')||'[]'),curId=localStorage.getItem('f_cur14')||'';
+const saveS=()=>{localStorage.setItem('f_sess14',JSON.stringify(sessions));localStorage.setItem('f_cur14',curId)};
 const cur=()=>{let s=sessions.find(x=>x.id===curId);if(!s){s={id:'s'+Date.now(),title:'New chat',msgs:[]};sessions.unshift(s);curId=s.id;saveS()}return s};
 
 function renderSL(){
@@ -232,7 +211,7 @@ function renderSL(){
   sessions.forEach(s=>{
     const d=document.createElement('div');d.className='si'+(s.id===curId?' on':'');
     const sp=document.createElement('span');sp.textContent=s.title;sp.style.cssText='flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-    sp.onclick=()=>{curId=s.id;saveS();renderChat();sb.classList.remove('show')};
+    sp.onclick=()=>{beep(560,.04);curId=s.id;saveS();renderChat();sb.classList.remove('show')};
     const del=document.createElement('button');del.className='ab';del.textContent='🗑';
     del.onclick=e=>{e.stopPropagation();sessions=sessions.filter(x=>x.id!==s.id);if(curId===s.id)curId=sessions[0]?.id||'';saveS();renderSL();renderChat()};
     d.append(sp,del);sl.appendChild(d);
@@ -269,11 +248,20 @@ function spk(t,onDone){
   setTimeout(fin,Math.min(20000,Math.max(4000,clean.length*95)));speechSynthesis.speak(u);
 }
 
-function addDOM(t,r,mt,img){
+function typeOut(el, full, meta){
+  el.dataset.raw=full;const md=el.querySelector('.md');let i=0,step=Math.max(6,Math.ceil(full.length/32));
+  const iv=setInterval(()=>{
+    i+=step;if(i>=full.length){clearInterval(iv);md.innerHTML=fmt(full);el.querySelector('.mt').textContent=meta;bindCode(el);beep(880,.05);chat.scrollTop=chat.scrollHeight;return}
+    md.innerHTML=fmt(full.slice(0,i))+'<span style="color:#38bdf8">▍</span>';chat.scrollTop=chat.scrollHeight;
+  },18);
+}
+
+function addDOM(t,r,mt,img,pulse){
   const w=chat.querySelector('.wel');if(w)w.remove();
   const d=document.createElement('div');d.className='ms '+r;
   if(r==='b'){
-    d.innerHTML=`<div class="av"><span class="grad">✦</span></div><div class="bb"><div class="md">${img?`<img src="${img}">`:fmt(t)}</div><div class="ac"><button class="ab sp">🔊</button><button class="ab cp">📋</button><button class="ab qz">🃏 Quiz</button><span class="mt">${mt||''}</span></div></div>`;
+    const inner=pulse?'<div class="thk"><i></i><i></i><i></i> <span>Neural core thinking...</span></div>':(img?`<img src="${img}">`:fmt(t));
+    d.innerHTML=`<div class="av"><span class="grad">✦</span></div><div class="bb"><div class="md">${inner}</div><div class="ac"><button class="ab sp">🔊</button><button class="ab cp">📋</button><button class="ab qz">🃏 Quiz</button><span class="mt">${mt||''}</span></div></div>`;
     d.dataset.raw=t;
     d.querySelector('.sp').onclick=()=>spk(d.dataset.raw||t);
     d.querySelector('.cp').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(d.dataset.raw||t);e.target.textContent='✓';setTimeout(()=>e.target.textContent='📋',900)};
@@ -289,25 +277,36 @@ function addDOM(t,r,mt,img){
 function renderChat(){
   chat.innerHTML='';const s=cur();
   if(!s.msgs.length){
-    chat.innerHTML=`<div class="wel"><h2 class="grad">Hello, Faizan</h2><p>How can I help you today?</p><div class="cards">
+    chat.innerHTML=`<div class="wel"><div class="orb-mini"></div><h2 class="grad">Hello, Faizan</h2><p>Neural Core 2050 is online.</p><div class="cards">
       <div class="cd" data-q="NEET Biology ke 5 VVI MCQ Hindi mein answer ke saath do"><div>NEET Biology MCQ</div><span>🧬</span></div>
-      <div class="cd" data-q="Ek futuristic neon card ka single-file HTML CSS code do"><div>Build HTML/CSS UI</div><span>💻</span></div>
+      <div class="cd" data-q="Ek futuristic neon card ka single-file HTML CSS code do"><div>Build Neon UI</div><span>💻</span></div>
       <div class="cd" data-q="Short Hindi mein samjhao ki AI kaise kaam karta hai"><div>Explain a topic</div><span>💡</span></div>
-      <div class="cd" data-q="Ek zabardast attitude Hindi shayari likho"><div>Write Hindi Shayari</div><span>🔥</span></div>
+      <div class="cd" data-q="Ek zabardast attitude Hindi shayari likho"><div>Hindi Shayari</div><span>🔥</span></div>
     </div></div>`;
-    chat.querySelectorAll('.cd').forEach(c=>c.onclick=()=>{pr.value=c.dataset.q;send()});
+    chat.querySelectorAll('.cd').forEach(c=>c.onclick=()=>{beep(640,.05);pr.value=c.dataset.q;send()});
     return;
   }
   s.msgs.forEach(m=>addDOM(m.t,m.r,m.mt,m.img));
 }
 renderChat();
 
-pr.oninput=()=>wc.textContent=pr.value.length+' chars';
-$('mn').onclick=()=>{renderSL();sb.classList.add('show')};$('csb').onclick=()=>sb.classList.remove('show');
-$('nc').onclick=()=>{const s={id:'s'+Date.now(),title:'New chat',msgs:[]};sessions.unshift(s);curId=s.id;saveS();renderChat();sb.classList.remove('show')};
+pr.oninput=()=>{
+  wc.textContent=pr.value.length+' chars';
+  slpop.classList.toggle('show',pr.value==='/');
+};
+slpop.querySelectorAll('.slit').forEach(b=>b.onclick=()=>{
+  const c=b.dataset.cmd;slpop.classList.remove('show');beep(700,.04);
+  if(c==='/clear'){$('nc').click();pr.value='';return}
+  if(c==='/img '){pr.value='';pr.placeholder='Image prompt likho...';pr.focus();return}
+  pr.value=c;pr.focus();wc.textContent=pr.value.length+' chars';
+});
+
+$('mn').onclick=()=>{beep(520,.04);renderSL();sb.classList.add('show')};$('csb').onclick=()=>sb.classList.remove('show');
+$('nc').onclick=()=>{beep(600,.05);const s={id:'s'+Date.now(),title:'New chat',msgs:[]};sessions.unshift(s);curId=s.id;saveS();renderChat();sb.classList.remove('show')};
 $('cpv').onclick=()=>pv.classList.remove('show');
-$('fmBtn').onclick=()=>{fs=Math.max(0.76,fs-0.06);localStorage.setItem('f_fs13',fs);applyFs()};
-$('fpBtn').onclick=()=>{fs=Math.min(1.24,fs+0.06);localStorage.setItem('f_fs13',fs);applyFs()};
+$('fmBtn').onclick=()=>{fs=Math.max(0.76,fs-0.06);localStorage.setItem('f_fs14',fs);applyFs()};
+$('fpBtn').onclick=()=>{fs=Math.min(1.24,fs+0.06);localStorage.setItem('f_fs14',fs);applyFs()};
+$('sfxBtn').onclick=()=>{sfxOn=!sfxOn;localStorage.setItem('f_sfx14',sfxOn?'1':'0');$('sfxBtn').textContent='🔊  Sci-Fi SFX: '+(sfxOn?'ON':'OFF');beep(740,.05)};
 $('sSrch').onclick=()=>{sb.classList.remove('show');$('srchBar').classList.add('show');$('srchIn').focus()};
 $('srchX').onclick=()=>{$('srchBar').classList.remove('show');$('srchIn').value='';document.querySelectorAll('.ms').forEach(x=>x.style.display='')};
 $('srchIn').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.ms').forEach(x=>{x.style.display=x.innerText.toLowerCase().includes(q)?'':'none'})};
@@ -318,15 +317,10 @@ $('expBtn').onclick=()=>{
   a.download=(s.title.replace(/[^a-z0-9]/gi,'_')||'faizan_chat')+'.txt';a.click();
 };
 
-let tSec=1500,tInt=null;
-const fmtT=()=>`${String(Math.floor(tSec/60)).padStart(2,'0')}:${String(tSec%60).padStart(2,'0')}`;
+let tSec=1500,tInt=null;const fmtT=()=>`${String(Math.floor(tSec/60)).padStart(2,'0')}:${String(tSec%60).padStart(2,'0')}`;
 $('sTmr').onclick=()=>{sb.classList.remove('show');$('tmrBar').classList.add('show')};
 $('tmrX').onclick=()=>$('tmrBar').classList.remove('show');
-$('tmrGo').onclick=()=>{
-  if(tInt){clearInterval(tInt);tInt=null;$('tmrGo').textContent='Start';return}
-  $('tmrGo').textContent='Pause';
-  tInt=setInterval(()=>{tSec--;$('tmrTxt').textContent=fmtT();if(tSec<=0){clearInterval(tInt);tInt=null;$('tmrGo').textContent='Start';spk('Study session complete! 5 minute break le lo.')}},1000);
-};
+$('tmrGo').onclick=()=>{if(tInt){clearInterval(tInt);tInt=null;$('tmrGo').textContent='Start';return}$('tmrGo').textContent='Pause';tInt=setInterval(()=>{tSec--;$('tmrTxt').textContent=fmtT();if(tSec<=0){clearInterval(tInt);tInt=null;$('tmrGo').textContent='Start';spk('Focus session complete! 5 minute break le lo.')}},1000)};
 $('tmrRs').onclick=()=>{clearInterval(tInt);tInt=null;tSec=1500;$('tmrTxt').textContent=fmtT();$('tmrGo').textContent='Start'};
 
 $('up').onclick=()=>$('fi').click();
@@ -334,42 +328,40 @@ $('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileRea
 $('ix').onclick=()=>{imgB64='';$('fi').value='';$('imgp').style.display='none'};
 
 async function ask(txt){
+  const t0=performance.now();
   const r=await fetch(API+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:txt})});
-  const j=await r.json();
-  if(j&&j.ok&&j.reply)return{ok:1,tx:j.reply,m:(j.model||'py').replace('gemini-','')+' • PY'};
+  const j=await r.json();const sec=((performance.now()-t0)/1000).toFixed(1)+'s';
+  if(j&&j.ok&&j.reply)return{ok:1,tx:j.reply,m:sec+' • PY'};
   return{ok:0,err:j?.error||'Server error'};
 }
 
 async function send(){
-  const txt=pr.value.trim();if(!txt&&!imgB64)return;
+  const txt=pr.value.trim();if(!txt&&!imgB64)return;beep(580,.05,'triangle');slpop.classList.remove('show');
   if(txt.startsWith('=')&&/^=[0-9+\-*/().%\s]+$/.test(txt)){
-    try{const res=Function('return '+txt.slice(1))();addDOM(txt,'u','');addDOM('**Result:** '+res,'b','CALC');pr.value='';wc.textContent='0 chars';return}catch(e){}
+    try{const res=Function('return '+txt.slice(1))();addDOM(txt,'u','');addDOM('**Result:** '+res,'b','0.0s • CALC');pr.value='';wc.textContent='0 chars';beep(880,.05);return}catch(e){}
   }
   const s=cur(),preview=imgB64?`data:${imgMime};base64,${imgB64}`:'';
   addDOM(txt,'u','',preview);s.msgs.push({t:txt,r:'u',mt:'',img:preview});
   if(s.title==='New chat'&&txt)s.title=txt.slice(0,22);saveS();
   pr.value='';wc.textContent='0 chars';imgB64='';$('fi').value='';$('imgp').style.display='none';
-  const ld=addDOM('Thinking...','b','');
+  const ld=addDOM('','b','',null,true);
   try{
     const o=await ask(txt);
-    if(o.ok){ld.dataset.raw=o.tx;ld.querySelector('.md').innerHTML=fmt(o.tx);ld.querySelector('.mt').textContent=o.m;bindCode(ld);s.msgs.push({t:o.tx,r:'b',mt:o.m});saveS()}
+    if(o.ok){typeOut(ld,o.tx,o.m);s.msgs.push({t:o.tx,r:'b',mt:o.m});saveS()}
     else{ld.querySelector('.md').innerHTML=fmt('Error: '+o.err);ld.querySelector('.mt').textContent='ERR'}
   }catch(e){ld.querySelector('.md').innerHTML=fmt('Network error: '+e.message);ld.querySelector('.mt').textContent='ERR'}
 }
 $('sd').onclick=send;pr.onkeydown=e=>{if(e.key==='Enter')send()};
 
 $('ig').onclick=async()=>{
-  const txt=pr.value.trim();if(!txt){pr.placeholder='Image prompt likho...';pr.focus();return}
+  const txt=pr.value.trim();if(!txt){pr.placeholder='Image prompt likho...';pr.focus();return}beep(680,.06,'triangle');
   const s=cur();addDOM('🎨 '+txt,'u','');s.msgs.push({t:'🎨 '+txt,r:'u',mt:''});saveS();
-  pr.value='';wc.textContent='0 chars';const ld=addDOM('Image bana raha hoon...','b','IMG');
+  pr.value='';wc.textContent='0 chars';const ld=addDOM('','b','IMG',null,true);
   try{
     const r=await fetch(API+'/image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:txt})});
     const j=await r.json();
-    if(j&&j.ok&&j.image){
-      ld.querySelector('.md').innerHTML=`<img src="${j.image}">`;
-      ld.querySelector('.mt').textContent=(j.model||'IMG')+' • PY';
-      s.msgs.push({t:'',r:'b',mt:(j.model||'IMG')+' • PY',img:j.image});saveS();
-    }else{ld.querySelector('.md').innerHTML=fmt('Image error: '+(j?.error||'Quota issue'));ld.querySelector('.mt').textContent='ERR'}
+    if(j&&j.ok&&j.image){ld.querySelector('.md').innerHTML=`<img src="${j.image}">`;ld.querySelector('.mt').textContent='IMG • PY';s.msgs.push({t:'',r:'b',mt:'IMG • PY',img:j.image});saveS();beep(900,.06)}
+    else{ld.querySelector('.md').innerHTML=fmt('Image error: '+(j?.error||'Quota issue'));ld.querySelector('.mt').textContent='ERR'}
   }catch(e){ld.querySelector('.md').innerHTML=fmt('Server error: '+e.message);ld.querySelector('.mt').textContent='ERR'}
 };
 
@@ -378,9 +370,9 @@ if(SR){
   rec=new SR();rec.lang='hi-IN';rec.interimResults=false;rec.maxAlternatives=1;
   rec.onresult=async e=>{
     const q=e.results[0][0].transcript.trim();if(!q)return;busyLv=1;try{rec.stop()}catch(x){}
-    lvs.textContent='You: '+q;lvt.textContent='Thinking...';
+    lvs.textContent='You: '+q;lvt.textContent='Neural Core...';
     const s=cur();addDOM(q,'u','');s.msgs.push({t:q,r:'u',mt:''});saveS();
-    const ld=addDOM('...','b','Live');
+    const ld=addDOM('','b','Live',null,true);
     try{
       const o=await ask(q);
       if(o.ok){ld.dataset.raw=o.tx;ld.querySelector('.md').innerHTML=fmt(o.tx);ld.querySelector('.mt').textContent=o.m;bindCode(ld);s.msgs.push({t:o.tx,r:'b',mt:o.m});saveS();lvt.textContent='Speaking...';lvs.textContent=o.tx.slice(0,130);spk(o.tx,()=>{busyLv=0;if(lvOn)setTimeout(startL,350)})}
@@ -391,7 +383,7 @@ if(SR){
   rec.onend=()=>{if(lvOn&&!busyLv)setTimeout(startL,450)};
 }
 function startL(){if(!lvOn||!rec||busyLv)return;lvt.textContent='Listening...';try{rec.start()}catch(e){}}
-$('lvb').onclick=()=>{if(!rec){alert('Mic supported nahi hai');return}lvOn=1;lvm.classList.add('show');startL()};
+$('lvb').onclick=()=>{if(!rec){alert('Mic supported nahi hai');return}beep(720,.05);lvOn=1;lvm.classList.add('show');startL()};
 $('endLv').onclick=()=>{lvOn=0;lvm.classList.remove('show');if(rec)try{rec.stop()}catch(e){}if('speechSynthesis'in window)speechSynthesis.cancel()};
 })();
 </script>
