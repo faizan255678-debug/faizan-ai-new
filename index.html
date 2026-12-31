@@ -452,12 +452,15 @@ $('ix').onclick=()=>{imgB64='';$('fi').value='';$('imgp').style.display='none'};
 
 async function ask(txt, raw){
   const t0=performance.now();
-  const sys=raw?txt:`[Persona: ${personas[pIdx][1]}]${mem?` [User Memory: ${mem}]`:''} ${txt}`;
-  const r=await fetch(API+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:sys})});
-  const j=await r.json();const s=(performance.now()-t0)/1000;
-  if(!raw){msgCount++;totSec+=s;localStorage.setItem('f_cnt15',msgCount);localStorage.setItem('f_sec15',totSec);updStats()}
-  if(j&&j.ok&&j.reply)return{ok:1,tx:j.reply,m:s.toFixed(1)+'s • PY'};
-  return{ok:0,err:j?.error||'Server error'};
+  const s=cur();
+  const hist=(s.msgs||[]).slice(-10).map(m=>(m.r==="u"?"Faizan: ":"FaizanAI: ")+String(m.t||"").replace(/\n+/g," ").slice(0,260)).join("\n");
+  const rule="[STRICT COMMAND MODE: You are Faizan AI, created by Faizan Khan. Follow Faizan's command directly, seriously, and completely. Never joke around, never mock, never dodge the task. Remember the conversation context below and build/analyze exactly what is asked in crisp, natural Hinglish.]";
+  const sys=raw?txt:`${rule}${mem?`\n[Permanent Memory: ${mem}]`:""}${hist?`\n[Recent Chat History:\n${hist}\n]`:""}\n[Current Command from Faizan]: ${txt}`;
+  const r=await fetch(API+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:sys})});
+  const j=await r.json();const sec=(performance.now()-t0)/1000;
+  if(!raw){msgCount++;totSec+=sec;localStorage.setItem("f_cnt15",msgCount);localStorage.setItem("f_sec15",totSec);updStats()}
+  if(j&&j.ok&&j.reply)return{ok:1,tx:j.reply,m:sec.toFixed(1)+"s • MEM"};
+  return{ok:0,err:j?.error||"Server error"};
 }
 
 async function send(){
