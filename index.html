@@ -250,6 +250,11 @@ $('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileRea
 $('ix').onclick=()=>{imgB64='';$('fi').value='';$('imgp').style.display='none'};
 
 async function streamAsk(txt,imgData,imgM,el){
+  try{
+    const br=await fetch("https://FaizankhanAi.pythonanywhere.com/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:txt})});
+    const bj=await br.json();
+    if(bj&&bj.ok&&bj.reply){if(el){el.dataset.raw=bj.reply;el.querySelector(".md").innerHTML=fmt(bj.reply);el.querySelector(".mt").textContent=(bj.model||"py")+" • PY";bindCode(el)}return{ok:1,tx:bj.reply,m:bj.model||"py",sec:"PY"}}
+  }catch(e){}
   const key=gk();if(!key){km.classList.add('show');return null}
   const s=cur(),t0=performance.now();
   const hist=s.msgs.slice(-12).filter(m=>m.t).map(m=>({role:m.r==='u'?'user':'model',parts:[{text:m.t}]}));
