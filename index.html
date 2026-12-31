@@ -18,24 +18,18 @@
       --danger: #ff4d6d;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
       height: 100dvh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    /* Header */
     header {
       background: rgba(11, 20, 25, 0.96);
       border-bottom: 1px solid var(--border);
@@ -46,375 +40,56 @@
       z-index: 20;
     }
 
-    .brand-area {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand-area { display: flex; align-items: center; gap: 10px; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
+    .brand-title { font-size: 1.1rem; font-weight: 800; color: #fff; }
+    .model-badge { font-size: 0.68rem; font-weight: 600; color: var(--neon); background: rgba(0,245,155,0.1); border: 1px solid rgba(0,245,155,0.35); padding: 2px 7px; border-radius: 12px; }
 
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--neon);
-      box-shadow: 0 0 10px var(--neon);
-      animation: pulse 2s infinite;
-    }
+    .header-actions { display: flex; gap: 8px; }
+    .hdr-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .brand-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #fff;
-    }
-
-    .model-badge {
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--neon);
-      background: rgba(0, 245, 155, 0.1);
-      border: 1px solid rgba(0, 245, 155, 0.35);
-      padding: 2px 7px;
-      border-radius: 12px;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .hdr-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .hdr-btn:active {
-      background: #1a2f3a;
-    }
-
-    /* Quick Prompt Chips */
-    .chips-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 10px 12px;
-      background: #070f13;
-      border-bottom: 1px solid var(--border);
-      scrollbar-width: none;
-    }
+    .chips-bar { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: #070f13; border-bottom: 1px solid var(--border); scrollbar-width: none; }
     .chips-bar::-webkit-scrollbar { display: none; }
+    .chip { white-space: nowrap; background: var(--surface-2); border: 1px solid var(--border); color: var(--cyan); padding: 7px 13px; border-radius: 18px; font-size: 0.82rem; font-weight: 500; cursor: pointer; }
 
-    .chip {
-      white-space: nowrap;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--cyan);
-      padding: 7px 13px;
-      border-radius: 18px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
+    #chat { flex: 1; overflow-y: auto; padding: 16px 12px; display: flex; flex-direction: column; gap: 14px; }
 
-    .chip:active {
-      border-color: var(--neon);
-      color: var(--neon);
-    }
+    .msg { max-width: 90%; padding: 12px 15px; border-radius: 14px; font-size: 0.96rem; line-height: 1.6; word-wrap: break-word; overflow-wrap: break-word; }
+    .msg.user { align-self: flex-end; background: var(--user-bg); border: 1px solid rgba(0,217,255,0.35); color: #fff; border-bottom-right-radius: 4px; }
+    .msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--neon); color: var(--text); border-bottom-left-radius: 4px; }
 
-    /* Chat Container */
-    #chat {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      scroll-behavior: smooth;
-    }
+    .bot-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.75rem; font-weight: 700; color: var(--neon); }
+    .bot-model-name { color: var(--muted); font-weight: 500; font-size: 0.7rem; }
+    .msg-content p { margin-bottom: 6px; }
+    .msg-content p:last-child { margin-bottom: 0; }
+    .msg-img { max-width: 100%; max-height: 220px; border-radius: 8px; margin-bottom: 8px; display: block; border: 1px solid var(--border); }
 
-    .msg {
-      max-width: 90%;
-      padding: 12px 15px;
-      border-radius: 14px;
-      font-size: 0.96rem;
-      line-height: 1.6;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
+    .code-wrap { margin: 10px 0; background: #03070a; border: 1px solid #264250; border-radius: 8px; overflow: hidden; }
+    .code-top { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: #0c1921; border-bottom: 1px solid #1e353f; font-size: 0.72rem; color: var(--cyan); font-weight: 600; }
+    .copy-code-btn { background: rgba(0,245,155,0.12); border: 1px solid rgba(0,245,155,0.4); color: var(--neon); padding: 3px 8px; border-radius: 5px; font-size: 0.7rem; cursor: pointer; }
+    .code-wrap pre { padding: 10px; overflow-x: auto; font-family: monospace; font-size: 0.82rem; line-height: 1.45; color: #e2e8f0; }
 
-    .msg.user {
-      align-self: flex-end;
-      background: var(--user-bg);
-      border: 1px solid rgba(0, 217, 255, 0.35);
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
+    .msg-actions { display: flex; gap: 8px; margin-top: 10px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .act-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); font-size: 0.74rem; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
 
-    .msg.bot {
-      align-self: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--neon);
-      color: var(--text);
-      border-bottom-left-radius: 4px;
-    }
+    #imgPreviewBar { display: none; padding: 8px 14px; background: var(--surface); border-top: 1px solid var(--border); align-items: center; justify-content: space-between; }
+    #imgPreviewBar img { height: 46px; border-radius: 6px; border: 1px solid var(--neon); }
 
-    .bot-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--neon);
-    }
+    footer { background: rgba(11,20,25,0.98); border-top: 1px solid var(--border); padding: 10px 10px 12px; display: flex; align-items: center; gap: 8px; }
+    .tool-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 42px; height: 42px; border-radius: 50%; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .tool-btn.recording { border-color: var(--danger); background: rgba(255,77,109,0.2); }
+    #prompt { flex: 1; background: #050b0e; border: 1px solid var(--border); color: #fff; padding: 12px 15px; border-radius: 24px; font-size: 0.96rem; outline: none; }
+    #prompt:focus { border-color: var(--neon); }
+    #sendBtn { background: linear-gradient(135deg, var(--neon), var(--cyan)); border: none; color: #020806; font-weight: 800; width: 44px; height: 44px; border-radius: 50%; font-size: 1.15rem; cursor: pointer; flex-shrink: 0; }
 
-    .bot-model-name {
-      color: var(--muted);
-      font-weight: 500;
-      font-size: 0.7rem;
-    }
-
-    .msg-content p {
-      margin-bottom: 6px;
-    }
-    .msg-content p:last-child {
-      margin-bottom: 0;
-    }
-
-    .msg-content strong {
-      color: #fff;
-    }
-
-    .msg-img {
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      display: block;
-      border: 1px solid var(--border);
-    }
-
-    /* Code Block */
-    .code-wrap {
-      margin: 10px 0;
-      background: #03070a;
-      border: 1px solid #264250;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .code-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 10px;
-      background: #0c1921;
-      border-bottom: 1px solid #1e353f;
-      font-size: 0.72rem;
-      color: var(--cyan);
-      font-weight: 600;
-    }
-
-    .copy-code-btn {
-      background: rgba(0, 245, 155, 0.12);
-      border: 1px solid rgba(0, 245, 155, 0.4);
-      color: var(--neon);
-      padding: 3px 8px;
-      border-radius: 5px;
-      font-size: 0.7rem;
-      cursor: pointer;
-    }
-
-    .code-wrap pre {
-      padding: 10px;
-      overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      line-height: 1.45;
-      color: #e2e8f0;
-    }
-
-    /* Message Footer Actions */
-    .msg-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .act-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.74rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .act-btn:active {
-      color: var(--neon);
-      border-color: var(--neon);
-    }
-
-    /* Image Preview Bar */
-    #imgPreviewBar {
-      display: none;
-      padding: 8px 14px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    #imgPreviewBar img {
-      height: 46px;
-      border-radius: 6px;
-      border: 1px solid var(--neon);
-    }
-
-    /* Input Footer */
-    footer {
-      background: rgba(11, 20, 25, 0.98);
-      border-top: 1px solid var(--border);
-      padding: 10px 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tool-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .tool-btn.recording {
-      border-color: var(--danger);
-      background: rgba(255, 77, 109, 0.2);
-      animation: pulse 1s infinite;
-    }
-
-    #prompt {
-      flex: 1;
-      background: #050b0e;
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 12px 15px;
-      border-radius: 24px;
-      font-size: 0.96rem;
-      outline: none;
-    }
-
-    #prompt:focus {
-      border-color: var(--neon);
-    }
-
-    #sendBtn {
-      background: linear-gradient(135deg, var(--neon), var(--cyan));
-      border: none;
-      color: #020806;
-      font-weight: 800;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      font-size: 1.15rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Settings Modal */
-    .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(4px);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--neon);
-      width: 100%;
-      max-width: 400px;
-      padding: 20px;
-      border-radius: 14px;
-    }
-
-    .modal h3 {
-      color: var(--neon);
-      margin-bottom: 14px;
-      font-size: 1.1rem;
-    }
-
-    .modal label {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .modal input {
-      width: 100%;
-      padding: 12px;
-      background: #050b0e;
-      border: 1px solid var(--border);
-      color: #fff;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      font-size: 0.92rem;
-    }
-
-    .modal-btns {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .btn-save {
-      background: var(--neon);
-      color: #020806;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-close {
-      background: var(--surface-2);
-      color: #fff;
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal { background: var(--surface); border: 1px solid var(--neon); width: 100%; max-width: 400px; padding: 20px; border-radius: 14px; }
+    .modal h3 { color: var(--neon); margin-bottom: 14px; font-size: 1.1rem; }
+    .modal label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+    .modal input { width: 100%; padding: 12px; background: #050b0e; border: 1px solid var(--border); color: #fff; border-radius: 8px; margin-bottom: 16px; font-size: 0.92rem; }
+    .modal-btns { display: flex; justify-content: flex-end; gap: 10px; }
+    .btn-save { background: var(--neon); color: #020806; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-close { background: var(--surface-2); color: #fff; border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -426,16 +101,16 @@
       <span class="model-badge" id="modelBadge">AUTO</span>
     </div>
     <div class="header-actions">
-      <button class="hdr-btn" id="clearChat" title="Clear Chat">🗑️</button>
-      <button class="hdr-btn" id="openSettings">⚙️ Key</button>
+      <button class="hdr-btn" id="clearChat" type="button">🗑️</button>
+      <button class="hdr-btn" id="openSettings" type="button">⚙️ Key</button>
     </div>
   </header>
 
   <div class="chips-bar">
-    <button class="chip" onclick="quickAsk('NEET Biology Cell chapter se 5 VVI MCQ Hindi mein answer ke saath do')">NEET 5 MCQ</button>
-    <button class="chip" onclick="quickAsk('Ek sundar neon login page ka complete HTML CSS code do')">Neon Login HTML</button>
-    <button class="chip" onclick="quickAsk('Mujhe 2 minute mein yaad karne ki smart study trick batao')">Study Trick</button>
-    <button class="chip" onclick="quickAsk('Ek mast Hindi attitude shayari likho')">Hindi Shayari</button>
+    <button class="chip" type="button" data-q="NEET Biology Cell chapter se 5 VVI MCQ Hindi mein answer ke saath do">NEET 5 MCQ</button>
+    <button class="chip" type="button" data-q="Ek sundar neon login page ka complete HTML CSS code do">Neon Login HTML</button>
+    <button class="chip" type="button" data-q="Mujhe 2 minute mein yaad karne ki smart study trick batao">Study Trick</button>
+    <button class="chip" type="button" data-q="Ek mast Hindi attitude shayari likho">Hindi Shayari</button>
   </div>
 
   <div id="chat"></div>
@@ -445,276 +120,316 @@
       <img id="previewThumb" src="" alt="preview" />
       <span style="font-size:0.82rem;color:var(--neon);">Photo ready hai</span>
     </div>
-    <button class="hdr-btn" id="removeImg">✕ Hatao</button>
+    <button class="hdr-btn" id="removeImg" type="button">✕ Hatao</button>
   </div>
 
   <footer>
     <input type="file" id="imgInput" accept="image/*" style="display:none" />
-    <button class="tool-btn" id="imgBtn" title="Photo Upload">📷</button>
-    <button class="tool-btn" id="micBtn" title="Bolkar Likho">🎤</button>
+    <button class="tool-btn" id="imgBtn" type="button">📷</button>
+    <button class="tool-btn" id="micBtn" type="button">🎤</button>
     <input type="text" id="prompt" placeholder="Sawaal puchho ya code likhwao..." autocomplete="off" />
-    <button id="sendBtn" title="Send">➤</button>
+    <button id="sendBtn" type="button">➤</button>
   </footer>
 
-  <!-- Settings Modal -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
       <h3>⚙️ Gemini API Settings</h3>
       <label for="apiKeyInput">Apni Gemini API Key yahan paste karo:</label>
       <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
       <div class="modal-btns">
-        <button class="btn-close" id="closeSettings">Band karo</button>
-        <button class="btn-save" id="saveSettings">Save karo</button>
+        <button class="btn-close" id="closeSettings" type="button">Band karo</button>
+        <button class="btn-save" id="saveSettings" type="button">Save karo</button>
       </div>
     </div>
   </div>
 
   <script>
-    // Auto-Switch Models List (Sabse fast aur available models)
-    const MODELS = [
-      "gemini-2.5-flash",
-      "gemini-2.5-flash-lite",
-      "gemini-3.5-flash",
-      "gemini-3.8-flash",
-      "gemini-2.0-flash-lite"
-    ];
+    document.addEventListener("DOMContentLoaded", function () {
+      const MODELS = [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-3.8-flash",
+        "gemini-2.0-flash-lite"
+      ];
 
-    const chatEl = document.getElementById("chat");
-    const promptEl = document.getElementById("prompt");
-    const sendBtn = document.getElementById("sendBtn");
-    const modelBadge = document.getElementById("modelBadge");
-    const modal = document.getElementById("settingsModal");
-    const apiKeyInput = document.getElementById("apiKeyInput");
-    const imgInput = document.getElementById("imgInput");
-    const imgPreviewBar = document.getElementById("imgPreviewBar");
-    const previewThumb = document.getElementById("previewThumb");
-    const micBtn = document.getElementById("micBtn");
+      const chatEl = document.getElementById("chat");
+      const promptEl = document.getElementById("prompt");
+      const sendBtn = document.getElementById("sendBtn");
+      const modelBadge = document.getElementById("modelBadge");
+      const modal = document.getElementById("settingsModal");
+      const apiKeyInput = document.getElementById("apiKeyInput");
+      const imgInput = document.getElementById("imgInput");
+      const imgPreviewBar = document.getElementById("imgPreviewBar");
+      const previewThumb = document.getElementById("previewThumb");
+      const micBtn = document.getElementById("micBtn");
 
-    let selectedImageBase64 = null;
-    let selectedImageMime = "image/jpeg";
-    let chatHistory = JSON.parse(localStorage.getItem("faizan_chat_history") || "[]");
-
-    // Load API Key
-    apiKeyInput.value = localStorage.getItem("f_key") || localStorage.getItem("faizan_gemini_key") || "";
-
-    function getApiKey() {
-      return localStorage.getItem("f_key") || localStorage.getItem("faizan_gemini_key") || "";
-    }
-
-    // Simple Markdown & Code Block Formatter
-    function formatMessage(text) {
-      const escaped = text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-
-      const parts = escaped.split(/```(\w+)?\n([\s\S]*?)```/g);
-      let html = "";
-      for (let i = 0; i < parts.length; i += 3) {
-        let normalText = parts[i] || "";
-        // Bold **text**
-        normalText = normalText.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-        normalText = normalText.replace(/\n/g, "<br>");
-        if (normalText.trim()) {
-          html += `<p>${normalText}</p>`;
-        }
-        if (i + 2 < parts.length) {
-          const lang = parts[i + 1] || "code";
-          const code = parts[i + 2] || "";
-          const rawId = "code_" + Math.random().toString(36).slice(2, 9);
-          html += `
-            <div class="code-wrap">
-              <div class="code-top">
-                <span>${lang.toUpperCase()}</span>
-                <button class="copy-code-btn" onclick="copyCode('${rawId}', this)">Copy Code</button>
-              </div>
-              <pre id="${rawId}">${code}</pre>
-            </div>
-          `;
-        }
+      let selectedImageBase64 = null;
+      let selectedImageMime = "image/jpeg";
+      let chatHistory = [];
+      try {
+        chatHistory = JSON.parse(localStorage.getItem("faizan_chat_history") || "[]");
+      } catch (e) {
+        chatHistory = [];
       }
-      return html;
-    }
 
-    window.copyCode = function(id, btn) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      navigator.clipboard.writeText(el.innerText);
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy Code"), 1200);
-    };
+      function getApiKey() {
+        return localStorage.getItem("f_key") || localStorage.getItem("faizan_gemini_key") || "";
+      }
 
-    function renderMsg(text, role = "bot", modelUsed = "", imgData = null, save = false) {
-      const div = document.createElement("div");
-      div.className = `msg ${role}`;
+      apiKeyInput.value = getApiKey();
 
-      if (role === "bot") {
-        const header = document.createElement("div");
-        header.className = "bot-header";
-        header.innerHTML = `<span>Faizan AI</span><span class="bot-model-name">${modelUsed}</span>`;
-        div.appendChild(header);
+      function formatMessage(text) {
+        const escaped = String(text || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
 
-        const content = document.createElement("div");
-        content.className = "msg-content";
-        content.innerHTML = formatMessage(text);
-        div.appendChild(content);
+        const parts = escaped.split(/```(\w+)?\n([\s\S]*?)```/g);
+        let html = "";
+        for (let i = 0; i < parts.length; i += 3) {
+          let normalText = parts[i] || "";
+          normalText = normalText.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+          normalText = normalText.replace(/\n/g, "<br>");
+          if (normalText.trim()) {
+            html += "<p>" + normalText + "</p>";
+          }
+          if (i + 2 < parts.length) {
+            const lang = parts[i + 1] || "code";
+            const code = parts[i + 2] || "";
+            const rawId = "code_" + Math.random().toString(36).slice(2, 9);
+            html += '<div class="code-wrap"><div class="code-top"><span>' + lang.toUpperCase() + '</span><button class="copy-code-btn" type="button" data-target="' + rawId + '">Copy Code</button></div><pre id="' + rawId + '">' + code + '</pre></div>';
+          }
+        }
+        return html;
+      }
 
-        const actions = document.createElement("div");
-        actions.className = "msg-actions";
+      function renderMsg(text, role, modelUsed, imgData, save) {
+        const div = document.createElement("div");
+        div.className = "msg " + role;
 
-        const sunoBtn = document.createElement("button");
-        sunoBtn.className = "act-btn";
-        sunoBtn.textContent = "🔊 Suno";
-        sunoBtn.onclick = () => {
-          speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text.replace(/```[\s\S]*?```/g, "code block"));
-          u.lang = "hi-IN";
-          speechSynthesis.speak(u);
-        };
+        if (role === "bot") {
+          const header = document.createElement("div");
+          header.className = "bot-header";
+          header.innerHTML = '<span>Faizan AI</span><span class="bot-model-name">' + (modelUsed || "") + '</span>';
+          div.appendChild(header);
 
-        const copyBtn = document.createElement("button");
-        copyBtn.className = "act-btn";
-        copyBtn.textContent = "📋 Copy";
-        copyBtn.onclick = () => {
-          navigator.clipboard.writeText(text);
-          copyBtn.textContent = "✅ Copied";
-          setTimeout(() => (copyBtn.textContent = "📋 Copy"), 1200);
-        };
+          const content = document.createElement("div");
+          content.className = "msg-content";
+          content.innerHTML = formatMessage(text);
+          div.appendChild(content);
 
-        actions.appendChild(sunoBtn);
-        actions.appendChild(copyBtn);
-        div.appendChild(actions);
+          content.querySelectorAll(".copy-code-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const target = document.getElementById(btn.getAttribute("data-target"));
+              if (target && navigator.clipboard) {
+                navigator.clipboard.writeText(target.innerText);
+                btn.textContent = "Copied!";
+                setTimeout(function () { btn.textContent = "Copy Code"; }, 1200);
+              }
+            });
+          });
+
+          const actions = document.createElement("div");
+          actions.className = "msg-actions";
+
+          const sunoBtn = document.createElement("button");
+          sunoBtn.className = "act-btn";
+          sunoBtn.type = "button";
+          sunoBtn.textContent = "🔊 Suno";
+          sunoBtn.addEventListener("click", function () {
+            if ("speechSynthesis" in window) {
+              speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(String(text).replace(/```[\s\S]*?```/g, "code block"));
+              u.lang = "hi-IN";
+              speechSynthesis.speak(u);
+            }
+          });
+
+          const copyBtn = document.createElement("button");
+          copyBtn.className = "act-btn";
+          copyBtn.type = "button";
+          copyBtn.textContent = "📋 Copy";
+          copyBtn.addEventListener("click", function () {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(text);
+              copyBtn.textContent = "✅ Copied";
+              setTimeout(function () { copyBtn.textContent = "📋 Copy"; }, 1200);
+            }
+          });
+
+          actions.appendChild(sunoBtn);
+          actions.appendChild(copyBtn);
+          div.appendChild(actions);
+        } else {
+          if (imgData) {
+            const im = document.createElement("img");
+            im.src = imgData;
+            im.className = "msg-img";
+            div.appendChild(im);
+          }
+          const p = document.createElement("div");
+          p.textContent = text;
+          div.appendChild(p);
+        }
+
+        chatEl.appendChild(div);
+        chatEl.scrollTop = chatEl.scrollHeight;
+
+        if (save) {
+          chatHistory.push({ text: text, role: role, modelUsed: modelUsed || "" });
+          if (chatHistory.length > 40) chatHistory.shift();
+          try {
+            localStorage.setItem("faizan_chat_history", JSON.stringify(chatHistory));
+          } catch (e) {}
+        }
+        return div;
+      }
+
+      if (chatHistory.length > 0) {
+        chatHistory.forEach(function (m) {
+          renderMsg(m.text, m.role, m.modelUsed, null, false);
+        });
       } else {
-        if (imgData) {
-          const im = document.createElement("img");
-          im.src = imgData;
-          im.className = "msg-img";
-          div.appendChild(im);
+        renderMsg("Namaste bhai! Faizan AI Pro ready hai. Sawaal puchho, code likhwao, ya photo upload karo.", "bot", "ONLINE", null, false);
+        if (!getApiKey()) {
+          renderMsg("Pehli baar chalane ke liye upar **⚙️ Key** button daba kar apni Gemini API Key save karo.", "bot", "SETUP", null, false);
         }
-        const p = document.createElement("div");
-        p.textContent = text;
-        div.appendChild(p);
       }
 
-      chatEl.appendChild(div);
-      chatEl.scrollTop = chatEl.scrollHeight;
-
-      if (save) {
-        chatHistory.push({ text, role, modelUsed });
-        if (chatHistory.length > 40) chatHistory.shift();
-        localStorage.setItem("faizan_chat_history", JSON.stringify(chatHistory));
-      }
-      return div;
-    }
-
-    // Restore chat history or show welcome
-    if (chatHistory.length > 0) {
-      chatHistory.forEach(m => renderMsg(m.text, m.role, m.modelUsed, null, false));
-    } else {
-      renderMsg("Namaste bhai! Faizan AI Pro ready hai. Sawaal puchho, code likhwao, photo upload karo, ya mic se bolkar puchho.", "bot", "ONLINE");
-      if (!getApiKey()) {
-        renderMsg("Pehli baar chalane ke liye upar **⚙️ Key** button daba kar apni Gemini API Key save karo.", "bot", "SETUP");
-      }
-    }
-
-    // Settings Modal
-    document.getElementById("openSettings").onclick = () => (modal.style.display = "flex");
-    document.getElementById("closeSettings").onclick = () => (modal.style.display = "none");
-    document.getElementById("saveSettings").onclick = () => {
-      const k = apiKeyInput.value.trim();
-      localStorage.setItem("f_key", k);
-      modal.style.display = "none";
-      renderMsg("✅ API Key save ho gayi! Ab kuch bhi puchh sakte ho.", "bot", "READY");
-    };
-
-    // Clear Chat
-    document.getElementById("clearChat").onclick = () => {
-      chatHistory = [];
-      localStorage.removeItem("faizan_chat_history");
-      chatEl.innerHTML = "";
-      renderMsg("Chat saaf ho gayi. Naya sawaal puchho!", "bot", "CLEAN");
-    };
-
-    // Image Upload
-    document.getElementById("imgBtn").onclick = () => imgInput.click();
-    imgInput.onchange = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      selectedImageMime = file.type || "image/jpeg";
-      const reader = new FileReader();
-      reader.onload = () => {
-        selectedImageBase64 = reader.result.split(",")[1];
-        previewThumb.src = reader.result;
-        imgPreviewBar.style.display = "flex";
-      };
-      reader.readAsDataURL(file);
-    };
-    document.getElementById("removeImg").onclick = () => {
-      selectedImageBase64 = null;
-      imgInput.value = "";
-      imgPreviewBar.style.display = "none";
-    };
-
-    // Voice Input (Hindi + English)
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRec) {
-      const rec = new SpeechRec();
-      rec.lang = "hi-IN";
-      rec.interimResults = false;
-      micBtn.onclick = () => {
-        micBtn.classList.add("recording");
-        rec.start();
-      };
-      rec.onresult = (e) => {
-        promptEl.value = e.results[0][0].transcript;
-        micBtn.classList.remove("recording");
-      };
-      rec.onerror = () => micBtn.classList.remove("recording");
-      rec.onend = () => micBtn.classList.remove("recording");
-    } else {
-      micBtn.style.display = "none";
-    }
-
-    function quickAsk(t) {
-      promptEl.value = t;
-      sendMessage();
-    }
-
-    // Smart Auto-Switch Send Function
-    async function sendMessage() {
-      const text = promptEl.value.trim();
-      if (!text && !selectedImageBase64) return;
-
-      const apiKey = getApiKey();
-      if (!apiKey) {
+      document.getElementById("openSettings").addEventListener("click", function () {
         modal.style.display = "flex";
-        return;
+      });
+      document.getElementById("closeSettings").addEventListener("click", function () {
+        modal.style.display = "none";
+      });
+      document.getElementById("saveSettings").addEventListener("click", function () {
+        localStorage.setItem("f_key", apiKeyInput.value.trim());
+        modal.style.display = "none";
+        renderMsg("✅ API Key save ho gayi! Ab kuch bhi puchh sakte ho.", "bot", "READY", null, false);
+      });
+
+      document.getElementById("clearChat").addEventListener("click", function () {
+        chatHistory = [];
+        localStorage.removeItem("faizan_chat_history");
+        chatEl.innerHTML = "";
+        renderMsg("Chat saaf ho gayi. Naya sawaal puchho!", "bot", "CLEAN", null, false);
+      });
+
+      document.querySelectorAll(".chip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          promptEl.value = btn.getAttribute("data-q") || "";
+          sendMessage();
+        });
+      });
+
+      document.getElementById("imgBtn").addEventListener("click", function () {
+        imgInput.click();
+      });
+      imgInput.addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        selectedImageMime = file.type || "image/jpeg";
+        const reader = new FileReader();
+        reader.onload = function () {
+          selectedImageBase64 = reader.result.split(",")[1];
+          previewThumb.src = reader.result;
+          imgPreviewBar.style.display = "flex";
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById("removeImg").addEventListener("click", function () {
+        selectedImageBase64 = null;
+        imgInput.value = "";
+        imgPreviewBar.style.display = "none";
+      });
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRec) {
+        const rec = new SpeechRec();
+        rec.lang = "hi-IN";
+        rec.interimResults = false;
+        micBtn.addEventListener("click", function () {
+          micBtn.classList.add("recording");
+          try { rec.start(); } catch (e) { micBtn.classList.remove("recording"); }
+        });
+        rec.onresult = function (e) {
+          promptEl.value = e.results[0][0].transcript;
+          micBtn.classList.remove("recording");
+        };
+        rec.onerror = function () { micBtn.classList.remove("recording"); };
+        rec.onend = function () { micBtn.classList.remove("recording"); };
+      } else {
+        micBtn.style.display = "none";
       }
 
-      const imgPreviewSrc = selectedImageBase64 ? previewThumb.src : null;
-      const parts = [];
-      if (text) parts.push({ text });
-      if (selectedImageBase64) {
-        parts.push({ inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } });
+      async function sendMessage() {
+        const text = promptEl.value.trim();
+        if (!text && !selectedImageBase64) return;
+
+        const apiKey = getApiKey();
+        if (!apiKey) {
+          modal.style.display = "flex";
+          return;
+        }
+
+        const imgPreviewSrc = selectedImageBase64 ? previewThumb.src : null;
+        const parts = [];
+        if (text) parts.push({ text: text });
+        if (selectedImageBase64) {
+          parts.push({ inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } });
+        }
+
+        renderMsg(text || "Is photo ko explain karo", "user", "", imgPreviewSrc, true);
+        promptEl.value = "";
+        selectedImageBase64 = null;
+        imgInput.value = "";
+        imgPreviewBar.style.display = "none";
+
+        const loader = renderMsg("Soch raha hoon...", "bot", "AUTO", null, false);
+
+        const lastGood = localStorage.getItem("faizan_last_model");
+        const tryList = lastGood
+          ? [lastGood].concat(MODELS.filter(function (m) { return m !== lastGood; }))
+          : MODELS;
+
+        let lastErr = "";
+        for (let i = 0; i < tryList.length; i++) {
+          const m = tryList[i];
+          modelBadge.textContent = m.replace("gemini-", "G").toUpperCase();
+          try {
+            const res = await fetch(
+              "https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent?key=" + encodeURIComponent(apiKey),
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ contents: [{ parts: parts }] })
+              }
+            );
+            const data = await res.json();
+            const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+            if (res.ok && reply) {
+              localStorage.setItem("faizan_last_model", m);
+              loader.remove();
+              renderMsg(reply, "bot", m, null, true);
+              return;
+            }
+            lastErr = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + res.status);
+          } catch (err) {
+            lastErr = err.message;
+          }
+        }
+
+        loader.remove();
+        modelBadge.textContent = "RETRY";
+        renderMsg("⚠️ Abhi saare models busy hain. Kripya 10 second baad try karo.\nError: " + lastErr, "bot", "ERR", null, false);
       }
 
-      renderMsg(text || "Is photo ko explain karo", "user", "", imgPreviewSrc, true);
-      promptEl.value = "";
-      selectedImageBase64 = null;
-      imgInput.value = "";
-      imgPreviewBar.style.display = "none";
-
-      const loader = renderMsg("Soch raha hoon...", "bot", "AUTO");
-
-      // Last working model ko sabse pehle try karo taaki super fast reply mile
-      const lastGood = localStorage.getItem("faizan_last_model");
-      const tryList = lastGood
-        ? [lastGood, ...MODELS.filter(m => m !== lastGood)]
-        : MODELS;
-
-      let lastErr = "";
-      for (const m of tryList) {
-        modelBadge.textContent = m.replace("gemini-", "G").toUpperCase();
-        try {
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/mode
+      sendBtn.addEventListener("click", sendMessage);
+      promptEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") sendMessage();
+      });
+    });
+  </script>
+</body>
+</html>
