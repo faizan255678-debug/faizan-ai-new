@@ -224,7 +224,7 @@ document.querySelectorAll('.thb').forEach(b=>b.onclick=()=>{document.documentEle
 
 let mem=localStorage.getItem('f_mem15')||'';
 let pins=JSON.parse(localStorage.getItem('f_pin15')||'[]');
-let personas=[['Jarvis','Sharp, smart futuristic assistant'],['Roaster','Funny, witty clean Hinglish roaster'],['Professor','Deep, clear NCERT/science teacher'],['Coder','Clean code-first senior developer']];
+let personas=[['Dost','Talk like a real, warm, funny Indian best friend in casual Hinglish. No robotic words, no lecturing, short and natural replies.'],['Roaster','Funny, witty clean Hinglish dost jo mazaak mein jawab de.'],['Professor','Deep, clear NCERT/science teacher who explains in easy Hinglish.'],['Coder','Clean code-first senior developer who talks casually.']];
 let pIdx=+(localStorage.getItem('f_per15')||0)%personas.length;
 $('perTxt').textContent=personas[pIdx][0];
 $('perBtn').onclick=()=>{pIdx=(pIdx+1)%personas.length;localStorage.setItem('f_per15',pIdx);$('perTxt').textContent=personas[pIdx][0];beep(640,.05)};
