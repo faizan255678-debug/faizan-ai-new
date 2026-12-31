@@ -107,6 +107,18 @@ footer{padding:6px 10px 10px;background:rgba(6,8,15,.55);backdrop-filter:blur(14
 .bs{font-family:monospace;font-size:.66rem;color:#64748b;letter-spacing:1.5px}
 .mgc{margin-top:12px;width:100%;padding:12px;border-radius:16px;border:1px solid rgba(56,189,248,.5);background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(244,114,182,.18));color:#fff;font-weight:700;font-size:.86rem;cursor:pointer;box-shadow:0 0 24px rgba(56,189,248,.22);letter-spacing:.3px}
 .mgc:active{transform:scale(.97)}
+
+/* === YEAR 3000 HOLOGRAM UPGRADE === */
+.bb .md p{background:linear-gradient(90deg,#e0f2fe,#c4b5fd,#fbcfe8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:500;letter-spacing:.2px}
+.bb .md strong{background:linear-gradient(90deg,#38bdf8,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:800}
+.ms.b .bb{background:rgba(12,18,36,.72);border:1px solid rgba(56,189,248,.3);box-shadow:0 0 22px rgba(56,189,248,.08);padding:11px 14px;border-radius:18px 18px 18px 4px;backdrop-filter:blur(12px)}
+#camMod{display:none;position:fixed;inset:0;z-index:80;background:rgba(3,5,12,.96);flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+#camMod.show{display:flex}
+#camVid{width:100%;max-width:440px;max-height:60vh;border-radius:18px;border:2px solid #38bdf8;box-shadow:0 0 35px rgba(56,189,248,.35);background:#000;object-fit:cover}
+.camRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.camBtn{background:linear-gradient(135deg,#38bdf8,#818cf8);color:#04060c;border:none;padding:10px 16px;border-radius:99px;font-weight:800;font-size:.82rem;cursor:pointer}
+.camBtn.red{background:#ef4444;color:#fff}
+#camAns{max-width:440px;font-size:.84rem;color:#e0f2fe;text-align:center;min-height:24px;padding:0 8px}
 </style>
 </head>
 <body>
@@ -115,12 +127,23 @@ footer{padding:6px 10px 10px;background:rgba(6,8,15,.55);backdrop-filter:blur(14
   <div class="bt">FAIZAN AI // 2085</div>
   <div class="bs">INITIALIZING NEURAL LINK...</div>
 </div>
+<div id="camMod">
+  <div style="font-family:monospace;color:#38bdf8;letter-spacing:2px;font-size:.82rem">◈ YEAR 3000 LIVE VISION ◈</div>
+  <video id="camVid" autoplay playsinline muted></video>
+  <canvas id="camCvs" hidden></canvas>
+  <div id="camAns">Camera ya Screen share chalu hai...</div>
+  <div class="camRow">
+    <button class="camBtn" id="camAsk">👁️ Scan &amp; Tell</button>
+    <button class="camBtn" id="camMic">🎙️ Ask by Voice</button>
+    <button class="camBtn red" id="camClose">End</button>
+  </div>
+</div>
 <canvas id="bgc"></canvas>
 
 <header>
   <div class="hl">
     <button class="ib" id="mn">☰</button>
-    <div class="brand"><span class="dot"></span><span class="grad">FAIZAN AI</span><span style="font-size:.6rem;color:#64748b;font-family:monospace">2085</span></div>
+    <div class="brand"><span class="dot"></span><span class="grad">FAIZAN AI</span><span style="font-size:.6rem;color:#38bdf8;font-family:monospace">3000 AD</span></div>
   </div>
   <div class="hr">
     <button class="mpill" id="hubBtn">⚡ 50+ Tools</button>
@@ -148,6 +171,8 @@ footer{padding:6px 10px 10px;background:rgba(6,8,15,.55);backdrop-filter:blur(14
     <button class="ib" id="up" title="Upload">＋</button>
     <input id="pr" placeholder="Ask anything... (/ or =25*4)" autocomplete="off">
     <button class="ib" id="enh" title="Enhance Prompt">✨</button>
+    <button class="ib" id="camBtn" title="Live Camera Vision">📷</button>
+    <button class="ib" id="scrBtn" title="Screen Share Vision">🖥️</button>
     <button class="ib" id="ig" title="Generate Image">🎨</button>
     <button class="ib" id="lvb" title="Live Voice">🎙️</button>
     <button class="sb-btn" id="sd">↑</button>
@@ -485,6 +510,73 @@ if(SR){
 function startL(){if(!lvOn||!rec||busyLv)return;lvt.textContent='Listening...';try{rec.start()}catch(e){}}
 $('lvb').onclick=()=>{if(!rec){alert('Mic supported nahi hai');return}beep(720,.05);lvOn=1;lvm.classList.add('show');startL()};
 $('endLv').onclick=()=>{lvOn=0;lvm.classList.remove('show');if(rec)try{rec.stop()}catch(e){}if('speechSynthesis'in window)speechSynthesis.cancel()};
+
+// Heavy Deep 3000 AD Voice Override
+const _origSpk = typeof spk === "function" ? spk : null;
+spk = function(t, onDone){
+  if(!("speechSynthesis" in window)){if(onDone)onDone();return}
+  speechSynthesis.cancel();
+  const clean = String(t||"").replace(/```[\s\S]*?```/g,"code block").replace(/[*_`#>]/g,"").replace(/\s+/g," ").trim();
+  if(!clean){if(onDone)onDone();return}
+  const vs = speechSynthesis.getVoices();
+  const v = vs.find(x=>/hi[-_]IN/i.test(x.lang)&&/male|deep|google/i.test(x.name)) || vs.find(x=>/hi[-_]IN/i.test(x.lang)) || vs[0];
+  const u = new SpeechSynthesisUtterance(clean);
+  if(v){u.voice=v;u.lang=v.lang}else u.lang="hi-IN";
+  u.pitch = 0.72; // Heavy deep futuristic bass voice
+  u.rate = 0.94;
+  let done=0;const fin=()=>{if(done)return;done=1;if(orb)orb.classList.remove("spk");if(onDone)onDone()};
+  u.onstart=()=>{if(orb)orb.classList.add("spk")};u.onend=u.onerror=fin;
+  setTimeout(fin,Math.min(22000,Math.max(4000,clean.length*100)));
+  speechSynthesis.speak(u);
+};
+
+// Live Camera + Screen Share Vision System
+let vStream = null;
+const camMod = document.getElementById("camMod"), camVid = document.getElementById("camVid"), camCvs = document.getElementById("camCvs"), camAns = document.getElementById("camAns");
+function stopVision(){if(vStream){vStream.getTracks().forEach(t=>t.stop());vStream=null}camVid.srcObject=null;camMod.classList.remove("show")}
+async function openCam(){
+  try{
+    vStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
+    camVid.srcObject = vStream; camAns.textContent = "Cheez samne rakho aur Scan ya Voice dabao!"; camMod.classList.add("show");
+  }catch(e){alert("Camera permission do bhai: "+e.message)}
+}
+async function openScreen(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){alert("Is browser/webview mein screen share supported nahi hai—Chrome mein try karo.");return}
+  try{
+    vStream = await navigator.mediaDevices.getDisplayMedia({video:true});
+    camVid.srcObject = vStream; camAns.textContent = "Screen live hai! Scan & Tell dabao."; camMod.classList.add("show");
+  }catch(e){alert("Screen share cancelled ya blocked.")}
+}
+async function snapAndAsk(question){
+  if(!vStream){return}
+  camAns.textContent = "◈ Scanning frame...";
+  camCvs.width = camVid.videoWidth || 640; camCvs.height = camVid.videoHeight || 480;
+  camCvs.getContext("2d").drawImage(camVid, 0, 0, camCvs.width, camCvs.height);
+  const b64 = camCvs.toDataURL("image/jpeg", 0.72).split(",")[1];
+  try{
+    const r = await fetch(API + "/chat", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:question||"Is image/screen mein kya dikh raha hai? Hinglish mein short aur sharp batao.",image:b64,mime:"image/jpeg"})});
+    const j = await r.json();
+    if(j && j.ok && j.reply){
+      camAns.textContent = j.reply.slice(0,220);
+      addDOM("📷 "+ (question||"Live Vision Scan"),"u","");
+      addDOM(j.reply,"b","VISION • 3000");
+      spk(j.reply);
+    }else{camAns.textContent = "Vision error: "+(j?.error||"Try again")}
+  }catch(e){camAns.textContent = "Network error: "+e.message}
+}
+const cBtn = document.getElementById("camBtn"), scBtn = document.getElementById("scrBtn");
+if(cBtn) cBtn.onclick = openCam;
+if(scBtn) scBtn.onclick = openScreen;
+document.getElementById("camClose").onclick = stopVision;
+document.getElementById("camAsk").onclick = ()=>snapAndAsk();
+document.getElementById("camMic").onclick = ()=>{
+  const SR2 = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR2){snapAndAsk();return}
+  const r2 = new SR2(); r2.lang = "hi-IN"; camAns.textContent = "🎙️ Bol do bhai kya poochna hai...";
+  r2.onresult = e => snapAndAsk(e.results[0][0].transcript);
+  r2.start();
+};
+
 })();
 </script>
 </body>
