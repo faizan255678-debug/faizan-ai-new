@@ -825,5 +825,131 @@ document.getElementById("camMic").onclick = ()=>{
   hook(); setTimeout(hook,1000);
 })();
 </script>
+
+<!-- === FAIZAN AI: ALL-FEATURES HACKER THEME v32 === -->
+<style>
+  /* NOTE: Background is NOT touched, only inner features & text! */
+
+  /* 1. Bright Hacker Font & Global Text Readability */
+  header, nav, main, section, button, input, textarea, select, label, p, span, li, td, th, div.msg, .bubble, .card, .modal {
+    font-family: "Courier New", "JetBrains Mono", Consolas, monospace !important;
+  }
+
+  /* 2. Header / Top Bar */
+  header, .header, .topbar, nav, .nav {
+    border-bottom: 1.5px solid #00ff41 !important;
+    box-shadow: 0 2px 16px rgba(0, 255, 65, 0.35) !important;
+  }
+  header *, .header *, .topbar *, nav h1, nav h2, nav .title {
+    color: #00ffe1 !important;
+    text-shadow: 0 0 8px rgba(0, 255, 225, 0.65) !important;
+  }
+
+  /* 3. ALL Buttons (Bright Multi-Color Neon Hacker Glow) */
+  button, .btn, [role="button"] {
+    border: 1.5px solid #00ff41 !important;
+    color: #39ff14 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.35), inset 0 0 6px rgba(57, 255, 20, 0.12) !important;
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.6) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    transition: transform 0.12s, box-shadow 0.2s !important;
+  }
+  button:nth-of-type(even), .btn:nth-of-type(even) {
+    border-color: #00e5ff !important;
+    color: #00f7ff !important;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.38), inset 0 0 6px rgba(0, 229, 255, 0.12) !important;
+    text-shadow: 0 0 6px rgba(0, 229, 255, 0.65) !important;
+  }
+  button:hover, button:active, .btn:hover {
+    transform: scale(1.03) !important;
+    border-color: #ff2ef5 !important;
+    color: #ff7df9 !important;
+    box-shadow: 0 0 16px rgba(255, 46, 245, 0.7) !important;
+  }
+
+  /* 4. Input Box / Textarea / Select (Electric Cyan Hacker Terminal) */
+  textarea, input[type="text"], input[type="search"], input[type="password"], input:not([type]), select {
+    border: 1.8px solid #00f7ff !important;
+    color: #b8ffcb !important;
+    border-radius: 14px !important;
+    box-shadow: 0 0 14px rgba(0, 247, 255, 0.32), inset 0 0 8px rgba(0, 255, 65, 0.12) !important;
+    font-weight: 600 !important;
+    caret-color: #00ff41 !important;
+  }
+  textarea::placeholder, input::placeholder {
+    color: #5cff9d !important;
+    opacity: 0.78 !important;
+  }
+
+  /* 5. AI Reply Boxes (Multi-Color Neon Border + Bright Text) */
+  .msg.a, .ai-msg, .bot, [data-role="assistant"], .bubble.a, .row.a .bubble {
+    border: 1.8px solid #00ff41 !important;
+    border-left: 4px solid #00f7ff !important;
+    border-radius: 16px !important;
+    color: #eafff2 !important;
+    box-shadow: 0 0 16px rgba(0, 255, 65, 0.25), inset 0 0 10px rgba(0, 247, 255, 0.08) !important;
+    text-shadow: 0 0 2px rgba(0, 255, 136, 0.35) !important;
+  }
+
+  /* 6. Different Bright Colors Inside AI Text */
+  .msg.a strong, .msg.a b, .ai-msg strong, .bot strong, .bubble.a strong {
+    color: #39ff14 !important;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.65) !important;
+  }
+  .msg.a em, .msg.a i, .ai-msg em, .bot em {
+    color: #ffe600 !important;
+    text-shadow: 0 0 6px rgba(255, 230, 0, 0.55) !important;
+    font-style: normal !important;
+  }
+  .msg.a h1, .msg.a h2, .msg.a h3, .msg.a h4, .ai-msg h3, .bot h3 {
+    color: #00f7ff !important;
+    text-shadow: 0 0 8px rgba(0, 247, 255, 0.7) !important;
+  }
+  .msg.a a, .ai-msg a, .bot a {
+    color: #ff4dff !important;
+    text-shadow: 0 0 6px rgba(255, 77, 255, 0.6) !important;
+    text-decoration: underline !important;
+  }
+  .msg.a code, .ai-msg code, .bot code, pre, pre code {
+    color: #ffea00 !important;
+    border: 1px solid #ff2ef5 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 0 8px rgba(255, 46, 245, 0.3) !important;
+    text-shadow: 0 0 4px rgba(255, 234, 0, 0.5) !important;
+  }
+  .msg.a li::marker, .ai-msg li::marker {
+    color: #ff2ef5 !important;
+    font-weight: bold !important;
+  }
+
+  /* 7. User Message Bubbles (Neon Purple / Pink Border + Bright Text) */
+  .msg.u, .user-msg, .bubble.u, .row.u .bubble {
+    border: 1.5px solid #ff2ef5 !important;
+    border-right: 4px solid #ffe600 !important;
+    border-radius: 16px !important;
+    color: #fff2ff !important;
+    box-shadow: 0 0 14px rgba(255, 46, 245, 0.32) !important;
+    text-shadow: 0 0 4px rgba(255, 77, 255, 0.45) !important;
+  }
+
+  /* 8. Modals, Cards, Sidebars, Dropdowns */
+  .modal, .drawer, .sidebar, .panel, .card, .settings, .popup {
+    border: 1.5px solid #b300ff !important;
+    box-shadow: 0 0 20px rgba(179, 0, 255, 0.4) !important;
+    color: #e6fff2 !important;
+  }
+
+  /* 9. Bright Neon Scrollbar */
+  ::-webkit-scrollbar { width: 6px !important; height: 6px !important; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ff41, #00f7ff, #ff2ef5) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 8px #00ff41 !important;
+  }
+</style>
+<!-- === END ALL-FEATURES HACKER THEME v32 === -->
+
 </body>
 </html>
