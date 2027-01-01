@@ -1091,9 +1091,44 @@ srch.oninput=()=>render(srch.value);
 })();
 </script>
 <!-- /QHUB33 -->
-<!-- === FAIZAN AI: CLEAN TOP MENU v36 === -->
+<!-- === FAIZAN AI: QUANTUM MODE v37 === -->
 <style>
-  /* Clean Top-Right 3-Line Menu Button aligned inside header */
+  /* 1. Clean Top-Right Controls: Quantum Mode Toggle + ☰ Menu */
+  #fzn-qm-pill {
+    position: fixed;
+    top: 8px;
+    right: 54px;
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: #051411;
+    border: 1.5px solid #00ff41;
+    color: #39ff14;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 9999999;
+    box-shadow: 0 0 10px rgba(0,255,65,0.35);
+    user-select: none;
+  }
+  #fzn-qm-pill.on {
+    border-color: #00f7ff;
+    color: #00f7ff;
+    background: #031a21;
+    box-shadow: 0 0 16px rgba(0,247,255,0.75);
+  }
+  #fzn-qm-chk {
+    width: 15px;
+    height: 15px;
+    accent-color: #00f7ff;
+    margin: 0;
+    cursor: pointer;
+  }
+
   #fzn-menu-3l {
     position: fixed;
     top: 8px;
@@ -1117,7 +1152,7 @@ srch.oninput=()=>render(srch.value);
     position: fixed;
     top: 52px;
     right: 10px;
-    width: 215px;
+    width: 225px;
     background: rgba(4,14,12,0.97);
     border: 1.5px solid #00ff41;
     border-radius: 14px;
@@ -1144,38 +1179,72 @@ srch.oninput=()=>render(srch.value);
     cursor: pointer;
     text-align: left;
   }
-  .fzn-d-item:hover {
-    border-color: #00f7ff;
-    color: #00f7ff;
-  }
-  /* Hide cluttering floating buttons */
+  .fzn-d-item:hover { border-color: #00f7ff; color: #00f7ff; }
+
+  /* 2. Hide ALL cluttering floating buttons */
   #qfab, #fzn-mic-btn, #hacker-voice-fab, #fzn-plus-btn, #fzn-live-counter {
     display: none !important;
   }
+
+  /* 3. Ultra-Smooth Performance Mode when Quantum Mode is ON */
+  body.fzn-quantum-on * {
+    animation-duration: 0.01s !important;
+    transition-duration: 0.05s !important;
+    backdrop-filter: none !important;
+  }
+  body.fzn-quantum-on {
+    scroll-behavior: auto !important;
+  }
+
+  /* 4. Expand input box cleanly after hiding bottom icons */
+  textarea, input[type="text"], input:not([type]) {
+    min-width: 160px !important;
+    flex: 1 1 auto !important;
+  }
 </style>
 
-<input type="file" id="v36-cam" accept="image/*" capture="environment" style="display:none">
-<input type="file" id="v36-gal" accept="image/*" style="display:none">
+<input type="file" id="v37-cam" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="v37-gal" accept="image/*" style="display:none">
 
-<button id="fzn-menu-3l" type="button" title="Menu">☰</button>
+<label id="fzn-qm-pill" title="Quantum Mode: Ultra-Smooth & Fast">
+  <input type="checkbox" id="fzn-qm-chk">
+  <span>⚛ Quantum Mode</span>
+</label>
+
+<button id="fzn-menu-3l" type="button" title="All Features">☰</button>
 <div id="fzn-drawer-3l">
-  <button class="fzn-d-item" type="button" id="m36-cam">📷 Camera</button>
-  <button class="fzn-d-item" type="button" id="m36-gal">🖼️ Gallery Photo</button>
-  <button class="fzn-d-item" type="button" id="m36-qhub">⚛ Q-HUB (70 Tools)</button>
-  <button class="fzn-d-item" type="button" id="m36-stop">🔇 Stop Voice</button>
-  <button class="fzn-d-item" type="button" id="m36-clear">🧹 Clear Box</button>
+  <button class="fzn-d-item" type="button" id="m37-cam">📷 Camera</button>
+  <button class="fzn-d-item" type="button" id="m37-gal">🖼️ Gallery Photo</button>
+  <button class="fzn-d-item" type="button" id="m37-mic">🎤 Voice Type</button>
+  <button class="fzn-d-item" type="button" id="m37-qhub">⚛ Q-HUB (70 Tools)</button>
+  <button class="fzn-d-item" type="button" id="m37-stop">🔇 Stop Voice</button>
+  <button class="fzn-d-item" type="button" id="m37-clear">🧹 Clear Box</button>
 </div>
 
 <script>
 (function(){
   const mBtn = document.getElementById("fzn-menu-3l");
   const drawer = document.getElementById("fzn-drawer-3l");
-  const camInp = document.getElementById("v36-cam");
-  const galInp = document.getElementById("v36-gal");
+  const qPill = document.getElementById("fzn-qm-pill");
+  const qChk = document.getElementById("fzn-qm-chk");
+  const camInp = document.getElementById("v37-cam");
+  const galInp = document.getElementById("v37-gal");
 
   const getBox = () => Array.from(document.querySelectorAll("textarea, input[type=text], input:not([type])"))
     .find(e => e.offsetParent !== null && !e.disabled && e.id !== "qsearch") || null;
 
+  // Quantum Mode State (saved in localStorage)
+  let qOn = localStorage.getItem("fzn_quantum_mode") === "1";
+  function applyQM(){
+    qChk.checked = qOn;
+    qPill.classList.toggle("on", qOn);
+    document.body.classList.toggle("fzn-quantum-on", qOn);
+    localStorage.setItem("fzn_quantum_mode", qOn ? "1" : "0");
+  }
+  qChk.addEventListener("change", () => { qOn = qChk.checked; applyQM(); });
+  applyQM();
+
+  // 3-line Menu Toggle
   mBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     drawer.classList.toggle("open");
@@ -1184,21 +1253,34 @@ srch.oninput=()=>render(srch.value);
     if (!drawer.contains(e.target) && e.target !== mBtn) drawer.classList.remove("open");
   });
 
-  // Force-remove "50+ Tools" / "50 AI Tools" button from header completely
-  function kill50Tools(){
+  // Hide "50+ Tools" at top AND hide extra bottom bar buttons (only keep Input + Send)
+  function cleanBottomAndTop(){
+    const box = getBox();
+    const bottomRow = box ? (box.closest("form, .input-bar, .composer, .footer, .bottom") || box.parentElement) : null;
+
     document.querySelectorAll("button, a, div, span").forEach(el => {
-      if (el.id === "fzn-menu-3l" || el.closest("#fzn-drawer-3l") || el.closest("#qmodal")) return;
+      if (el.id === "fzn-menu-3l" || el.id === "fzn-qm-pill" || el.closest("#fzn-drawer-3l") || el.closest("#qmodal") || el.closest("#fzn-qm-pill")) return;
       const txt = (el.textContent || "").trim();
+      // Remove "50+ Tools"
       if (/50\s*\+?\s*(ai\s*)?t(ool)?/i.test(txt) && txt.length < 25) {
         el.style.setProperty("display", "none", "important");
       }
+      // Clean bottom bar: keep ONLY Send button, hide +, camera, mic, computer, palette, sparkles
+      if (bottomRow && bottomRow.contains(el) && el.tagName === "BUTTON") {
+        const label = ((el.getAttribute("aria-label") || "") + " " + (el.title || "") + " " + txt).toLowerCase();
+        const isSend = el.type === "submit" || el.id === "send" || /send|↑|➤/.test(label);
+        if (!isSend) {
+          el.style.setProperty("display", "none", "important");
+        }
+      }
     });
   }
-  kill50Tools();
-  setTimeout(kill50Tools, 400);
-  setTimeout(kill50Tools, 1200);
-  setTimeout(kill50Tools, 2500);
+  cleanBottomAndTop();
+  setTimeout(cleanBottomAndTop, 400);
+  setTimeout(cleanBottomAndTop, 1200);
+  setTimeout(cleanBottomAndTop, 2500);
 
+  // Drawer Actions
   function addPhotoName(file){
     if (!file) return;
     const box = getBox();
@@ -1208,27 +1290,58 @@ srch.oninput=()=>render(srch.value);
       box.focus();
     }
   }
-  document.getElementById("m36-cam").onclick = () => { drawer.classList.remove("open"); camInp.click(); };
-  document.getElementById("m36-gal").onclick = () => { drawer.classList.remove("open"); galInp.click(); };
+  document.getElementById("m37-cam").onclick = () => { drawer.classList.remove("open"); camInp.click(); };
+  document.getElementById("m37-gal").onclick = () => { drawer.classList.remove("open"); galInp.click(); };
   camInp.onchange = (e) => addPhotoName(e.target.files[0]);
   galInp.onchange = (e) => addPhotoName(e.target.files[0]);
 
-  document.getElementById("m36-qhub").onclick = () => {
+  document.getElementById("m37-mic").onclick = () => {
+    drawer.classList.remove("open");
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const box = getBox();
+    if (!SR || !box) { alert("Mic not supported"); return; }
+    const r = new SR(); r.lang = "hi-IN"; r.interimResults = false; r.continuous = false;
+    r.onresult = (ev) => {
+      box.value = (box.value ? box.value + " " : "") + ev.results[0][0].transcript;
+      box.dispatchEvent(new Event("input", { bubbles: true }));
+      box.focus();
+    };
+    r.start();
+  };
+
+  document.getElementById("m37-qhub").onclick = () => {
     drawer.classList.remove("open");
     const qm = document.getElementById("qmodal");
     if (qm) qm.style.display = "flex";
   };
-  document.getElementById("m36-stop").onclick = () => {
+  document.getElementById("m37-stop").onclick = () => {
     drawer.classList.remove("open");
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch(e){}
   };
-  document.getElementById("m36-clear").onclick = () => {
+  document.getElementById("m37-clear").onclick = () => {
     drawer.classList.remove("open");
     const box = getBox();
     if (box) { box.value = ""; box.dispatchEvent(new Event("input", { bubbles: true })); box.focus(); }
   };
+
+  // Hook Quantum Mode into ask() for crisp, fast, high-IQ style answers
+  function hookAsk(){
+    if (typeof window.ask === "function" && !window.ask._v37) {
+      const orig = window.ask;
+      const w = async function(txt, raw){
+        if (qOn && !raw && typeof txt === "string") {
+          txt = "[QUANTUM MODE ON: Reply ultra-fast, crisp, direct, and high-IQ in natural Hindi/Hinglish. No filler or long intros.]\n" + txt;
+        }
+        return await orig.call(this, txt, raw);
+      };
+      w._v37 = true;
+      window.ask = w;
+    }
+  }
+  hookAsk();
+  setTimeout(hookAsk, 1000);
 })();
 </script>
-<!-- === END v36 === -->
+<!-- === END v37 === -->
 </body>
 </html>
