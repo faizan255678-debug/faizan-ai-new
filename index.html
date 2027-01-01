@@ -584,84 +584,254 @@ document.getElementById("camMic").onclick = ()=>{
 })();
 </script>
 
+
+
+<style>
+  #hacker-voice-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 84px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #050d07;
+    border: 2px solid #00ff41;
+    color: #00ff41;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px rgba(0,255,65,0.55), inset 0 0 8px rgba(0,255,65,0.25);
+    cursor: pointer;
+    z-index: 9999;
+    font-family: monospace;
+    transition: transform .15s, box-shadow .2s;
+  }
+  #hacker-voice-fab.listening {
+    background: #001a08;
+    animation: hckPulse 1s infinite;
+    box-shadow: 0 0 24px rgba(0,255,65,0.95), inset 0 0 12px rgba(0,255,65,0.5);
+  }
+  #hacker-voice-fab.speaking {
+    border-color: #00ffe1;
+    color: #00ffe1;
+    box-shadow: 0 0 22px rgba(0,255,225,0.9);
+  }
+  @keyframes hckPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  #hacker-voice-status {
+    position: fixed;
+    right: 80px;
+    bottom: 98px;
+    background: rgba(5,13,7,0.92);
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    font-family: monospace;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    display: none;
+    z-index: 9999;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(0,255,65,0.35);
+  }
+</style>
+
+<div id="hacker-voice-status"></div>
+<button id="hacker-voice-fab" title="Hacker Voice Mode (ON/OFF)">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+    <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+    <line x1="12" y1="19" x2="12" y2="22"></line>
+    <line x1="8" y1="22" x2="16" y2="22"></line>
+  </svg>
+</button>
+
 <script>
-// === FAIZAN AI: UPGRADED VOICE & WELCOME ENGINE ===
+// === FAIZAN AI: HACKER HANDS-FREE VOICE ENGINE v23 ===
 (function(){
   const synth = window.speechSynthesis;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const fab = document.getElementById("hacker-voice-fab");
+  const badge = document.getElementById("hacker-voice-status");
 
-  function pickBestHindiVoice(){
+  let voiceMode = false;
+  let speaking = false;
+  let rec = null;
+  let speakQueue = [];
+  let greeted = false;
+
+  function showStatus(txt, show=true){
+    badge.textContent = txt;
+    badge.style.display = show ? "block" : "none";
+  }
+
+  function pickVoice(){
     if(!synth) return null;
     const vs = synth.getVoices() || [];
-    return vs.find(v => /hi-IN/i.test(v.lang) && /google|female|kalpana|swara/i.test(v.name))
+    return vs.find(v => /hi-IN/i.test(v.lang) && /google|swara|kalpana/i.test(v.name))
         || vs.find(v => /hi/i.test(v.lang))
         || vs.find(v => /en-IN/i.test(v.lang))
         || vs[0] || null;
   }
 
-  window.faizanSpeak = function(text, forceHindi){
-    if(!synth || !text) return;
-    try {
-      synth.cancel();
-      const clean = String(text)
-        .replace(/```[\s\S]*?```/g, " Code screen par diya gaya hai. ")
-        .replace(/[*_#`~>]/g, "")
-        .replace(/https?:\/\/\S+/g, "")
-        .trim();
-      if(!clean) return;
-      const u = new SpeechSynthesisUtterance(clean.slice(0, 450));
-      const v = pickBestHindiVoice();
-      if(v) u.voice = v;
-      u.lang = forceHindi ? "hi-IN" : (v ? v.lang : "hi-IN");
-      u.rate = 1.02;
-      u.pitch = 1.0;
-      synth.speak(u);
-    } catch(e) {}
+  // Stop AI immediately when interrupted
+  window.faizanStopSpeak = function(){
+    speakQueue = [];
+    speaking = false;
+    try { synth && synth.cancel(); } catch(e){}
+    fab.classList.remove("speaking");
   };
 
-  // Welcome greeting: "Faizan AI mein aapka swagat hai"
-  let greeted = false;
+  // Full response speaker (NO 450-char cut-off!)
+  window.faizanSpeak = function(text, onDone){
+    if(!synth || !text) { if(onDone) onDone(); return; }
+    window.faizanStopSpeak();
+    const clean = String(text)
+      .replace(/```[\s\S]*?```/g, " Code screen par diya hai. ")
+      .replace(/[*_#`~>]/g, "")
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if(!clean){ if(onDone) onDone(); return; }
+
+    // Split into smooth sentences so nothing gets cut off
+    speakQueue = clean.match(/[^।.!?\n]+[।.!?\n]*/g) || [clean];
+    speaking = true;
+    fab.classList.remove("listening");
+    fab.classList.add("speaking");
+    showStatus("SPEAKING // TAP TO STOP");
+
+    function nextChunk(){
+      if(!speaking || !speakQueue.length){
+        speaking = false;
+        fab.classList.remove("speaking");
+        if(onDone) onDone();
+        else if(voiceMode) startListen();
+        else showStatus("", false);
+        return;
+      }
+      const part = speakQueue.shift().trim();
+      if(!part){ nextChunk(); return; }
+      const u = new SpeechSynthesisUtterance(part);
+      const v = pickVoice();
+      if(v) u.voice = v;
+      u.lang = v ? v.lang : "hi-IN";
+      u.rate = 1.08;
+      u.pitch = 1.0;
+      u.onend = nextChunk;
+      u.onerror = nextChunk;
+      synth.speak(u);
+    }
+    nextChunk();
+  };
+
+  function getInputBox(){
+    return document.querySelector("textarea, input[type=text], #inp, #msg, #input");
+  }
+
+  function startListen(){
+    if(!SR){ showStatus("MIC NOT SUPPORTED"); return; }
+    try { if(rec) rec.abort(); } catch(e){}
+    rec = new SR();
+    rec.lang = "hi-IN";
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+
+    fab.classList.add("listening");
+    fab.classList.remove("speaking");
+    showStatus("LISTENING...");
+
+    let finalTxt = "";
+    rec.onresult = (ev) => {
+      // Barge-in: if user starts talking while AI is speaking, stop AI immediately
+      if(speaking) window.faizanStopSpeak();
+      let live = "";
+      for(let k = ev.resultIndex; k < ev.results.length; k++){
+        const t = ev.results[k][0].transcript;
+        if(ev.results[k].isFinal) finalTxt += t + " ";
+        else live += t;
+      }
+      const box = getInputBox();
+      if(box) box.value = (finalTxt + live).trim();
+    };
+
+    rec.onend = async () => {
+      fab.classList.remove("listening");
+      const q = finalTxt.trim();
+      if(q && typeof window.ask === "function"){
+        showStatus("THINKING...");
+        const box = getInputBox();
+        if(box) box.value = "";
+        try {
+          if(typeof window.addMsg === "function") window.addMsg("u", q);
+          const res = await window.ask(q, false);
+          if(res && res.ok && res.tx){
+            if(typeof window.addMsg === "function") window.addMsg("a", res.tx, res.m);
+            window.faizanSpeak(res.tx);
+          } else {
+            showStatus("ERROR - RETRYING");
+            if(voiceMode) setTimeout(startListen, 800);
+          }
+        } catch(err){
+          if(voiceMode) setTimeout(startListen, 800);
+        }
+      } else if(voiceMode && !speaking){
+        setTimeout(startListen, 300);
+      } else {
+        showStatus("", false);
+      }
+    };
+
+    rec.onerror = () => {
+      fab.classList.remove("listening");
+      if(voiceMode && !speaking) setTimeout(startListen, 500);
+    };
+
+    try { rec.start(); } catch(e){}
+  }
+
+  // Hacker Mic Button Click Handler
+  fab.addEventListener("click", (e) => {
+    e.stopPropagation();
+    // If AI is currently speaking, 1 tap immediately interrupts and listens
+    if(speaking){
+      window.faizanStopSpeak();
+      voiceMode = true;
+      startListen();
+      return;
+    }
+    voiceMode = !voiceMode;
+    if(voiceMode){
+      startListen();
+    } else {
+      window.faizanStopSpeak();
+      try { rec && rec.abort(); } catch(err){}
+      fab.classList.remove("listening");
+      showStatus("VOICE OFF");
+      setTimeout(() => showStatus("", false), 1200);
+    }
+  });
+
+  // Welcome greeting
   function playWelcome(){
     if(greeted) return;
     greeted = true;
-    window.faizanSpeak("Faizan AI में आपका स्वागत है। बताइए, आज क्या मदद करूँ?", true);
+    window.faizanSpeak("Faizan AI में आपका स्वागत है। बताइए, आज क्या मदद करूँ?", () => {
+      showStatus("", false);
+    });
   }
   window.addEventListener("load", () => {
     if(synth && synth.onvoiceschanged !== undefined){
       synth.onvoiceschanged = () => { if(!greeted) setTimeout(playWelcome, 350); };
     }
     setTimeout(playWelcome, 600);
-    // Fallback for browsers that block autoplay until first tap
     document.addEventListener("click", () => { if(!greeted) playWelcome(); }, { once: true });
     document.addEventListener("touchstart", () => { if(!greeted) playWelcome(); }, { once: true });
   });
-
-  // Upgrade SpeechRecognition for smoother Hindi/Hinglish mic input
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(SR){
-    window.faizanMicActive = false;
-    const origRec = new SR();
-    origRec.lang = "hi-IN";
-    origRec.interimResults = true;
-    origRec.continuous = false;
-    origRec.maxAlternatives = 1;
-    window.faizanQuickMic = function(inputEl, onDone){
-      if(!inputEl) return;
-      try {
-        synth && synth.cancel();
-        origRec.onresult = (ev) => {
-          let finalTxt = "", liveTxt = "";
-          for(let k = ev.resultIndex; k < ev.results.length; k++){
-            const t = ev.results[k][0].transcript;
-            if(ev.results[k].isFinal) finalTxt += t;
-            else liveTxt += t;
-          }
-          inputEl.value = (finalTxt || liveTxt).trim();
-          if(finalTxt && typeof onDone === "function") onDone();
-        };
-        origRec.start();
-      } catch(e) {}
-    };
-  }
 })();
 </script>
 
