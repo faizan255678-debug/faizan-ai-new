@@ -650,206 +650,97 @@ document.getElementById("camMic").onclick = ()=>{
 </button>
 
 <script>
-// === FAIZAN AI: CLEAN NATURAL VOICE & SMART MIC v24 ===
+// === FAIZAN AI: CLEAN TAP-TO-TYPE MIC v26 (NO BEEP LOOP) ===
 (function(){
-  const synth = window.speechSynthesis;
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const fab = document.getElementById("hacker-voice-fab");
   const badge = document.getElementById("hacker-voice-status");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  let voiceMode = false;
-  let speaking = false;
   let rec = null;
-  let speakQueue = [];
-  let greeted = false;
-  let cachedVoices = [];
-
-  function loadVoices(){
-    if(!synth) return;
-    cachedVoices = synth.getVoices() || [];
-  }
-  loadVoices();
-  if(synth && synth.onvoiceschanged !== undefined){
-    synth.onvoiceschanged = loadVoices;
-  }
+  let isListening = false;
 
   function showStatus(txt, show=true){
+    if(!badge) return;
     badge.textContent = txt;
     badge.style.display = show ? "block" : "none";
   }
-
-  // Pick the most natural human-like Hindi/Indian voice available on the phone
-  function pickBestVoice(text){
-    if(!cachedVoices.length) loadVoices();
-    const isHindiScript = /[\u0900-\u097F]/.test(text);
-    const pool = cachedVoices;
-    if(isHindiScript){
-      return pool.find(v => /hi[-_]?IN/i.test(v.lang) && /natural|neural|google|online|swara|madhur|kalpana/i.test(v.name) && !v.localService)
-          || pool.find(v => /hi[-_]?IN/i.test(v.lang) && /google|swara|madhur|heera|kalpana/i.test(v.name))
-          || pool.find(v => /hi/i.test(v.lang))
-          || pool[0] || null;
-    }
-    // For Hinglish / English text, Indian English voice reads much cleaner than robot Hindi
-    return pool.find(v => /en[-_]?IN/i.test(v.lang) && /natural|neural|google|online|neerja|prabhat/i.test(v.name) && !v.localService)
-        || pool.find(v => /en[-_]?IN/i.test(v.lang) && /google/i.test(v.name))
-        || pool.find(v => /en[-_]?IN/i.test(v.lang))
-        || pool.find(v => /hi[-_]?IN/i.test(v.lang))
-        || pool[0] || null;
-  }
-
-  // Clean text so the voice never spells out symbols, emojis, or broken markdown
-  function cleanForSpeech(raw){
-    return String(raw || "")
-      .replace(/```[\s\S]*?```/g, " कोड स्क्रीन पर दिया गया है। ")
-      .replace(/https?:\/\/\S+/g, "")
-      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
-      .replace(/[*_#`~>|•—–]+/g, " ")
-      .replace(/\s*:\s*/g, ", ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  window.faizanStopSpeak = function(){
-    speakQueue = [];
-    speaking = false;
-    try { synth && synth.cancel(); } catch(e){}
-    fab.classList.remove("speaking");
-  };
-
-  window.faizanSpeak = function(text, onDone){
-    if(!synth || !text){ if(onDone) onDone(); return; }
-    window.faizanStopSpeak();
-    const clean = cleanForSpeech(text);
-    if(!clean){ if(onDone) onDone(); return; }
-
-    speakQueue = clean.match(/[^।.!?\n]+[।.!?\n]*/g) || [clean];
-    speaking = true;
-    fab.classList.remove("listening");
-    fab.classList.add("speaking");
-    showStatus("SPEAKING // TAP TO STOP");
-
-    function nextChunk(){
-      if(!speaking || !speakQueue.length){
-        speaking = false;
-        fab.classList.remove("speaking");
-        if(onDone) onDone();
-        else if(voiceMode) startListen();
-        else showStatus("", false);
-        return;
-      }
-      const part = speakQueue.shift().trim();
-      if(!part){ nextChunk(); return; }
-      const u = new SpeechSynthesisUtterance(part);
-      const v = pickBestVoice(part);
-      if(v) u.voice = v;
-      u.lang = v ? v.lang : (/[\u0900-\u097F]/.test(part) ? "hi-IN" : "en-IN");
-      u.rate = 0.96;   // Slightly calmer = clearer & less robotic
-      u.pitch = 1.0;
-      u.onend = () => setTimeout(nextChunk, 80);
-      u.onerror = nextChunk;
-      synth.speak(u);
-    }
-    nextChunk();
-  };
 
   function getInputBox(){
     return document.querySelector("textarea, input[type=text], #inp, #msg, #input");
   }
 
-  function startListen(){
-    if(!SR){ showStatus("MIC NOT SUPPORTED"); return; }
+  function stopMic(){
+    isListening = false;
+    try { if(rec) rec.stop(); } catch(e){}
+    if(fab) fab.classList.remove("listening");
+    showStatus("", false);
+  }
+
+  function startMic(){
+    if(!SR){
+      showStatus("MIC NOT SUPPORTED");
+      setTimeout(() => showStatus("", false), 1500);
+      return;
+    }
     try { if(rec) rec.abort(); } catch(e){}
+
     rec = new SR();
     rec.lang = "hi-IN";
     rec.interimResults = true;
     rec.continuous = false;
-    rec.maxAlternatives = 3;
+    rec.maxAlternatives = 1;
 
-    fab.classList.add("listening");
-    fab.classList.remove("speaking");
-    showStatus("LISTENING...");
+    isListening = true;
+    if(fab) fab.classList.add("listening");
+    showStatus("BOLIYE...");
 
     let finalTxt = "";
+    const box = getInputBox();
+    const prevVal = box && box.value.trim() ? box.value.trim() + " " : "";
+
     rec.onresult = (ev) => {
-      if(speaking) window.faizanStopSpeak();
       let live = "";
       for(let k = ev.resultIndex; k < ev.results.length; k++){
         const res = ev.results[k];
-        // Pick highest confidence transcript
-        const best = res[0] ? res[0].transcript : "";
-        if(res.isFinal) finalTxt += best + " ";
-        else live += best;
+        const txt = res[0] ? res[0].transcript : "";
+        if(res.isFinal) finalTxt += txt + " ";
+        else live += txt;
       }
-      const box = getInputBox();
-      if(box) box.value = (finalTxt + live).trim();
+      if(box){
+        box.value = (prevVal + finalTxt + live).trim();
+        box.dispatchEvent(new Event("input", { bubbles: true }));
+      }
     };
 
-    rec.onend = async () => {
-      fab.classList.remove("listening");
-      const q = finalTxt.trim();
-      if(q && typeof window.ask === "function"){
-        showStatus("THINKING...");
-        const box = getInputBox();
-        if(box) box.value = "";
-        try {
-          if(typeof window.addMsg === "function") window.addMsg("u", q);
-          const res = await window.ask(q, false);
-          if(res && res.ok && res.tx){
-            if(typeof window.addMsg === "function") window.addMsg("a", res.tx, res.m);
-            window.faizanSpeak(res.tx);
-          } else {
-            showStatus("ERROR - RETRYING");
-            if(voiceMode) setTimeout(startListen, 900);
-          }
-        } catch(err){
-          if(voiceMode) setTimeout(startListen, 900);
-        }
-      } else if(voiceMode && !speaking){
-        setTimeout(startListen, 350);
+    // Chup hote hi band — koi auto-restart nahi, sirf text box me likhkar chhod dega
+    rec.onend = () => {
+      isListening = false;
+      if(fab) fab.classList.remove("listening");
+      if(box && box.value.trim()){
+        box.focus();
+        showStatus("LIKH DIYA // SEND KARO");
+        setTimeout(() => showStatus("", false), 1800);
       } else {
         showStatus("", false);
       }
     };
 
     rec.onerror = () => {
-      fab.classList.remove("listening");
-      if(voiceMode && !speaking) setTimeout(startListen, 550);
+      isListening = false;
+      if(fab) fab.classList.remove("listening");
+      showStatus("", false);
     };
 
-    try { rec.start(); } catch(e){}
+    try { rec.start(); } catch(e){ stopMic(); }
   }
 
-  fab.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if(speaking){
-      window.faizanStopSpeak();
-      voiceMode = true;
-      startListen();
-      return;
-    }
-    voiceMode = !voiceMode;
-    if(voiceMode) startListen();
-    else {
-      window.faizanStopSpeak();
-      try { rec && rec.abort(); } catch(err){}
-      fab.classList.remove("listening");
-      showStatus("VOICE OFF");
-      setTimeout(() => showStatus("", false), 1200);
-    }
-  });
-
-  function playWelcome(){
-    if(greeted) return;
-    greeted = true;
-    window.faizanSpeak("फ़ैज़ान ए आई में आपका स्वागत है। बताइए, आज क्या मदद करूँ?", () => {
-      showStatus("", false);
+  if(fab){
+    fab.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if(isListening) stopMic();
+      else startMic();
     });
   }
-  window.addEventListener("load", () => {
-    setTimeout(playWelcome, 700);
-    document.addEventListener("click", () => { if(!greeted) playWelcome(); }, { once: true });
-    document.addEventListener("touchstart", () => { if(!greeted) playWelcome(); }, { once: true });
-  });
 })();
 </script>
 
