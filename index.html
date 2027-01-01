@@ -765,17 +765,24 @@ document.getElementById("camMic").onclick = ()=>{
 
 
 
-<!-- === FAIZAN AI: SMART MIC v29 === -->
+
+
+<!-- === FAIZAN AI: SMART MIC v30 === -->
 <style>
   #fzn-mic-btn {
     position: fixed; right: 16px; bottom: 84px;
     width: 52px; height: 52px; border-radius: 50%;
     background: #050d07; border: 2px solid #00ff41; color: #00ff41;
-    font-size: 22px; z-index: 999999; cursor: pointer;
-    box-shadow: 0 0 12px rgba(0,255,65,0.55);
+    z-index: 999999; cursor: pointer;
+    box-shadow: 0 0 14px rgba(0,255,65,0.55);
     display: flex; align-items: center; justify-content: center;
+    padding: 0;
   }
-  #fzn-mic-btn.on { border-color: #00ffe1; color: #00ffe1; box-shadow: 0 0 20px rgba(0,255,225,0.9); }
+  #fzn-mic-btn.on {
+    border-color: #00ffe1; color: #00ffe1;
+    background: #001f12;
+    box-shadow: 0 0 22px rgba(0,255,225,0.95);
+  }
   .fzn-listen-btn {
     display: inline-flex; align-items: center; gap: 4px;
     margin-top: 6px; padding: 3px 10px;
@@ -785,33 +792,44 @@ document.getElementById("camMic").onclick = ()=>{
   }
 </style>
 
+<button id="fzn-mic-btn" type="button" title="Voice Input">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+    <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+    <line x1="12" y1="19" x2="12" y2="22"></line>
+    <line x1="8" y1="22" x2="16" y2="22"></line>
+  </svg>
+</button>
+
 <script>
 (function(){
   const synth = window.speechSynthesis;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById("fzn-mic-btn");
 
-  // Flag: true ONLY when the user used the mic to fill the current message
-  let usedMicForNextSend = false;
+  let usedMic = false;
   let speaking = false;
+  let listening = false;
+  let rec = null;
   let queue = [];
-  let cachedVoices = [];
+  let voices = [];
 
-  function loadVoices(){ if(synth) cachedVoices = synth.getVoices() || []; }
+  function loadVoices(){ if(synth) voices = synth.getVoices() || []; }
   loadVoices();
   if(synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
 
-  function pickHumanVoice(txt){
-    if(!cachedVoices.length) loadVoices();
-    const isDevanagari = /[\u0900-\u097F]/.test(txt);
-    if(isDevanagari){
-      return cachedVoices.find(v => /hi[-_]?IN/i.test(v.lang) && /natural|neural|google|online|swara|madhur/i.test(v.name) && !v.localService)
-          || cachedVoices.find(v => /hi[-_]?IN/i.test(v.lang) && /google|swara|madhur/i.test(v.name))
-          || cachedVoices.find(v => /hi/i.test(v.lang)) || cachedVoices[0] || null;
+  function pickVoice(txt){
+    if(!voices.length) loadVoices();
+    const hi = /[\u0900-\u097F]/.test(txt);
+    if(hi){
+      return voices.find(v => /hi[-_]?IN/i.test(v.lang) && /natural|neural|google|online|swara|madhur/i.test(v.name) && !v.localService)
+          || voices.find(v => /hi[-_]?IN/i.test(v.lang) && /google|swara|madhur/i.test(v.name))
+          || voices.find(v => /hi/i.test(v.lang)) || voices[0] || null;
     }
-    return cachedVoices.find(v => /en[-_]?IN/i.test(v.lang) && /natural|neural|google|online|neerja|prabhat/i.test(v.name) && !v.localService)
-        || cachedVoices.find(v => /en[-_]?IN/i.test(v.lang) && /google/i.test(v.name))
-        || cachedVoices.find(v => /en[-_]?IN/i.test(v.lang))
-        || cachedVoices.find(v => /hi[-_]?IN/i.test(v.lang)) || cachedVoices[0] || null;
+    return voices.find(v => /en[-_]?IN/i.test(v.lang) && /natural|neural|google|online|neerja|prabhat/i.test(v.name) && !v.localService)
+        || voices.find(v => /en[-_]?IN/i.test(v.lang) && /google/i.test(v.name))
+        || voices.find(v => /en[-_]?IN/i.test(v.lang))
+        || voices.find(v => /hi[-_]?IN/i.test(v.lang)) || voices[0] || null;
   }
 
   function cleanText(raw){
@@ -823,25 +841,24 @@ document.getElementById("camMic").onclick = ()=>{
       .replace(/\s+/g, " ").trim();
   }
 
-  window.fznStop = function(){
+  function stopSpeak(){
     queue = []; speaking = false;
     try { synth && synth.cancel(); } catch(e){}
-  };
+  }
 
-  window.fznSpeak = function(text){
+  function speak(text){
     if(!synth || !text) return;
-    window.fznStop();
+    stopSpeak();
     const cleaned = cleanText(text);
     if(!cleaned) return;
     queue = cleaned.match(/[^।.!?\n]+[।.!?\n]*/g) || [cleaned];
     speaking = true;
-
     function next(){
       if(!speaking || !queue.length){ speaking = false; return; }
       const part = queue.shift().trim();
       if(!part){ next(); return; }
       const u = new SpeechSynthesisUtterance(part);
-      const v = pickHumanVoice(part);
+      const v = pickVoice(part);
       if(v) u.voice = v;
       u.lang = v ? v.lang : (/[\u0900-\u097F]/.test(part) ? "hi-IN" : "en-IN");
       u.rate = 0.96; u.pitch = 1.0;
@@ -850,87 +867,107 @@ document.getElementById("camMic").onclick = ()=>{
       synth.speak(u);
     }
     next();
-  };
+  }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    // 1. Clean Tap-to-Type Mic Button
-    const b = document.createElement("button");
-    b.id = "fzn-mic-btn"; b.type = "button"; b.textContent = "🎤";
-    b.title = "Bolkar likhein (auto-read on send)";
-    document.body.appendChild(b);
+  function getBox(){
+    const list = Array.from(document.querySelectorAll("textarea, input[type=text], input:not([type])"));
+    return list.find(el => el.offsetParent !== null && !el.disabled && !el.readOnly) || list[0] || null;
+  }
 
-    let r = null, on = false;
-    b.onclick = () => {
-      if(speaking){ window.fznStop(); return; }
-      if(!SR){ alert("Mic not supported"); return; }
-      if(on){ try{ r.stop(); }catch(e){} on = false; b.classList.remove("on"); return; }
-      const box = document.querySelector("textarea,input[type=text],input:not([type])");
-      if(!box){ alert("Chat box not found"); return; }
-      r = new SR(); r.lang = "hi-IN"; r.interimResults = false; r.continuous = false;
-      on = true; b.classList.add("on");
-      r.onresult = (e) => {
-        const t = e.results[0][0].transcript;
-        box.value = (box.value ? box.value + " " : "") + t;
-        box.dispatchEvent(new Event("input", { bubbles: true }));
-        box.focus();
-        // Mark that this message was dictated via mic
-        usedMicForNextSend = true;
-      };
-      r.onend = () => { on = false; b.classList.remove("on"); };
-      r.onerror = () => { on = false; b.classList.remove("on"); };
-      r.start();
+  btn.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(speaking){ stopSpeak(); return; }
+    if(!SR){ alert("Mic not supported"); return; }
+    if(listening){
+      listening = false;
+      try { rec && rec.stop(); } catch(err){}
+      btn.classList.remove("on");
+      return;
+    }
+    const box = getBox();
+    if(!box){ alert("Chat box nahi mila"); return; }
+
+    rec = new SR();
+    rec.lang = "hi-IN";
+    rec.interimResults = true;
+    rec.continuous = false;
+
+    const before = box.value.trim() ? box.value.trim() + " " : "";
+    let finalTxt = "";
+    listening = true;
+    btn.classList.add("on");
+
+    rec.onresult = function(ev){
+      let live = "";
+      for(let i = ev.resultIndex; i < ev.results.length; i++){
+        const t = ev.results[i][0].transcript;
+        if(ev.results[i].isFinal) finalTxt += t + " ";
+        else live += t;
+      }
+      box.value = (before + finalTxt + live).trim();
+      box.dispatchEvent(new Event("input", { bubbles: true }));
+      box.dispatchEvent(new Event("change", { bubbles: true }));
+      usedMic = true;
     };
 
-    // 2. If user manually clicks to type/clear without mic, reset flag ONLY when box becomes empty
-    document.addEventListener("input", (e) => {
-      const el = e.target;
-      if(el && (el.tagName === "TEXTAREA" || el.tagName === "INPUT") && !el.value.trim()){
-        usedMicForNextSend = false;
-      }
-    }, true);
-
-    // 3. Hook into ask() so ONLY mic-sent messages auto-speak their reply
-    const wrapAsk = () => {
-      if(typeof window.ask === "function" && !window.ask._v29Wrapped){
-        const origAsk = window.ask;
-        const wrapped = async function(txt, raw){
-          const shouldAutoSpeak = !raw && usedMicForNextSend;
-          usedMicForNextSend = false; // Reset immediately for next message
-          const res = await origAsk.apply(this, arguments);
-          if(shouldAutoSpeak && res && res.ok && res.tx){
-            setTimeout(() => window.fznSpeak(res.tx), 250);
-          }
-          return res;
-        };
-        wrapped._v29Wrapped = true;
-        window.ask = wrapped;
-      }
+    rec.onend = function(){
+      listening = false;
+      btn.classList.remove("on");
+      if(box.value.trim()) box.focus();
     };
-    wrapAsk();
-    setTimeout(wrapAsk, 800);
-
-    // 4. Add a manual "🔊 Suno" button on every AI reply bubble for typed chats
-    const obs = new MutationObserver(() => {
-      document.querySelectorAll(".msg.a, .ai-msg, .bot, .bubble.a").forEach(el => {
-        if(el.querySelector(".fzn-listen-btn")) return;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "fzn-listen-btn";
-        btn.textContent = "🔊 Suno";
-        btn.onclick = (ev) => {
-          ev.stopPropagation();
-          const clone = el.cloneNode(true);
-          clone.querySelectorAll(".fzn-listen-btn").forEach(x => x.remove());
-          window.fznSpeak(clone.innerText || clone.textContent || "");
-        };
-        el.appendChild(btn);
-      });
-    });
-    obs.observe(document.body, { childList: true, subtree: true });
+    rec.onerror = function(){
+      listening = false;
+      btn.classList.remove("on");
+    };
+    try { rec.start(); } catch(err){ listening = false; btn.classList.remove("on"); }
   });
+
+  // Reset flag if user clears box manually
+  document.addEventListener("input", function(e){
+    if((e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") && !e.target.value.trim()){
+      usedMic = false;
+    }
+  }, true);
+
+  // Hook into ask() — SAME history, ONLY auto-speak if sent after mic
+  function hookAsk(){
+    if(typeof window.ask === "function" && !window.ask._v30){
+      const orig = window.ask;
+      const w = async function(txt, raw){
+        const autoSpeak = !raw && usedMic;
+        usedMic = false;
+        const res = await orig.apply(this, arguments);
+        if(autoSpeak && res && res.ok && res.tx){
+          setTimeout(() => speak(res.tx), 200);
+        }
+        return res;
+      };
+      w._v30 = true;
+      window.ask = w;
+    }
+  }
+  hookAsk();
+  setTimeout(hookAsk, 1000);
+
+  // Manual Suno button on every AI bubble
+  const obs = new MutationObserver(() => {
+    document.querySelectorAll(".msg.a, .ai-msg, .bot, .bubble.a").forEach(el => {
+      if(el.querySelector(".fzn-listen-btn")) return;
+      const sb = document.createElement("button");
+      sb.type = "button"; sb.className = "fzn-listen-btn"; sb.textContent = "🔊 Suno";
+      sb.onclick = (ev) => {
+        ev.stopPropagation();
+        const c = el.cloneNode(true);
+        c.querySelectorAll(".fzn-listen-btn").forEach(x => x.remove());
+        speak(c.innerText || c.textContent || "");
+      };
+      el.appendChild(sb);
+    });
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
-<!-- === END SMART MIC v29 === -->
+<!-- === END SMART MIC v30 === -->
 
 </body>
 </html>
