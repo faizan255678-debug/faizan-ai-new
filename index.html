@@ -1091,32 +1091,32 @@ srch.oninput=()=>render(srch.value);
 })();
 </script>
 <!-- /QHUB33 -->
-<!-- === FAIZAN AI: CLEAN TOP MENU v35 === -->
+<!-- === FAIZAN AI: CLEAN TOP MENU v36 === -->
 <style>
-  /* Clean Top-Right 3-Line Menu Button */
+  /* Clean Top-Right 3-Line Menu Button aligned inside header */
   #fzn-menu-3l {
     position: fixed;
-    top: 10px;
-    right: 12px;
-    width: 40px;
-    height: 40px;
+    top: 8px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
     background: #061712;
-    border: 1.5px solid #00f7ff;
+    border: 1.8px solid #00f7ff;
     color: #00f7ff;
-    font-size: 22px;
+    font-size: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 9999999;
-    box-shadow: 0 0 12px rgba(0,247,255,0.45);
+    box-shadow: 0 0 10px rgba(0,247,255,0.45);
     padding: 0;
   }
   #fzn-drawer-3l {
     position: fixed;
-    top: 56px;
-    right: 12px;
+    top: 52px;
+    right: 10px;
     width: 215px;
     background: rgba(4,14,12,0.97);
     border: 1.5px solid #00ff41;
@@ -1148,35 +1148,30 @@ srch.oninput=()=>render(srch.value);
     border-color: #00f7ff;
     color: #00f7ff;
   }
-  /* Hide old floating buttons so bottom stays super clean */
+  /* Hide cluttering floating buttons */
   #qfab, #fzn-mic-btn, #hacker-voice-fab, #fzn-plus-btn, #fzn-live-counter {
     display: none !important;
   }
-  /* Give input box breathing room */
-  textarea, input[type="text"], input:not([type]) {
-    min-width: 120px !important;
-    flex: 1 1 auto !important;
-  }
 </style>
 
-<input type="file" id="v35-cam" accept="image/*" capture="environment" style="display:none">
-<input type="file" id="v35-gal" accept="image/*" style="display:none">
+<input type="file" id="v36-cam" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="v36-gal" accept="image/*" style="display:none">
 
 <button id="fzn-menu-3l" type="button" title="Menu">☰</button>
 <div id="fzn-drawer-3l">
-  <button class="fzn-d-item" type="button" id="m35-cam">📷 Camera</button>
-  <button class="fzn-d-item" type="button" id="m35-gal">🖼️ Gallery Photo</button>
-  <button class="fzn-d-item" type="button" id="m35-qhub">⚛ Q-HUB (70 Tools)</button>
-  <button class="fzn-d-item" type="button" id="m35-stop">🔇 Stop Voice</button>
-  <button class="fzn-d-item" type="button" id="m35-clear">🧹 Clear Box</button>
+  <button class="fzn-d-item" type="button" id="m36-cam">📷 Camera</button>
+  <button class="fzn-d-item" type="button" id="m36-gal">🖼️ Gallery Photo</button>
+  <button class="fzn-d-item" type="button" id="m36-qhub">⚛ Q-HUB (70 Tools)</button>
+  <button class="fzn-d-item" type="button" id="m36-stop">🔇 Stop Voice</button>
+  <button class="fzn-d-item" type="button" id="m36-clear">🧹 Clear Box</button>
 </div>
 
 <script>
 (function(){
   const mBtn = document.getElementById("fzn-menu-3l");
   const drawer = document.getElementById("fzn-drawer-3l");
-  const camInp = document.getElementById("v35-cam");
-  const galInp = document.getElementById("v35-gal");
+  const camInp = document.getElementById("v36-cam");
+  const galInp = document.getElementById("v36-gal");
 
   const getBox = () => Array.from(document.querySelectorAll("textarea, input[type=text], input:not([type])"))
     .find(e => e.offsetParent !== null && !e.disabled && e.id !== "qsearch") || null;
@@ -1189,23 +1184,20 @@ srch.oninput=()=>render(srch.value);
     if (!drawer.contains(e.target) && e.target !== mBtn) drawer.classList.remove("open");
   });
 
-  // Hide "50 AI Tools" text/button at top & extra icons (✨, 🖥️, 🎨) in bottom bar
-  function cleanUI(){
+  // Force-remove "50+ Tools" / "50 AI Tools" button from header completely
+  function kill50Tools(){
     document.querySelectorAll("button, a, div, span").forEach(el => {
+      if (el.id === "fzn-menu-3l" || el.closest("#fzn-drawer-3l") || el.closest("#qmodal")) return;
       const txt = (el.textContent || "").trim();
-      if (el.children.length === 0 && /50\s*ai\s*tools?/i.test(txt)) {
-        el.style.display = "none";
-      }
-      if (el.tagName === "BUTTON" && el.id !== "fzn-menu-3l" && !el.closest("#fzn-drawer-3l") && !el.closest("#qmodal")) {
-        if (/^[✨🖥️💻🎨]$/.test(txt) || (txt === "+" && el.id !== "fzn-menu-3l")) {
-          el.style.display = "none";
-        }
+      if (/50\s*\+?\s*(ai\s*)?t(ool)?/i.test(txt) && txt.length < 25) {
+        el.style.setProperty("display", "none", "important");
       }
     });
   }
-  cleanUI();
-  setTimeout(cleanUI, 600);
-  setTimeout(cleanUI, 1500);
+  kill50Tools();
+  setTimeout(kill50Tools, 400);
+  setTimeout(kill50Tools, 1200);
+  setTimeout(kill50Tools, 2500);
 
   function addPhotoName(file){
     if (!file) return;
@@ -1216,27 +1208,27 @@ srch.oninput=()=>render(srch.value);
       box.focus();
     }
   }
-  document.getElementById("m35-cam").onclick = () => { drawer.classList.remove("open"); camInp.click(); };
-  document.getElementById("m35-gal").onclick = () => { drawer.classList.remove("open"); galInp.click(); };
+  document.getElementById("m36-cam").onclick = () => { drawer.classList.remove("open"); camInp.click(); };
+  document.getElementById("m36-gal").onclick = () => { drawer.classList.remove("open"); galInp.click(); };
   camInp.onchange = (e) => addPhotoName(e.target.files[0]);
   galInp.onchange = (e) => addPhotoName(e.target.files[0]);
 
-  document.getElementById("m35-qhub").onclick = () => {
+  document.getElementById("m36-qhub").onclick = () => {
     drawer.classList.remove("open");
     const qm = document.getElementById("qmodal");
     if (qm) qm.style.display = "flex";
   };
-  document.getElementById("m35-stop").onclick = () => {
+  document.getElementById("m36-stop").onclick = () => {
     drawer.classList.remove("open");
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch(e){}
   };
-  document.getElementById("m35-clear").onclick = () => {
+  document.getElementById("m36-clear").onclick = () => {
     drawer.classList.remove("open");
     const box = getBox();
     if (box) { box.value = ""; box.dispatchEvent(new Event("input", { bubbles: true })); box.focus(); }
   };
 })();
 </script>
-<!-- === END v35 === -->
+<!-- === END v36 === -->
 </body>
 </html>
