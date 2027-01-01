@@ -1658,5 +1658,181 @@ Rules:
 })();
 </script>
 <!-- /GPT_STYLE_BRAIN -->
+<!-- === GEMINI_TTS_BAR === -->
+<style>
+  #gem-tts-bar {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999999;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: rgba(12, 20, 28, 0.96);
+    border: 1.5px solid #00e5ff;
+    border-radius: 999px;
+    padding: 7px 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #eef2f6;
+  }
+  #gem-tts-bar.show { display: flex; }
+  #gem-tts-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #79c0ff;
+    white-space: nowrap;
+  }
+  .gem-tts-btn {
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  #gem-tts-pause {
+    background: #1b3650;
+    color: #00e5ff;
+  }
+  #gem-tts-stop {
+    background: #3d1620;
+    color: #ff6b8b;
+  }
+  .gem-listen-btn {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0, 229, 255, 0.12);
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    color: #79c0ff;
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+</style>
+
+<div id="gem-tts-bar">
+  <span id="gem-tts-label">🔊 Bol raha hai...</span>
+  <button type="button" id="gem-tts-pause" class="gem-tts-btn" title="Pause / Resume">⏸</button>
+  <button type="button" id="gem-tts-stop" class="gem-tts-btn" title="Cut / Stop">✖</button>
+</div>
+
+<script>
+(function(){
+  const synth = window.speechSynthesis;
+  const bar = document.getElementById("gem-tts-bar");
+  const label = document.getElementById("gem-tts-label");
+  const pauseBtn = document.getElementById("gem-tts-pause");
+  const stopBtn = document.getElementById("gem-tts-stop");
+
+  let isPaused = false;
+  let active = false;
+
+  function cleanText(raw){
+    return String(raw || "")
+      .replace(/```[\s\S]*?```/g, " कोड स्क्रीन पर दिया है। ")
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+      .replace(/[*_#`~>|•—–]+/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function pickVoice(text){
+    const voices = synth ? synth.getVoices() : [];
+    const isHi = /[\u0900-\u097F]/.test(text);
+    if (isHi) {
+      return voices.find(v => /hi[-_]?IN/i.test(v.lang) && /google|natural|neural/i.test(v.name))
+          || voices.find(v => /hi/i.test(v.lang)) || voices[0] || null;
+    }
+    return voices.find(v => /en[-_]?IN/i.test(v.lang) && /google|natural/i.test(v.name))
+        || voices.find(v => /en[-_]?IN/i.test(v.lang))
+        || voices.find(v => /hi[-_]?IN/i.test(v.lang)) || voices[0] || null;
+  }
+
+  window.gemStopTTS = function(){
+    active = false;
+    isPaused = false;
+    try { synth && synth.cancel(); } catch(e){}
+    bar.classList.remove("show");
+    pauseBtn.textContent = "⏸";
+    label.textContent = "🔊 Bol raha hai...";
+  };
+
+  window.gemSpeakTTS = function(raw){
+    if (!synth || !raw) return;
+    window.gemStopTTS();
+    const txt = cleanText(raw);
+    if (!txt) return;
+
+    const u = new SpeechSynthesisUtterance(txt);
+    const v = pickVoice(txt);
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : (/[\u0900-\u097F]/.test(txt) ? "hi-IN" : "en-IN");
+    u.rate = 0.98;
+    u.pitch = 1.0;
+
+    active = true;
+    isPaused = false;
+    pauseBtn.textContent = "⏸";
+    label.textContent = "🔊 Bol raha hai...";
+    bar.classList.add("show");
+
+    u.onend = () => {
+      if (active) window.gemStopTTS();
+    };
+    u.onerror = () => {
+      window.gemStopTTS();
+    };
+    synth.speak(u);
+  };
+
+  // Pause / Resume button
+  pauseBtn.onclick = () => {
+    if (!synth || !active) return;
+    if (!isPaused) {
+      synth.pause();
+      isPaused = true;
+      pauseBtn.textContent = "▶";
+      label.textContent = "⏸ Ruka hua hai";
+    } else {
+      synth.resume();
+      isPaused = false;
+      pauseBtn.textContent = "⏸";
+      label.textContent = "🔊 Bol raha hai...";
+    }
+  };
+
+  // Cut (✖) button
+  stopBtn.onclick = () => window.gemStopTTS();
+
+  // Add "🔊 Listen" button to every AI reply bubble
+  const obs = new MutationObserver(() => {
+    document.querySelectorAll(".msg.a, .ai-msg, .bot, .bubble.a").forEach(el => {
+      if (el.querySelector(".gem-listen-btn")) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "gem-listen-btn";
+      b.textContent = "🔊 Listen";
+      b.onclick = () => {
+        const clone = el.cloneNode(true);
+        clone.querySelectorAll(".gem-listen-btn, button").forEach(x => x.remove());
+        window.gemSpeakTTS(clone.innerText || clone.textContent || "");
+      };
+      el.appendChild(b);
+    });
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<!-- /GEMINI_TTS_BAR -->
 </body>
 </html>
