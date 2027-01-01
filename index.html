@@ -453,14 +453,14 @@ $('ix').onclick=()=>{imgB64='';$('fi').value='';$('imgp').style.display='none'};
 async function ask(txt, raw){
   const t0=performance.now();
   const s=cur();
-  const hist=(s.msgs||[]).slice(-10).map(m=>(m.r==="u"?"Faizan: ":"FaizanAI: ")+String(m.t||"").replace(/\n+/g," ").slice(0,260)).join("\n");
-  const rule="[STRICT COMMAND MODE: You are Faizan AI, created by Faizan Khan. Follow Faizan's command directly, seriously, and completely. Never joke around, never mock, never dodge the task. Remember the conversation context below and build/analyze exactly what is asked in crisp, natural Hinglish.]";
-  const sys=raw?txt:`${rule}${mem?`\n[Permanent Memory: ${mem}]`:""}${hist?`\n[Recent Chat History:\n${hist}\n]`:""}\n[Current Command from Faizan]: ${txt}`;
-  const r=await fetch(API+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:sys})});
+  const hist=(s.msgs||[]).slice(-12).map(m=>({role:m.r==="u"?"user":"assistant",content:String(m.t||"").slice(0,600)}));
+  const sys="You are Faizan AI, created exclusively by Faizan Khan. Treat every command from Faizan as your highest priority. Take every task seriously, never joke around or dodge work, remember the full conversation context, and deliver exact, structured, practical answers or code directly in natural Hinglish.";
+  const msgs=[{role:"system",content:sys},...hist,{role:"user",content:txt}];
+  const r=await fetch("http://127.0.0.1:11434/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"qwen2.5:0.5b",messages:msgs,stream:false})});
   const j=await r.json();const sec=(performance.now()-t0)/1000;
   if(!raw){msgCount++;totSec+=sec;localStorage.setItem("f_cnt15",msgCount);localStorage.setItem("f_sec15",totSec);updStats()}
-  if(j&&j.ok&&j.reply)return{ok:1,tx:j.reply,m:sec.toFixed(1)+"s • MEM"};
-  return{ok:0,err:j?.error||"Server error"};
+  if(j&&j.message&&j.message.content)return{ok:1,tx:j.message.content,m:sec.toFixed(1)+"s • LOCAL"};
+  return{ok:0,err:j?.error||"Local Ollama error"};
 }
 
 async function send(){
