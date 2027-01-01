@@ -951,5 +951,145 @@ document.getElementById("camMic").onclick = ()=>{
 </style>
 <!-- === END ALL-FEATURES HACKER THEME v32 === -->
 
+<!-- QHUB33 -->
+<style>
+#qfab{position:fixed;left:14px;bottom:86px;z-index:999998;background:#04120b;border:1.8px solid #00f7ff;color:#00f7ff;border-radius:50%;width:48px;height:48px;font-size:20px;box-shadow:0 0 14px #00f7ff88;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#qmodal{position:fixed;inset:0;z-index:9999999;background:rgba(2,6,10,.94);backdrop-filter:blur(8px);display:none;flex-direction:column;padding:12px;font-family:monospace;color:#e6fff2}
+#qhead{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+#qsearch{flex:1;background:#05130f;border:1.5px solid #00ff41;color:#39ff14;padding:8px 12px;border-radius:10px;outline:none}
+#qclose{background:#1b0514;border:1.5px solid #ff2ef5;color:#ff2ef5;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:bold}
+#qhud{display:flex;gap:8px;font-size:11px;color:#00f7ff;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+#qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px;overflow-y:auto;padding-bottom:16px}
+.qbtn{background:#051412;border:1px solid #00ff4166;color:#7dff9b;border-radius:10px;padding:8px 6px;font-size:11px;text-align:center;cursor:pointer}
+.qbtn:nth-child(3n){border-color:#00f7ff66;color:#00f7ff}
+.qbtn:nth-child(3n+2){border-color:#ff2ef566;color:#ff85fa}
+#qout{margin-top:8px;background:#030c09;border:1px solid #ffe600;color:#ffe600;border-radius:10px;padding:9px;font-size:12px;min-height:46px;max-height:130px;overflow:auto;white-space:pre-wrap}
+#qcv{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;display:none}
+</style>
+<canvas id="qcv"></canvas>
+<button id="qfab" type="button" title="Quantum 70-Feature Hub">⚛</button>
+<div id="qmodal">
+  <div id="qhead"><input id="qsearch" placeholder="Search 70 Quantum/Hacker tools..."><button id="qclose">X</button></div>
+  <div id="qhud"><span id="qclk">00:00:00</span> | <span id="qfps">FPS:--</span> | <span id="qping">NET:OK</span> | <canvas id="qbloch" width="44" height="44" style="border:1px solid #00f7ff55;border-radius:50%"></canvas></div>
+  <div id="qgrid"></div>
+  <div id="qout">⚛ Q-HUB v33 Ready — 70 compressed Quantum & Hacker tools loaded. Koi bhi tool tap karo!</div>
+</div>
+<script>
+(()=>{
+const fab=qfab,mod=qmodal,srch=qsearch,grid=qgrid,out=qout,cv=qcv;
+fab.onclick=()=>{mod.style.display=mod.style.display==="flex"?"none":"flex"};
+qclose.onclick=()=>mod.style.display="none";
+const show=t=>out.textContent=t;
+let rainOn=false,raf;
+function toggleRain(){
+  rainOn=!rainOn; cv.style.display=rainOn?"block":"none";
+  if(!rainOn){cancelAnimationFrame(raf);return;}
+  const x=cv.getContext("2d"); cv.width=innerWidth; cv.height=innerHeight;
+  const cols=Array(Math.floor(cv.width/14)).fill(1);
+  const draw=()=>{if(!rainOn)return;x.fillStyle="rgba(0,0,0,.08)";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#00ff41";x.font="12px monospace";
+    cols.forEach((y,i)=>{x.fillText(Math.random()>.5?"1":"0",i*14,y*14);cols[i]=y*14>cv.height&&Math.random()>.97?0:y+1});
+    raf=requestAnimationFrame(draw)};draw();
+  show("Matrix Binary Rain: "+(rainOn?"ON":"OFF"));
+}
+const bcv=qbloch.getContext("2d");let ang=0;
+setInterval(()=>{
+  ang+=0.08; bcv.clearRect(0,0,44,44);
+  bcv.strokeStyle="#00f7ff"; bcv.beginPath(); bcv.arc(22,22,18,0,6.28); bcv.stroke();
+  bcv.strokeStyle="#ff2ef5"; bcv.beginPath(); bcv.ellipse(22,22,18,7,0,0,6.28); bcv.stroke();
+  const px=22+Math.cos(ang)*14,py=22+Math.sin(ang)*14;
+  bcv.strokeStyle="#39ff14"; bcv.beginPath(); bcv.moveTo(22,22); bcv.lineTo(px,py); bcv.stroke();
+  bcv.fillStyle="#ffe600"; bcv.beginPath(); bcv.arc(px,py,3,0,6.28); bcv.fill();
+  qclk.textContent=new Date().toLocaleTimeString();
+},60);
+let f=0,lt=performance.now();
+(function fpsL(){f++;const n=performance.now();if(n-lt>1000){qfps.textContent="FPS:"+f;f=0;lt=n}requestAnimationFrame(fpsL)})();
+
+const askIn=t=>{const b=document.querySelector("textarea,input[type=text]");if(b){b.value=t;b.dispatchEvent(new Event("input",{bubbles:true}));b.focus();}mod.style.display="none";};
+const p=q=>prompt(q)||"";
+const rndPass=(l=24)=>Array.from(crypto.getRandomValues(new Uint8Array(l)),v=>"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*"[v%70]).join("");
+
+const tools=[
+["1.Bloch Qubit",()=>show("Live 3D Qubit State: |ψ⟩ = "+(Math.cos(ang)**2*100).toFixed(1)+"%|0⟩ + "+(Math.sin(ang)**2*100).toFixed(1)+"%|1⟩")],
+["2.Q-Gate Hadamard",()=>show("H|0⟩ = (|0⟩ + |1⟩)/√2  [50% |0⟩, 50% |1⟩]")],
+["3.Q-Coin Toss",()=>show("Quantum Coin: "+(crypto.getRandomValues(new Uint8Array(1))[0]%2?"HEADS |0⟩":"TAILS |1⟩"))],
+["4.Q-Dice Roll",()=>show("Quantum Dice: "+(1+(crypto.getRandomValues(new Uint8Array(1))[0]%6)))],
+["5.Superposition %",()=>{const a=Math.floor(Math.random()*101);show(`|0⟩: ${a}%  |  |1⟩: ${100-a}%`)}],
+["6.Entanglement",()=>show("Bell Pair |Φ+⟩: Particle A & B both collapsed to "+(Math.random()>.5?"↑ UP":"↓ DOWN")+"!")],
+["7.Q-Password 24",()=>show("Quantum Pass:\n"+rndPass(24))],
+["8.Wave Interfere",()=>show("Double-Slit: █▒░█▒░█ (Constructive/Destructive pattern)")],
+["9.BB84 Key Sim",()=>show("Shared Quantum Key: "+rndPass(16).toUpperCase())],
+["10.Text→Ket State",()=>{const t=p("Word likho:");show(t.split("").map(c=>c+"→|"+c.charCodeAt(0).toString(2)+"⟩").join(" "))}],
+["11.Schrodinger Box",()=>show("Box opened → Cat is "+(Math.random()>.5?"ALIVE 🐱":"STATE COLLAPSED"))],
+["12.Q-Tunneling",()=>show("Barrier width 5nm → Tunneling prob: "+(Math.random()*38+2).toFixed(2)+"%")],
+["13.Multi-Verse 3X",()=>askIn("Is decision ke 3 possible futures (Timeline A/B/C) batao: "+p("Decision:"))],
+["14.Q-Noise Check",()=>show("Decoherence noise level: "+(Math.random()*12).toFixed(2)+"% [STABLE]")],
+["15.Prob Bar",()=>{const a=Math.floor(Math.random()*20);show("|0⟩ "+"█".repeat(a)+"░".repeat(20-a)+" "+a*5+"%")}],
+["16.Pass Strength",()=>{const s=p("Password check:");let sc=s.length*4+(/[A-Z]/.test(s)?15:0)+(/[0-9]/.test(s)?15:0)+(/[^A-Za-z0-9]/.test(s)?20:0);show("Score: "+Math.min(sc,100)+"/100")}],
+["17.Matrix Rain",toggleRain],
+["18.Base64 Lock",()=>show("Encoded: "+btoa(unescape(encodeURIComponent(p("Text lock:")))))],
+["19.Base64 Unlock",()=>{try{show("Decoded: "+decodeURIComponent(escape(atob(p("Base64 paste:")))))}catch(e){show("Invalid Base64")}}],
+["20.Morse Code",()=>{const m={a:".-",b:"-...",c:"-.-.",d:"-..",e:".",f:"..-.",g:"--.",h:"....",i:"..",j:".---",k:"-.-",l:".-..",m:"--",n:"-.",o:"---",p:".--.",q:"--.-",r:".-.",s:"...",t:"-",u:"..-",v:"...-",w:".--",x:"-..-",y:"-.--",z:"--.."};show(p("Text:").toLowerCase().split("").map(c=>m[c]||c).join(" "))}],
+["21.URL Safety",()=>{const u=p("URL:");show(/https:/.test(u)?"✅ HTTPS secure prefix":"⚠️ Not HTTPS / Check carefully")}],
+["22.Browser Info",()=>show(`UA: ${navigator.userAgent.slice(0,60)}\nLang: ${navigator.language}\nScreen: ${screen.width}x${screen.height}`)],
+["23.Fake Terminal",()=>show("> whoami: faizan\n> core: FAIZAN-AI-QHUB-v33\n> status: ONLINE")],
+["24.Caesar Cipher",()=>{const t=p("Text:");show(t.replace(/[a-z]/gi,c=>String.fromCharCode((c<="Z"?65:97)+(c.charCodeAt(0)-(c<="Z"?65:97)+3)%26)))}],
+["25.SHA-256 Hash",async()=>{const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p("Text:")));show(Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join(""))}],
+["26.Hex Converter",()=>show(p("Text:").split("").map(c=>c.charCodeAt(0).toString(16)).join(" "))],
+["27.Binary Conv",()=>show(p("Text:").split("").map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join(" "))],
+["28.Hide Text Demo",()=>show("Zero-width stego check ready — length: "+p("Paste text:").length+" chars")],
+["29.Net Ping Test",async()=>{const t0=performance.now();await fetch(location.href,{method:"HEAD"}).catch(()=>{});show("Ping: "+Math.round(performance.now()-t0)+" ms")}],
+["30.Panic Stealth",()=>{document.body.style.filter=document.body.style.filter?"":"brightness(0.05)";show("Stealth mode toggled")}],
+["31.Radar Scan",()=>show("📡 Scanning nodes... [0 threats detected]")],
+["32.Dual Brain",()=>askIn("Iska 2 jawab do: (1) Simple Hindi mein (2) Pro Expert level mein: "+p("Sawal:"))],
+["33.Funny Mood",()=>askIn("Funny aur mast Hinglish mood mein jawab do: "+p("Topic:"))],
+["34.Hacker Mood",()=>askIn("Pro Hacker & Coder style mein samjhao: "+p("Topic:"))],
+["35.Prompt Boost",()=>askIn("Is prompt ko best Pro AI prompt mein improve karke likho: "+p("Simple prompt:"))],
+["36.Auto TL;DR",()=>askIn("Ise sirf 3 short bullet lines mein summarize karo: "+p("Text:"))],
+["37.ELI5 Hindi",()=>askIn("10 saal ke bacche ki tarah bilkul aasaan Hindi mein samjhao: "+p("Topic:"))],
+["38.Devils Advocate",()=>askIn("Mere is idea ke khilaf strongest logical points batao: "+p("Idea:"))],
+["39.Teacher Mode",()=>askIn("NEET/Board teacher ki tarah step-by-step padhao: "+p("Topic:"))],
+["40.Coder Mode",()=>askIn("Clean working code likho aur short mein samjhao: "+p("Task:"))],
+["41.Script Writer",()=>askIn("Viral 9:16 short video script likho with dialogues: "+p("Topic:"))],
+["42.Word Counter",()=>{const t=p("Text paste:");show("Words: "+(t.trim()?t.trim().split(/\s+/).length:0)+" | Chars: "+t.length)}],
+["43.Export Chat",()=>{const b=new Blob([document.body.innerText],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="faizan-ai-chat.txt";a.click();show("Chat exported!")}],
+["44.Zen Mode",()=>{qfab.style.opacity="0.3";mod.style.display="none";show("Zen Mode active")}],
+["45.Roast Mode",()=>askIn("Halka aur funny roast karo: "+p("Naam/Topic:"))],
+["46.Theme: Green",()=>{document.documentElement.style.filter="none";show("Theme: Matrix Green")}],
+["47.Theme: Cyan",()=>{document.documentElement.style.filter="hue-rotate(60deg)";show("Theme: Cyber Cyan")}],
+["48.Theme: Purple",()=>{document.documentElement.style.filter="hue-rotate(150deg)";show("Theme: Quantum Purple")}],
+["49.Theme: Red",()=>{document.documentElement.style.filter="hue-rotate(240deg)";show("Theme: Neon Red")}],
+["50.Pomodoro 25m",()=>show("Focus Timer: 25:00 started mentally — stay focused Faizan!")],
+["51.Breathe 4-4-4",()=>show("Inhale 4s → Hold 4s → Exhale 4s (Repeat 4x)")],
+["52.ASCII Banner",()=>show("╔══ "+p("Name:").toUpperCase()+" ══╗\n║ FAIZAN AI ║\n╚══════════╝")],
+["53.Greeting",()=>{const h=new Date().getHours();show(h<12?"Good Morning Faizan!":h<17?"Good Afternoon Faizan!":"Good Evening Faizan!")}],
+["54.Wake Lock",()=>navigator.wakeLock?.request("screen").then(()=>show("Screen Wake Lock ON")).catch(()=>show("Not supported here"))],
+["55.QR Link",()=>{const t=encodeURIComponent(p("Link/Text:")||location.href);show("QR URL:\nhttps://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+t)}],
+["56.Unit: km→mi",()=>{const k=parseFloat(p("KM:"))||0;show(k+" km = "+(k*0.621371).toFixed(3)+" miles")}],
+["57.Unit: C→F",()=>{const c=parseFloat(p("°C:"))||0;show(c+"°C = "+((c*9/5)+32).toFixed(1)+"°F")}],
+["58.Quick Math",()=>{try{show("Ans: "+Function("return ("+p("Math (e.g. 25*14):")+")")())}catch(e){show("Invalid math")}}],
+["59.Reaction Test",()=>{const t0=performance.now();alert("Ab OK dabao!");show("Reaction: "+Math.round(performance.now()-t0)+" ms")}],
+["60.JSON Format",()=>{try{show(JSON.stringify(JSON.parse(p("JSON:")),null,2))}catch(e){show("Invalid JSON")}}],
+["61.Neon Hex",()=>show("Random Neon: #"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0"))],
+["62.Quiz Maker",()=>askIn("Is topic par 5 important MCQ banao with answers: "+p("Topic:"))],
+["63.Flashcard",()=>askIn("Is topic ke 5 short Question-Answer flashcards banao: "+p("Topic:"))],
+["64.HTML Sandbox",()=>askIn("Ek single-file HTML/CSS/JS interactive mini app code likho: "+p("App:"))],
+["65.Flip Coin",()=>show(Math.random()>.5?"HEADS":"TAILS")],
+["66.Lucky Number",()=>show("Lucky #: "+(Math.floor(Math.random()*99)+1))],
+["67.Hard Refresh",()=>location.reload(true)],
+["68.Scroll Top",()=>{scrollTo(0,0);mod.style.display="none"}],
+["69.Scroll Bottom",()=>{scrollTo(0,document.body.scrollHeight);mod.style.display="none"}],
+["70.Stop Speech",()=>{speechSynthesis?.cancel();show("Speech stopped.")}]
+];
+function render(q=""){
+  grid.innerHTML="";
+  tools.filter(t=>t[0].toLowerCase().includes(q.toLowerCase())).forEach(([n,fn])=>{
+    const b=document.createElement("button");b.className="qbtn";b.textContent=n;b.onclick=fn;grid.appendChild(b);
+  });
+}
+render();
+srch.oninput=()=>render(srch.value);
+})();
+</script>
+<!-- /QHUB33 -->
 </body>
 </html>
