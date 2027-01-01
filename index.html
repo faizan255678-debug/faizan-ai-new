@@ -763,162 +763,28 @@ document.getElementById("camMic").onclick = ()=>{
 <!-- === END HACKER UI v25 === -->
 
 
-<style>
-  #hacker-voice-fab {
-    position: fixed;
-    right: 16px;
-    bottom: 84px;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: #050d07;
-    border: 2px solid #00ff41;
-    color: #00ff41;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 14px rgba(0,255,65,0.55);
-    cursor: pointer;
-    z-index: 99999;
-  }
-  #hacker-voice-fab.listening {
-    background: #002b10;
-    border-color: #00ffe1;
-    color: #00ffe1;
-    box-shadow: 0 0 22px rgba(0,255,225,0.95);
-  }
-  #hacker-voice-status {
-    position: fixed;
-    right: 78px;
-    bottom: 98px;
-    background: rgba(5,13,7,0.95);
-    border: 1px solid #00ff41;
-    color: #00ff41;
-    font-family: monospace;
-    font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 8px;
-    display: none;
-    z-index: 99999;
-  }
-</style>
-
-<div id="hacker-voice-status"></div>
-<button id="hacker-voice-fab" type="button" title="Tap to Type by Voice">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-    <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
-    <line x1="12" y1="19" x2="12" y2="22"></line>
-    <line x1="8" y1="22" x2="16" y2="22"></line>
-  </svg>
-</button>
 
 <script>
-// === FAIZAN AI: CLEAN v27 TAP-TO-TYPE ONLY (NO AUTO RESTART) ===
-(function(){
-  const fab = document.getElementById("hacker-voice-fab");
-  const badge = document.getElementById("hacker-voice-status");
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  let rec = null;
-  let active = false;
-
-  function show(txt, ms){
-    if(!badge) return;
-    if(!txt){ badge.style.display = "none"; return; }
-    badge.textContent = txt;
-    badge.style.display = "block";
-    if(ms) setTimeout(() => { if(!active) badge.style.display = "none"; }, ms);
-  }
-
-  // Find the actual visible chat input box (textarea or text input)
-  function findChatBox(){
-    const list = Array.from(document.querySelectorAll("textarea, input[type=text], input:not([type])"));
-    return list.find(el => el.offsetParent !== null && !el.disabled && !el.readOnly) || list[0] || null;
-  }
-
-  function stopNow(){
-    active = false;
-    fab.classList.remove("listening");
-    if(rec){
-      try { rec.onend = null; rec.onerror = null; rec.abort(); } catch(e){}
-      rec = null;
-    }
-    show("", 0);
-  }
-
-  function startOnce(){
-    if(!SR){
-      show("MIC SUPPORT NAHI HAI", 2000);
-      return;
-    }
-    const box = findChatBox();
-    if(!box){
-      show("CHAT BOX NAHI MILA", 2000);
-      return;
-    }
-
-    stopNow();
-    rec = new SR();
-    rec.lang = "hi-IN";
-    rec.interimResults = true;
-    rec.continuous = false;
-    rec.maxAlternatives = 1;
-
-    active = true;
-    fab.classList.add("listening");
-    show("BOLIYE...");
-
-    const before = box.value.trim() ? box.value.trim() + " " : "";
-    let finalText = "";
-
-    rec.onresult = function(ev){
-      let live = "";
-      for(let i = ev.resultIndex; i < ev.results.length; i++){
-        const t = (ev.results[i][0] && ev.results[i][0].transcript) ? ev.results[i][0].transcript : "";
-        if(ev.results[i].isFinal) finalText += t + " ";
-        else live += t;
-      }
-      box.value = (before + finalText + live).trim();
-      box.dispatchEvent(new Event("input", { bubbles: true }));
-      box.dispatchEvent(new Event("change", { bubbles: true }));
-    };
-
-    rec.onend = function(){
-      active = false;
-      fab.classList.remove("listening");
-      rec = null;
-      if(box.value.trim()){
-        box.focus();
-        show("LIKH DIYA ✓", 1500);
-      } else {
-        show("", 0);
-      }
-    };
-
-    rec.onerror = function(){
-      active = false;
-      fab.classList.remove("listening");
-      rec = null;
-      show("RUKA", 1200);
-    };
-
-    try {
-      rec.start();
-    } catch(err) {
-      stopNow();
-      show("MIC ERROR", 1500);
-    }
-  }
-
-  fab.addEventListener("click", function(e){
-    e.preventDefault();
-    e.stopPropagation();
-    if(active) stopNow();
-    else startOnce();
-  });
-})();
+document.addEventListener("DOMContentLoaded",()=>{
+  const b=document.createElement("button");
+  b.type="button"; b.textContent="🎤";
+  b.style.cssText="position:fixed;right:16px;bottom:84px;width:52px;height:52px;border-radius:50%;background:#050d07;border:2px solid #00ff41;color:#00ff41;font-size:22px;z-index:999999;box-shadow:0 0 12px #00ff4188";
+  document.body.appendChild(b);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  let r=null,on=0;
+  b.onclick=()=>{
+    if(!SR){alert("Mic not supported");return;}
+    if(on){try{r.stop()}catch(e){}on=0;b.style.borderColor="#00ff41";return;}
+    const box=document.querySelector("textarea,input[type=text],input:not([type])");
+    if(!box){alert("Chat box not found");return;}
+    r=new SR(); r.lang="hi-IN"; r.interimResults=false; r.continuous=false;
+    on=1; b.style.borderColor="#00ffe1";
+    r.onresult=e=>{const t=e.results[0][0].transcript;box.value=(box.value?box.value+" ":"")+t;box.dispatchEvent(new Event("input",{bubbles:true}));box.focus();};
+    r.onend=()=>{on=0;b.style.borderColor="#00ff41";};
+    r.onerror=()=>{on=0;b.style.borderColor="#00ff41";};
+    r.start();
+  };
+});
 </script>
-
 </body>
 </html>
