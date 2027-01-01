@@ -1564,5 +1564,59 @@ srch.oninput=()=>render(srch.value);
 })();
 </script>
 <!-- === END v39 === -->
+<!-- === AUTOIMG === -->
+<script>
+(function(){
+  const imgRegex = /(photo|image|pic|picture|tasveer|tasvir|chitra|painting|draw|banao|bana do|generate|sketch|3d)\b/i;
+
+  function showImgInChat(prompt){
+    const chatArea = document.querySelector("#chat, .chat, #messages, main") || document.body;
+    const wrap = document.createElement("div");
+    wrap.className = "msg a";
+    wrap.style.cssText = "padding:12px;border-radius:16px;border:1px solid rgba(0,229,255,0.4);margin:10px 0;background:#07131a;color:#eef2f6;";
+    wrap.innerHTML = `<div style="font-size:13px;color:#00e5ff;margin-bottom:6px;">⏳ Photo ban rahi hai...</div>`;
+    chatArea.appendChild(wrap);
+    wrap.scrollIntoView({behavior:"smooth"});
+
+    const img = document.createElement("img");
+    const cleanPrompt = prompt.replace(/(photo|image|pic|tasveer|banao|bana do|generate|please|ek|ki|ka|mere liye)/gi, " ").trim() || prompt;
+    img.src = "https://image.pollinations.ai/prompt/" + encodeURIComponent(cleanPrompt + ", high quality, detailed") + "?nologo=true&seed=" + Date.now();
+    img.style.cssText = "max-width:100%;border-radius:12px;display:none;margin-top:6px;";
+    img.onload = () => {
+      wrap.querySelector("div").textContent = "✅ Ye lo photo:";
+      img.style.display = "block";
+      const dl = document.createElement("a");
+      dl.href = img.src; dl.download = "faizan-ai-photo.png";
+      dl.textContent = "⬇ Download";
+      dl.style.cssText = "display:inline-block;margin-top:8px;padding:5px 12px;background:#00e5ff;color:#000;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;";
+      wrap.appendChild(dl);
+      wrap.scrollIntoView({behavior:"smooth"});
+    };
+    img.onerror = () => {
+      wrap.querySelector("div").textContent = "❌ Network issue — ek baar aur try karo.";
+    };
+    wrap.appendChild(img);
+  }
+
+  function hookAsk(){
+    if (typeof window.ask === "function" && !window.ask._autoImg) {
+      const orig = window.ask;
+      const w = async function(txt, raw){
+        if (!raw && typeof txt === "string" && imgRegex.test(txt) && txt.split(/\s+/).length < 30) {
+          showImgInChat(txt);
+          return { ok: true, tx: "Photo generate ki ja rahi hai." };
+        }
+        return await orig.apply(this, arguments);
+      };
+      w._autoImg = true;
+      window.ask = w;
+    }
+  }
+  hookAsk();
+  setTimeout(hookAsk, 800);
+  setTimeout(hookAsk, 2000);
+})();
+</script>
+<!-- /AUTOIMG -->
 </body>
 </html>
