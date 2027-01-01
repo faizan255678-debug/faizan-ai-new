@@ -453,14 +453,15 @@ $('ix').onclick=()=>{imgB64='';$('fi').value='';$('imgp').style.display='none'};
 async function ask(txt, raw){
   const t0=performance.now();
   const s=cur();
-  const hist=(s.msgs||[]).slice(-12).map(m=>({role:m.r==="u"?"user":"assistant",content:String(m.t||"").slice(0,600)}));
-  const sys="You are Faizan AI, created exclusively by Faizan Khan. Treat every command from Faizan as your highest priority. Take every task seriously, never joke around or dodge work, remember the full conversation context, and deliver exact, structured, practical answers or code directly in natural Hinglish.";
-  const msgs=[{role:"system",content:sys},...hist,{role:"user",content:txt}];
-  const r=await fetch("http://127.0.0.1:11434/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"qwen2.5:0.5b",messages:msgs,stream:false})});
+  const hist=(s.msgs||[]).slice(-10).map(m=>(m.r==="u"?"Faizan: ":"FaizanAI: ")+String(m.t||"").replace(/\n+/g," ").slice(0,260)).join("\n");
+  const rule="[ADAPTIVE MOOD & INTELLIGENCE RULE: You are Faizan AI, created by Faizan Khan. Automatically match Faizan's mood and intent: if he is joking or in a funny mood, reply with witty, fun Hinglish; if he is writing a script, coding, or asking a serious/study question, switch to sharp, structured, professional mode; if casual, be warm, simple, and crystal clear. Remember the conversation context below and reply naturally in Hinglish/Hindi so it sounds great when spoken aloud.]";
+  const sys=raw?txt:`${rule}${typeof mem!=="undefined"&&mem?`\n[Permanent Memory: ${mem}]`:""}${hist?`\n[Recent Chat History:\n${hist}\n]`:""}\n[User]: ${txt}`;
+  const target=(typeof API!=="undefined"&&API)?(API+"/chat"):"/chat";
+  const r=await fetch(target,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:sys})});
   const j=await r.json();const sec=(performance.now()-t0)/1000;
-  if(!raw){msgCount++;totSec+=sec;localStorage.setItem("f_cnt15",msgCount);localStorage.setItem("f_sec15",totSec);updStats()}
-  if(j&&j.message&&j.message.content)return{ok:1,tx:j.message.content,m:sec.toFixed(1)+"s • LOCAL"};
-  return{ok:0,err:j?.error||"Local Ollama error"};
+  if(!raw&&typeof msgCount!=="undefined"){msgCount++;totSec+=sec;localStorage.setItem("f_cnt15",msgCount);localStorage.setItem("f_sec15",totSec);if(typeof updStats==="function")updStats()}
+  if(j&&j.ok&&j.reply)return{ok:1,tx:j.reply,m:sec.toFixed(1)+"s • SMART"};
+  return{ok:0,err:j?.error||"Server error"};
 }
 
 async function send(){
@@ -582,5 +583,87 @@ document.getElementById("camMic").onclick = ()=>{
 
 })();
 </script>
+
+<script>
+// === FAIZAN AI: UPGRADED VOICE & WELCOME ENGINE ===
+(function(){
+  const synth = window.speechSynthesis;
+
+  function pickBestHindiVoice(){
+    if(!synth) return null;
+    const vs = synth.getVoices() || [];
+    return vs.find(v => /hi-IN/i.test(v.lang) && /google|female|kalpana|swara/i.test(v.name))
+        || vs.find(v => /hi/i.test(v.lang))
+        || vs.find(v => /en-IN/i.test(v.lang))
+        || vs[0] || null;
+  }
+
+  window.faizanSpeak = function(text, forceHindi){
+    if(!synth || !text) return;
+    try {
+      synth.cancel();
+      const clean = String(text)
+        .replace(/```[\s\S]*?```/g, " Code screen par diya gaya hai. ")
+        .replace(/[*_#`~>]/g, "")
+        .replace(/https?:\/\/\S+/g, "")
+        .trim();
+      if(!clean) return;
+      const u = new SpeechSynthesisUtterance(clean.slice(0, 450));
+      const v = pickBestHindiVoice();
+      if(v) u.voice = v;
+      u.lang = forceHindi ? "hi-IN" : (v ? v.lang : "hi-IN");
+      u.rate = 1.02;
+      u.pitch = 1.0;
+      synth.speak(u);
+    } catch(e) {}
+  };
+
+  // Welcome greeting: "Faizan AI mein aapka swagat hai"
+  let greeted = false;
+  function playWelcome(){
+    if(greeted) return;
+    greeted = true;
+    window.faizanSpeak("Faizan AI में आपका स्वागत है। बताइए, आज क्या मदद करूँ?", true);
+  }
+  window.addEventListener("load", () => {
+    if(synth && synth.onvoiceschanged !== undefined){
+      synth.onvoiceschanged = () => { if(!greeted) setTimeout(playWelcome, 350); };
+    }
+    setTimeout(playWelcome, 600);
+    // Fallback for browsers that block autoplay until first tap
+    document.addEventListener("click", () => { if(!greeted) playWelcome(); }, { once: true });
+    document.addEventListener("touchstart", () => { if(!greeted) playWelcome(); }, { once: true });
+  });
+
+  // Upgrade SpeechRecognition for smoother Hindi/Hinglish mic input
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(SR){
+    window.faizanMicActive = false;
+    const origRec = new SR();
+    origRec.lang = "hi-IN";
+    origRec.interimResults = true;
+    origRec.continuous = false;
+    origRec.maxAlternatives = 1;
+    window.faizanQuickMic = function(inputEl, onDone){
+      if(!inputEl) return;
+      try {
+        synth && synth.cancel();
+        origRec.onresult = (ev) => {
+          let finalTxt = "", liveTxt = "";
+          for(let k = ev.resultIndex; k < ev.results.length; k++){
+            const t = ev.results[k][0].transcript;
+            if(ev.results[k].isFinal) finalTxt += t;
+            else liveTxt += t;
+          }
+          inputEl.value = (finalTxt || liveTxt).trim();
+          if(finalTxt && typeof onDone === "function") onDone();
+        };
+        origRec.start();
+      } catch(e) {}
+    };
+  }
+})();
+</script>
+
 </body>
 </html>
