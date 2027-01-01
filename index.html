@@ -1424,5 +1424,145 @@ srch.oninput=()=>render(srch.value);
   }
 </style>
 <!-- === END v38 === -->
+<!-- === FAIZAN AI: NANO BANANA IMAGE STUDIO v39 === -->
+<style>
+  #fzn-img-modal {
+    position: fixed; inset: 0; z-index: 99999999;
+    background: rgba(3, 8, 12, 0.94); backdrop-filter: blur(8px);
+    display: none; flex-direction: column; padding: 14px;
+    font-family: system-ui, -apple-system, sans-serif; color: #eef2f6;
+  }
+  #fzn-img-modal.open { display: flex; }
+  .fi-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .fi-head h3 { margin: 0; font-size: 16px; color: #79c0ff; }
+  .fi-close { background: #1d1118; border: 1px solid #ff4d94; color: #ff85b3; border-radius: 8px; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+  .fi-lbl { font-size: 12px; color: #9aa8b8; margin: 6px 0 3px; }
+  .fi-inp, .fi-sel, .fi-txt {
+    width: 100%; box-sizing: border-box; background: #0c141c;
+    border: 1px solid rgba(0, 229, 255, 0.45); color: #f0f6fc;
+    border-radius: 10px; padding: 9px 11px; font-size: 14px; outline: none;
+  }
+  .fi-txt { min-height: 70px; resize: vertical; }
+  .fi-btn {
+    margin-top: 10px; width: 100%; padding: 11px;
+    background: linear-gradient(135deg, #00c853, #00b8d4);
+    border: none; border-radius: 10px; color: #04120c;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  #fi-status { font-size: 12.5px; color: #f2cc60; margin-top: 8px; min-height: 18px; }
+  #fi-preview { margin-top: 10px; flex: 1; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  #fi-preview img { max-width: 100%; border-radius: 12px; border: 1px solid rgba(126, 231, 135, 0.4); }
+  #fi-dl { display: none; padding: 8px 16px; background: #132a3e; border: 1px solid #00e5ff; color: #79c0ff; border-radius: 8px; text-decoration: none; font-size: 13px; }
+</style>
+
+<div id="fzn-img-modal">
+  <div class="fi-head">
+    <h3>🎨 Nano Banana Image Studio (9 Models)</h3>
+    <button type="button" class="fi-close" id="fi-close-btn">X</button>
+  </div>
+  <div class="fi-lbl">API Key (sirf tere phone mein save hogi):</div>
+  <input type="password" id="fi-key" class="fi-inp" placeholder="Apni Gemini API key yahan paste karo...">
+  <div class="fi-lbl">Model chuno:</div>
+  <select id="fi-model" class="fi-sel">
+    <option value="gemini-2.5-flash-image">gemini-2.5-flash-image</option>
+    <option value="gemini-3-pro-image-preview">gemini-3-pro-image-preview</option>
+    <option value="gemini-3-pro-image">gemini-3-pro-image</option>
+    <option value="nano-banana-pro-preview">nano-banana-pro-preview</option>
+    <option value="gemini-3.1-flash-image-preview">gemini-3.1-flash-image-preview</option>
+    <option value="gemini-3.1-flash-image">gemini-3.1-flash-image</option>
+    <option value="gemini-3.1-flash-lite-image">gemini-3.1-flash-lite-image</option>
+    <option value="gemini-nano-banana-2.1">gemini-nano-banana-2.1</option>
+    <option value="gemini-nano-banana-3">gemini-nano-banana-3</option>
+  </select>
+  <div class="fi-lbl">Image Prompt likho:</div>
+  <textarea id="fi-prompt" class="fi-txt" placeholder="Jaise: Big Halku drinking chai at an Indian village tapri, 4K realistic..."></textarea>
+  <button type="button" class="fi-btn" id="fi-gen-btn">⚡ Generate Image</button>
+  <div id="fi-status"></div>
+  <div id="fi-preview">
+    <img id="fi-img" alt="Generated" style="display:none">
+    <a id="fi-dl" download="faizan-ai-image.png">⬇ Download Image</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const modal = document.getElementById("fzn-img-modal");
+  const keyInp = document.getElementById("fi-key");
+  const modelSel = document.getElementById("fi-model");
+  const promptInp = document.getElementById("fi-prompt");
+  const genBtn = document.getElementById("fi-gen-btn");
+  const statusEl = document.getElementById("fi-status");
+  const imgEl = document.getElementById("fi-img");
+  const dlEl = document.getElementById("fi-dl");
+
+  keyInp.value = localStorage.getItem("fzn_img_api_key") || "";
+  keyInp.addEventListener("input", () => localStorage.setItem("fzn_img_api_key", keyInp.value.trim()));
+
+  document.getElementById("fi-close-btn").onclick = () => modal.classList.remove("open");
+
+  // Add "🎨 Image Generator" inside existing ☰ drawer menu
+  function addMenuItem(){
+    const drawer = document.getElementById("fzn-drawer-3l");
+    if (!drawer || document.getElementById("m39-img")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "m39-img";
+    btn.className = "fzn-d-item";
+    btn.textContent = "🎨 Image Studio (9 Models)";
+    btn.onclick = () => {
+      drawer.classList.remove("open");
+      modal.classList.add("open");
+    };
+    drawer.insertBefore(btn, drawer.firstChild);
+  }
+  addMenuItem();
+  setTimeout(addMenuItem, 800);
+
+  genBtn.onclick = async () => {
+    const key = keyInp.value.trim();
+    const model = modelSel.value;
+    const prompt = promptInp.value.trim();
+    if (!key) { statusEl.textContent = "⚠️ Pehle API Key daalo."; return; }
+    if (!prompt) { statusEl.textContent = "⚠️ Pehle image prompt likho."; return; }
+
+    statusEl.textContent = "⏳ Image ban rahi hai (" + model + ")...";
+    imgEl.style.display = "none";
+    dlEl.style.display = "none";
+
+    try {
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key);
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        statusEl.textContent = "❌ Error (" + res.status + "): " + (data?.error?.message || "Failed. Dusra model try karo.");
+        return;
+      }
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+      if (!imgPart) {
+        statusEl.textContent = "⚠️ Is model ne image return nahi ki. Dusra model try karo.";
+        return;
+      }
+      const mime = imgPart.inlineData.mimeType || "image/png";
+      const src = "data:" + mime + ";base64," + imgPart.inlineData.data;
+      imgEl.src = src;
+      imgEl.style.display = "block";
+      dlEl.href = src;
+      dlEl.style.display = "inline-block";
+      statusEl.textContent = "✅ Image ready (" + model + ")!";
+    } catch (e) {
+      statusEl.textContent = "❌ Network error: " + e.message;
+    }
+  };
+})();
+</script>
+<!-- === END v39 === -->
 </body>
 </html>
