@@ -591,6 +591,176 @@ document.getElementById("camMic").onclick = ()=>{
 
 
 
+<!-- === FAIZAN AI: HACKER UI v25 === -->
+<style>
+  /* 1. Unique Deep Hacker Background */
+  body, html {
+    background: radial-gradient(circle at 15% 20%, #071915 0%, #04080d 50%, #020306 100%) !important;
+    color: #e6f1f5 !important;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif !important;
+  }
+
+  /* 2. Glowing Hacker Side Border Line */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100vh;
+    background: linear-gradient(180deg, #00ff41, #00e5ff, #b300ff, #00ff41);
+    background-size: 100% 300%;
+    animation: hackerSideFlow 3.5s linear infinite;
+    box-shadow: 0 0 14px rgba(0, 255, 65, 0.8), 0 0 25px rgba(0, 229, 255, 0.45);
+    z-index: 9998;
+    pointer-events: none;
+  }
+  @keyframes hackerSideFlow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 0% 300%; }
+  }
+
+  /* 3. Colorful Box (Koshthak) for AI Replies - Rounded Gemini Style */
+  .msg.a, .ai-msg, .bot, [data-role="assistant"], .bubble.a, .row.a .bubble {
+    background: linear-gradient(145deg, rgba(6, 22, 24, 0.92), rgba(10, 14, 28, 0.94)) !important;
+    border: 1.5px solid transparent !important;
+    background-image:
+      linear-gradient(145deg, #061618, #0a0e1c),
+      linear-gradient(135deg, #00ff41, #00e5ff, #ff4dff) !important;
+    background-origin: border-box !important;
+    background-clip: padding-box, border-box !important;
+    border-radius: 22px !important;
+    padding: 14px 18px !important;
+    box-shadow: 0 4px 20px rgba(0, 229, 255, 0.14), inset 0 0 12px rgba(0, 255, 65, 0.05) !important;
+    line-height: 1.65 !important;
+    letter-spacing: 0.2px !important;
+  }
+
+  /* 4. Colorful Highlighted Words inside AI Box */
+  .msg.a strong, .msg.a b, .ai-msg strong, .bot strong, .bubble.a strong {
+    color: #00ff88 !important;
+    font-weight: 600 !important;
+  }
+  .msg.a em, .ai-msg em, .bot em {
+    color: #ffd166 !important;
+    font-style: normal !important;
+  }
+  .msg.a h1, .msg.a h2, .msg.a h3, .ai-msg h3, .bot h3 {
+    color: #00e5ff !important;
+    margin: 6px 0 !important;
+  }
+  .msg.a code, .ai-msg code, .bot code, .bubble.a code {
+    background: rgba(0, 255, 65, 0.12) !important;
+    color: #7dff9b !important;
+    border: 1px solid rgba(0, 255, 65, 0.35) !important;
+    border-radius: 6px !important;
+    padding: 2px 6px !important;
+    font-family: "Courier New", monospace !important;
+  }
+
+  /* Simple Rounded User Bubble (Gemini Style) */
+  .msg.u, .user-msg, .bubble.u {
+    background: linear-gradient(135deg, #132a3e, #0f1e2e) !important;
+    border: 1px solid rgba(0, 229, 255, 0.35) !important;
+    border-radius: 20px !important;
+    color: #eaf7ff !important;
+    padding: 11px 16px !important;
+  }
+
+  /* 5. Hacker Coding Search Overlay */
+  #hck-search-hud {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 145px;
+    max-width: 420px;
+    background: rgba(3, 12, 8, 0.94);
+    border: 1px solid #00ff41;
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: #00ff41;
+    box-shadow: 0 0 22px rgba(0, 255, 65, 0.35);
+    display: none;
+    z-index: 9997;
+    overflow: hidden;
+  }
+  #hck-search-hud .hud-title {
+    color: #00e5ff;
+    font-weight: bold;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #hck-search-hud .hud-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #00ff41;
+    animation: hckBlink 0.7s infinite;
+  }
+  @keyframes hckBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+</style>
+
+<div id="hck-search-hud">
+  <div class="hud-title"><span class="hud-dot"></span> FAIZAN AI // PROCESSING</div>
+  <div id="hck-search-line">&gt; Initializing neural scan...</div>
+</div>
+
+<script>
+(function(){
+  const hud = document.getElementById("hck-search-hud");
+  const line = document.getElementById("hck-search-line");
+  const codes = [
+    "> SCANNING_DATA_STREAM [OK]",
+    "> DECRYPTING_QUERY_NODES...",
+    "> EXECUTING_MATRIX_SOLVER v25",
+    "> COMPILING_OPTIMAL_ANSWER...",
+    "> SYNCING_RESPONSE_BUFFER [98%]",
+    "> STREAMING_OUTPUT >> READY"
+  ];
+  let timer = null, idx = 0;
+
+  window.showHackerSearch = function(){
+    if(!hud) return;
+    hud.style.display = "block";
+    clearInterval(timer);
+    idx = 0;
+    line.textContent = codes[0];
+    timer = setInterval(() => {
+      idx = (idx + 1) % codes.length;
+      line.textContent = codes[idx];
+    }, 550);
+  };
+
+  window.hideHackerSearch = function(){
+    clearInterval(timer);
+    if(hud) hud.style.display = "none";
+  };
+
+  // Auto-hook into window.ask() so hacker coding animation plays while AI thinks
+  const wrapAsk = () => {
+    if(typeof window.ask === "function" && !window.ask._hckWrapped){
+      const origAsk = window.ask;
+      const wrapped = async function(txt, raw){
+        window.showHackerSearch();
+        try {
+          return await origAsk.apply(this, arguments);
+        } finally {
+          window.hideHackerSearch();
+        }
+      };
+      wrapped._hckWrapped = true;
+      window.ask = wrapped;
+    }
+  };
+  window.addEventListener("load", () => {
+    wrapAsk();
+    setTimeout(wrapAsk, 800);
+  });
+})();
+</script>
+<!-- === END HACKER UI v25 === -->
 
 
 
@@ -656,247 +826,743 @@ document.getElementById("camMic").onclick = ()=>{
 })();
 </script>
 
-
-<!-- === FAIZAN AI: CLEAN ALL-IN-ONE v40 === -->
+<!-- === FAIZAN AI: ALL-FEATURES HACKER THEME v32 === -->
 <style>
-  /* Clean, smooth, eye-friendly UI (Zero lag) */
-  body, button, input, textarea, select, p, span, div {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    text-shadow: none !important;
+  /* NOTE: Background is NOT touched, only inner features & text! */
+
+  /* 1. Bright Hacker Font & Global Text Readability */
+  header, nav, main, section, button, input, textarea, select, label, p, span, li, td, th, div.msg, .bubble, .card, .modal {
+    font-family: "Courier New", "JetBrains Mono", Consolas, monospace !important;
   }
-  code, pre { font-family: monospace !important; }
-  .msg.a, .ai-msg, .bot, .bubble.a {
-    color: #edf2f7 !important;
-    font-size: 15.5px !important;
-    line-height: 1.65 !important;
+
+  /* 2. Header / Top Bar */
+  header, .header, .topbar, nav, .nav {
+    border-bottom: 1.5px solid #00ff41 !important;
+    box-shadow: 0 2px 16px rgba(0, 255, 65, 0.35) !important;
+  }
+  header *, .header *, .topbar *, nav h1, nav h2, nav .title {
+    color: #00ffe1 !important;
+    text-shadow: 0 0 8px rgba(0, 255, 225, 0.65) !important;
+  }
+
+  /* 3. ALL Buttons (Bright Multi-Color Neon Hacker Glow) */
+  button, .btn, [role="button"] {
+    border: 1.5px solid #00ff41 !important;
+    color: #39ff14 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.35), inset 0 0 6px rgba(57, 255, 20, 0.12) !important;
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.6) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    transition: transform 0.12s, box-shadow 0.2s !important;
+  }
+  button:nth-of-type(even), .btn:nth-of-type(even) {
+    border-color: #00e5ff !important;
+    color: #00f7ff !important;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.38), inset 0 0 6px rgba(0, 229, 255, 0.12) !important;
+    text-shadow: 0 0 6px rgba(0, 229, 255, 0.65) !important;
+  }
+  button:hover, button:active, .btn:hover {
+    transform: scale(1.03) !important;
+    border-color: #ff2ef5 !important;
+    color: #ff7df9 !important;
+    box-shadow: 0 0 16px rgba(255, 46, 245, 0.7) !important;
+  }
+
+  /* 4. Input Box / Textarea / Select (Electric Cyan Hacker Terminal) */
+  textarea, input[type="text"], input[type="search"], input[type="password"], input:not([type]), select {
+    border: 1.8px solid #00f7ff !important;
+    color: #b8ffcb !important;
+    border-radius: 14px !important;
+    box-shadow: 0 0 14px rgba(0, 247, 255, 0.32), inset 0 0 8px rgba(0, 255, 65, 0.12) !important;
+    font-weight: 600 !important;
+    caret-color: #00ff41 !important;
+  }
+  textarea::placeholder, input::placeholder {
+    color: #5cff9d !important;
+    opacity: 0.78 !important;
+  }
+
+  /* 5. AI Reply Boxes (Multi-Color Neon Border + Bright Text) */
+  .msg.a, .ai-msg, .bot, [data-role="assistant"], .bubble.a, .row.a .bubble {
+    border: 1.8px solid #00ff41 !important;
+    border-left: 4px solid #00f7ff !important;
     border-radius: 16px !important;
-    border: 1px solid rgba(0, 229, 255, 0.3) !important;
-    border-left: 3px solid #00e5ff !important;
-    padding: 12px 15px !important;
-    box-shadow: none !important;
+    color: #eafff2 !important;
+    box-shadow: 0 0 16px rgba(0, 255, 65, 0.25), inset 0 0 10px rgba(0, 247, 255, 0.08) !important;
+    text-shadow: 0 0 2px rgba(0, 255, 136, 0.35) !important;
   }
-  .fzn-v40-bar {
-    display: flex; gap: 8px; margin-top: 8px; align-items: center;
+
+  /* 6. Different Bright Colors Inside AI Text */
+  .msg.a strong, .msg.a b, .ai-msg strong, .bot strong, .bubble.a strong {
+    color: #39ff14 !important;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.65) !important;
   }
-  .fzn-v40-btn {
-    background: rgba(0, 229, 255, 0.12);
-    border: 1px solid rgba(0, 229, 255, 0.45);
-    color: #79c0ff;
+  .msg.a em, .msg.a i, .ai-msg em, .bot em {
+    color: #ffe600 !important;
+    text-shadow: 0 0 6px rgba(255, 230, 0, 0.55) !important;
+    font-style: normal !important;
+  }
+  .msg.a h1, .msg.a h2, .msg.a h3, .msg.a h4, .ai-msg h3, .bot h3 {
+    color: #00f7ff !important;
+    text-shadow: 0 0 8px rgba(0, 247, 255, 0.7) !important;
+  }
+  .msg.a a, .ai-msg a, .bot a {
+    color: #ff4dff !important;
+    text-shadow: 0 0 6px rgba(255, 77, 255, 0.6) !important;
+    text-decoration: underline !important;
+  }
+  .msg.a code, .ai-msg code, .bot code, pre, pre code {
+    color: #ffea00 !important;
+    border: 1px solid #ff2ef5 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 0 8px rgba(255, 46, 245, 0.3) !important;
+    text-shadow: 0 0 4px rgba(255, 234, 0, 0.5) !important;
+  }
+  .msg.a li::marker, .ai-msg li::marker {
+    color: #ff2ef5 !important;
+    font-weight: bold !important;
+  }
+
+  /* 7. User Message Bubbles (Neon Purple / Pink Border + Bright Text) */
+  .msg.u, .user-msg, .bubble.u, .row.u .bubble {
+    border: 1.5px solid #ff2ef5 !important;
+    border-right: 4px solid #ffe600 !important;
+    border-radius: 16px !important;
+    color: #fff2ff !important;
+    box-shadow: 0 0 14px rgba(255, 46, 245, 0.32) !important;
+    text-shadow: 0 0 4px rgba(255, 77, 255, 0.45) !important;
+  }
+
+  /* 8. Modals, Cards, Sidebars, Dropdowns */
+  .modal, .drawer, .sidebar, .panel, .card, .settings, .popup {
+    border: 1.5px solid #b300ff !important;
+    box-shadow: 0 0 20px rgba(179, 0, 255, 0.4) !important;
+    color: #e6fff2 !important;
+  }
+
+  /* 9. Bright Neon Scrollbar */
+  ::-webkit-scrollbar { width: 6px !important; height: 6px !important; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ff41, #00f7ff, #ff2ef5) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 8px #00ff41 !important;
+  }
+</style>
+<!-- === END ALL-FEATURES HACKER THEME v32 === -->
+
+<!-- QHUB33 -->
+<style>
+#qfab{position:fixed;left:14px;bottom:86px;z-index:999998;background:#04120b;border:1.8px solid #00f7ff;color:#00f7ff;border-radius:50%;width:48px;height:48px;font-size:20px;box-shadow:0 0 14px #00f7ff88;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#qmodal{position:fixed;inset:0;z-index:9999999;background:rgba(2,6,10,.94);backdrop-filter:blur(8px);display:none;flex-direction:column;padding:12px;font-family:monospace;color:#e6fff2}
+#qhead{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+#qsearch{flex:1;background:#05130f;border:1.5px solid #00ff41;color:#39ff14;padding:8px 12px;border-radius:10px;outline:none}
+#qclose{background:#1b0514;border:1.5px solid #ff2ef5;color:#ff2ef5;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:bold}
+#qhud{display:flex;gap:8px;font-size:11px;color:#00f7ff;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+#qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px;overflow-y:auto;padding-bottom:16px}
+.qbtn{background:#051412;border:1px solid #00ff4166;color:#7dff9b;border-radius:10px;padding:8px 6px;font-size:11px;text-align:center;cursor:pointer}
+.qbtn:nth-child(3n){border-color:#00f7ff66;color:#00f7ff}
+.qbtn:nth-child(3n+2){border-color:#ff2ef566;color:#ff85fa}
+#qout{margin-top:8px;background:#030c09;border:1px solid #ffe600;color:#ffe600;border-radius:10px;padding:9px;font-size:12px;min-height:46px;max-height:130px;overflow:auto;white-space:pre-wrap}
+#qcv{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;display:none}
+</style>
+<canvas id="qcv"></canvas>
+<button id="qfab" type="button" title="Quantum 70-Feature Hub">⚛</button>
+<div id="qmodal">
+  <div id="qhead"><input id="qsearch" placeholder="Search 70 Quantum/Hacker tools..."><button id="qclose">X</button></div>
+  <div id="qhud"><span id="qclk">00:00:00</span> | <span id="qfps">FPS:--</span> | <span id="qping">NET:OK</span> | <canvas id="qbloch" width="44" height="44" style="border:1px solid #00f7ff55;border-radius:50%"></canvas></div>
+  <div id="qgrid"></div>
+  <div id="qout">⚛ Q-HUB v33 Ready — 70 compressed Quantum & Hacker tools loaded. Koi bhi tool tap karo!</div>
+</div>
+<script>
+(()=>{
+const fab=qfab,mod=qmodal,srch=qsearch,grid=qgrid,out=qout,cv=qcv;
+fab.onclick=()=>{mod.style.display=mod.style.display==="flex"?"none":"flex"};
+qclose.onclick=()=>mod.style.display="none";
+const show=t=>out.textContent=t;
+let rainOn=false,raf;
+function toggleRain(){
+  rainOn=!rainOn; cv.style.display=rainOn?"block":"none";
+  if(!rainOn){cancelAnimationFrame(raf);return;}
+  const x=cv.getContext("2d"); cv.width=innerWidth; cv.height=innerHeight;
+  const cols=Array(Math.floor(cv.width/14)).fill(1);
+  const draw=()=>{if(!rainOn)return;x.fillStyle="rgba(0,0,0,.08)";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#00ff41";x.font="12px monospace";
+    cols.forEach((y,i)=>{x.fillText(Math.random()>.5?"1":"0",i*14,y*14);cols[i]=y*14>cv.height&&Math.random()>.97?0:y+1});
+    raf=requestAnimationFrame(draw)};draw();
+  show("Matrix Binary Rain: "+(rainOn?"ON":"OFF"));
+}
+const bcv=qbloch.getContext("2d");let ang=0;
+setInterval(()=>{
+  ang+=0.08; bcv.clearRect(0,0,44,44);
+  bcv.strokeStyle="#00f7ff"; bcv.beginPath(); bcv.arc(22,22,18,0,6.28); bcv.stroke();
+  bcv.strokeStyle="#ff2ef5"; bcv.beginPath(); bcv.ellipse(22,22,18,7,0,0,6.28); bcv.stroke();
+  const px=22+Math.cos(ang)*14,py=22+Math.sin(ang)*14;
+  bcv.strokeStyle="#39ff14"; bcv.beginPath(); bcv.moveTo(22,22); bcv.lineTo(px,py); bcv.stroke();
+  bcv.fillStyle="#ffe600"; bcv.beginPath(); bcv.arc(px,py,3,0,6.28); bcv.fill();
+  qclk.textContent=new Date().toLocaleTimeString();
+},60);
+let f=0,lt=performance.now();
+(function fpsL(){f++;const n=performance.now();if(n-lt>1000){qfps.textContent="FPS:"+f;f=0;lt=n}requestAnimationFrame(fpsL)})();
+
+const askIn=t=>{const b=document.querySelector("textarea,input[type=text]");if(b){b.value=t;b.dispatchEvent(new Event("input",{bubbles:true}));b.focus();}mod.style.display="none";};
+const p=q=>prompt(q)||"";
+const rndPass=(l=24)=>Array.from(crypto.getRandomValues(new Uint8Array(l)),v=>"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*"[v%70]).join("");
+
+const tools=[
+["1.Bloch Qubit",()=>show("Live 3D Qubit State: |ψ⟩ = "+(Math.cos(ang)**2*100).toFixed(1)+"%|0⟩ + "+(Math.sin(ang)**2*100).toFixed(1)+"%|1⟩")],
+["2.Q-Gate Hadamard",()=>show("H|0⟩ = (|0⟩ + |1⟩)/√2  [50% |0⟩, 50% |1⟩]")],
+["3.Q-Coin Toss",()=>show("Quantum Coin: "+(crypto.getRandomValues(new Uint8Array(1))[0]%2?"HEADS |0⟩":"TAILS |1⟩"))],
+["4.Q-Dice Roll",()=>show("Quantum Dice: "+(1+(crypto.getRandomValues(new Uint8Array(1))[0]%6)))],
+["5.Superposition %",()=>{const a=Math.floor(Math.random()*101);show(`|0⟩: ${a}%  |  |1⟩: ${100-a}%`)}],
+["6.Entanglement",()=>show("Bell Pair |Φ+⟩: Particle A & B both collapsed to "+(Math.random()>.5?"↑ UP":"↓ DOWN")+"!")],
+["7.Q-Password 24",()=>show("Quantum Pass:\n"+rndPass(24))],
+["8.Wave Interfere",()=>show("Double-Slit: █▒░█▒░█ (Constructive/Destructive pattern)")],
+["9.BB84 Key Sim",()=>show("Shared Quantum Key: "+rndPass(16).toUpperCase())],
+["10.Text→Ket State",()=>{const t=p("Word likho:");show(t.split("").map(c=>c+"→|"+c.charCodeAt(0).toString(2)+"⟩").join(" "))}],
+["11.Schrodinger Box",()=>show("Box opened → Cat is "+(Math.random()>.5?"ALIVE 🐱":"STATE COLLAPSED"))],
+["12.Q-Tunneling",()=>show("Barrier width 5nm → Tunneling prob: "+(Math.random()*38+2).toFixed(2)+"%")],
+["13.Multi-Verse 3X",()=>askIn("Is decision ke 3 possible futures (Timeline A/B/C) batao: "+p("Decision:"))],
+["14.Q-Noise Check",()=>show("Decoherence noise level: "+(Math.random()*12).toFixed(2)+"% [STABLE]")],
+["15.Prob Bar",()=>{const a=Math.floor(Math.random()*20);show("|0⟩ "+"█".repeat(a)+"░".repeat(20-a)+" "+a*5+"%")}],
+["16.Pass Strength",()=>{const s=p("Password check:");let sc=s.length*4+(/[A-Z]/.test(s)?15:0)+(/[0-9]/.test(s)?15:0)+(/[^A-Za-z0-9]/.test(s)?20:0);show("Score: "+Math.min(sc,100)+"/100")}],
+["17.Matrix Rain",toggleRain],
+["18.Base64 Lock",()=>show("Encoded: "+btoa(unescape(encodeURIComponent(p("Text lock:")))))],
+["19.Base64 Unlock",()=>{try{show("Decoded: "+decodeURIComponent(escape(atob(p("Base64 paste:")))))}catch(e){show("Invalid Base64")}}],
+["20.Morse Code",()=>{const m={a:".-",b:"-...",c:"-.-.",d:"-..",e:".",f:"..-.",g:"--.",h:"....",i:"..",j:".---",k:"-.-",l:".-..",m:"--",n:"-.",o:"---",p:".--.",q:"--.-",r:".-.",s:"...",t:"-",u:"..-",v:"...-",w:".--",x:"-..-",y:"-.--",z:"--.."};show(p("Text:").toLowerCase().split("").map(c=>m[c]||c).join(" "))}],
+["21.URL Safety",()=>{const u=p("URL:");show(/https:/.test(u)?"✅ HTTPS secure prefix":"⚠️ Not HTTPS / Check carefully")}],
+["22.Browser Info",()=>show(`UA: ${navigator.userAgent.slice(0,60)}\nLang: ${navigator.language}\nScreen: ${screen.width}x${screen.height}`)],
+["23.Fake Terminal",()=>show("> whoami: faizan\n> core: FAIZAN-AI-QHUB-v33\n> status: ONLINE")],
+["24.Caesar Cipher",()=>{const t=p("Text:");show(t.replace(/[a-z]/gi,c=>String.fromCharCode((c<="Z"?65:97)+(c.charCodeAt(0)-(c<="Z"?65:97)+3)%26)))}],
+["25.SHA-256 Hash",async()=>{const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p("Text:")));show(Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join(""))}],
+["26.Hex Converter",()=>show(p("Text:").split("").map(c=>c.charCodeAt(0).toString(16)).join(" "))],
+["27.Binary Conv",()=>show(p("Text:").split("").map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join(" "))],
+["28.Hide Text Demo",()=>show("Zero-width stego check ready — length: "+p("Paste text:").length+" chars")],
+["29.Net Ping Test",async()=>{const t0=performance.now();await fetch(location.href,{method:"HEAD"}).catch(()=>{});show("Ping: "+Math.round(performance.now()-t0)+" ms")}],
+["30.Panic Stealth",()=>{document.body.style.filter=document.body.style.filter?"":"brightness(0.05)";show("Stealth mode toggled")}],
+["31.Radar Scan",()=>show("📡 Scanning nodes... [0 threats detected]")],
+["32.Dual Brain",()=>askIn("Iska 2 jawab do: (1) Simple Hindi mein (2) Pro Expert level mein: "+p("Sawal:"))],
+["33.Funny Mood",()=>askIn("Funny aur mast Hinglish mood mein jawab do: "+p("Topic:"))],
+["34.Hacker Mood",()=>askIn("Pro Hacker & Coder style mein samjhao: "+p("Topic:"))],
+["35.Prompt Boost",()=>askIn("Is prompt ko best Pro AI prompt mein improve karke likho: "+p("Simple prompt:"))],
+["36.Auto TL;DR",()=>askIn("Ise sirf 3 short bullet lines mein summarize karo: "+p("Text:"))],
+["37.ELI5 Hindi",()=>askIn("10 saal ke bacche ki tarah bilkul aasaan Hindi mein samjhao: "+p("Topic:"))],
+["38.Devils Advocate",()=>askIn("Mere is idea ke khilaf strongest logical points batao: "+p("Idea:"))],
+["39.Teacher Mode",()=>askIn("NEET/Board teacher ki tarah step-by-step padhao: "+p("Topic:"))],
+["40.Coder Mode",()=>askIn("Clean working code likho aur short mein samjhao: "+p("Task:"))],
+["41.Script Writer",()=>askIn("Viral 9:16 short video script likho with dialogues: "+p("Topic:"))],
+["42.Word Counter",()=>{const t=p("Text paste:");show("Words: "+(t.trim()?t.trim().split(/\s+/).length:0)+" | Chars: "+t.length)}],
+["43.Export Chat",()=>{const b=new Blob([document.body.innerText],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="faizan-ai-chat.txt";a.click();show("Chat exported!")}],
+["44.Zen Mode",()=>{qfab.style.opacity="0.3";mod.style.display="none";show("Zen Mode active")}],
+["45.Roast Mode",()=>askIn("Halka aur funny roast karo: "+p("Naam/Topic:"))],
+["46.Theme: Green",()=>{document.documentElement.style.filter="none";show("Theme: Matrix Green")}],
+["47.Theme: Cyan",()=>{document.documentElement.style.filter="hue-rotate(60deg)";show("Theme: Cyber Cyan")}],
+["48.Theme: Purple",()=>{document.documentElement.style.filter="hue-rotate(150deg)";show("Theme: Quantum Purple")}],
+["49.Theme: Red",()=>{document.documentElement.style.filter="hue-rotate(240deg)";show("Theme: Neon Red")}],
+["50.Pomodoro 25m",()=>show("Focus Timer: 25:00 started mentally — stay focused Faizan!")],
+["51.Breathe 4-4-4",()=>show("Inhale 4s → Hold 4s → Exhale 4s (Repeat 4x)")],
+["52.ASCII Banner",()=>show("╔══ "+p("Name:").toUpperCase()+" ══╗\n║ FAIZAN AI ║\n╚══════════╝")],
+["53.Greeting",()=>{const h=new Date().getHours();show(h<12?"Good Morning Faizan!":h<17?"Good Afternoon Faizan!":"Good Evening Faizan!")}],
+["54.Wake Lock",()=>navigator.wakeLock?.request("screen").then(()=>show("Screen Wake Lock ON")).catch(()=>show("Not supported here"))],
+["55.QR Link",()=>{const t=encodeURIComponent(p("Link/Text:")||location.href);show("QR URL:\nhttps://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+t)}],
+["56.Unit: km→mi",()=>{const k=parseFloat(p("KM:"))||0;show(k+" km = "+(k*0.621371).toFixed(3)+" miles")}],
+["57.Unit: C→F",()=>{const c=parseFloat(p("°C:"))||0;show(c+"°C = "+((c*9/5)+32).toFixed(1)+"°F")}],
+["58.Quick Math",()=>{try{show("Ans: "+Function("return ("+p("Math (e.g. 25*14):")+")")())}catch(e){show("Invalid math")}}],
+["59.Reaction Test",()=>{const t0=performance.now();alert("Ab OK dabao!");show("Reaction: "+Math.round(performance.now()-t0)+" ms")}],
+["60.JSON Format",()=>{try{show(JSON.stringify(JSON.parse(p("JSON:")),null,2))}catch(e){show("Invalid JSON")}}],
+["61.Neon Hex",()=>show("Random Neon: #"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0"))],
+["62.Quiz Maker",()=>askIn("Is topic par 5 important MCQ banao with answers: "+p("Topic:"))],
+["63.Flashcard",()=>askIn("Is topic ke 5 short Question-Answer flashcards banao: "+p("Topic:"))],
+["64.HTML Sandbox",()=>askIn("Ek single-file HTML/CSS/JS interactive mini app code likho: "+p("App:"))],
+["65.Flip Coin",()=>show(Math.random()>.5?"HEADS":"TAILS")],
+["66.Lucky Number",()=>show("Lucky #: "+(Math.floor(Math.random()*99)+1))],
+["67.Hard Refresh",()=>location.reload(true)],
+["68.Scroll Top",()=>{scrollTo(0,0);mod.style.display="none"}],
+["69.Scroll Bottom",()=>{scrollTo(0,document.body.scrollHeight);mod.style.display="none"}],
+["70.Stop Speech",()=>{speechSynthesis?.cancel();show("Speech stopped.")}]
+];
+function render(q=""){
+  grid.innerHTML="";
+  tools.filter(t=>t[0].toLowerCase().includes(q.toLowerCase())).forEach(([n,fn])=>{
+    const b=document.createElement("button");b.className="qbtn";b.textContent=n;b.onclick=fn;grid.appendChild(b);
+  });
+}
+render();
+srch.oninput=()=>render(srch.value);
+})();
+</script>
+<!-- /QHUB33 -->
+<!-- === FAIZAN AI: QUANTUM MODE v37 === -->
+<style>
+  /* 1. Clean Top-Right Controls: Quantum Mode Toggle + ☰ Menu */
+  #fzn-qm-pill {
+    position: fixed;
+    top: 8px;
+    right: 54px;
+    height: 38px;
+    padding: 0 10px;
     border-radius: 10px;
-    padding: 4px 10px;
-    font-size: 12px;
+    background: #051411;
+    border: 1.5px solid #00ff41;
+    color: #39ff14;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 9999999;
+    box-shadow: 0 0 10px rgba(0,255,65,0.35);
+    user-select: none;
+  }
+  #fzn-qm-pill.on {
+    border-color: #00f7ff;
+    color: #00f7ff;
+    background: #031a21;
+    box-shadow: 0 0 16px rgba(0,247,255,0.75);
+  }
+  #fzn-qm-chk {
+    width: 15px;
+    height: 15px;
+    accent-color: #00f7ff;
+    margin: 0;
     cursor: pointer;
   }
-  #fzn-v40-voice-sel {
+
+  #fzn-menu-3l {
     position: fixed;
-    top: 10px;
+    top: 8px;
     right: 10px;
-    z-index: 999999;
-    background: #07131a;
-    color: #79c0ff;
-    border: 1px solid #00e5ff;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
-    padding: 6px 8px;
-    font-size: 12px;
-    max-width: 155px;
-  }
-  #fzn-v40-mic {
-    position: fixed;
-    right: 14px;
-    bottom: 82px;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
     background: #061712;
-    border: 1.8px solid #00ff88;
-    color: #00ff88;
+    border: 1.8px solid #00f7ff;
+    color: #00f7ff;
+    font-size: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 999999;
     cursor: pointer;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    z-index: 9999999;
+    box-shadow: 0 0 10px rgba(0,247,255,0.45);
+    padding: 0;
   }
-  #fzn-v40-mic.on {
-    border-color: #00e5ff;
-    color: #00e5ff;
-    background: #04222b;
+  #fzn-drawer-3l {
+    position: fixed;
+    top: 52px;
+    right: 10px;
+    width: 225px;
+    background: rgba(4,14,12,0.97);
+    border: 1.5px solid #00ff41;
+    border-radius: 14px;
+    padding: 8px;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 9999999;
+    box-shadow: 0 0 22px rgba(0,255,65,0.35);
+    font-family: monospace;
+  }
+  #fzn-drawer-3l.open { display: flex; }
+  .fzn-d-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: rgba(0,255,65,0.08);
+    border: 1px solid rgba(0,255,65,0.28);
+    color: #b8ffcb;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+  .fzn-d-item:hover { border-color: #00f7ff; color: #00f7ff; }
+
+  /* 2. Hide ALL cluttering floating buttons */
+  #qfab, #fzn-mic-btn, #hacker-voice-fab, #fzn-plus-btn, #fzn-live-counter {
+    display: none !important;
+  }
+
+  /* 3. Ultra-Smooth Performance Mode when Quantum Mode is ON */
+  body.fzn-quantum-on * {
+    animation-duration: 0.01s !important;
+    transition-duration: 0.05s !important;
+    backdrop-filter: none !important;
+  }
+  body.fzn-quantum-on {
+    scroll-behavior: auto !important;
+  }
+
+  /* 4. Expand input box cleanly after hiding bottom icons */
+  textarea, input[type="text"], input:not([type]) {
+    min-width: 160px !important;
+    flex: 1 1 auto !important;
   }
 </style>
 
-<select id="fzn-v40-voice-sel" title="Voice Chuno">
-  <option value="">🔊 Voice: Auto Best</option>
-</select>
+<input type="file" id="v37-cam" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="v37-gal" accept="image/*" style="display:none">
 
-<button id="fzn-v40-mic" type="button" title="Tap to Speak">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-    <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
-    <line x1="12" y1="19" x2="12" y2="22"></line>
-    <line x1="8" y1="22" x2="16" y2="22"></line>
-  </svg>
-</button>
+<label id="fzn-qm-pill" title="Quantum Mode: Ultra-Smooth & Fast">
+  <input type="checkbox" id="fzn-qm-chk">
+  <span>⚛ Quantum Mode</span>
+</label>
+
+<button id="fzn-menu-3l" type="button" title="All Features">☰</button>
+<div id="fzn-drawer-3l">
+  <button class="fzn-d-item" type="button" id="m37-cam">📷 Camera</button>
+  <button class="fzn-d-item" type="button" id="m37-gal">🖼️ Gallery Photo</button>
+  <button class="fzn-d-item" type="button" id="m37-mic">🎤 Voice Type</button>
+  <button class="fzn-d-item" type="button" id="m37-qhub">⚛ Q-HUB (70 Tools)</button>
+  <button class="fzn-d-item" type="button" id="m37-stop">🔇 Stop Voice</button>
+  <button class="fzn-d-item" type="button" id="m37-clear">🧹 Clear Box</button>
+</div>
 
 <script>
 (function(){
-  const synth = window.speechSynthesis;
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const sel = document.getElementById("fzn-v40-voice-sel");
-  const mic = document.getElementById("fzn-v40-mic");
+  const mBtn = document.getElementById("fzn-menu-3l");
+  const drawer = document.getElementById("fzn-drawer-3l");
+  const qPill = document.getElementById("fzn-qm-pill");
+  const qChk = document.getElementById("fzn-qm-chk");
+  const camInp = document.getElementById("v37-cam");
+  const galInp = document.getElementById("v37-gal");
 
-  let voices = [];
-  let speaking = false;
-  let rec = null;
-  let listening = false;
-  let usedMic = false;
+  const getBox = () => Array.from(document.querySelectorAll("textarea, input[type=text], input:not([type])"))
+    .find(e => e.offsetParent !== null && !e.disabled && e.id !== "qsearch") || null;
 
-  // Load & list all phone voices so user can manually switch voice anytime
-  function loadVoices(){
-    if (!synth) return;
-    voices = synth.getVoices() || [];
-    const saved = localStorage.getItem("fzn_v40_voice") || "";
-    const relevant = voices.filter(v => /hi|en[-_]?IN|en[-_]?GB|en[-_]?US/i.test(v.lang));
-    const list = relevant.length ? relevant : voices;
-    sel.innerHTML = `<option value="">🔊 Auto Best Hindi</option>` +
-      list.map(v => `<option value="${v.name}" ${v.name===saved?"selected":""}>${v.name.slice(0,22)} (${v.lang})</option>`).join("");
+  // Quantum Mode State (saved in localStorage)
+  let qOn = localStorage.getItem("fzn_quantum_mode") === "1";
+  function applyQM(){
+    qChk.checked = qOn;
+    qPill.classList.toggle("on", qOn);
+    document.body.classList.toggle("fzn-quantum-on", qOn);
+    localStorage.setItem("fzn_quantum_mode", qOn ? "1" : "0");
   }
-  loadVoices();
-  if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
-  sel.onchange = () => localStorage.setItem("fzn_v40_voice", sel.value);
+  qChk.addEventListener("change", () => { qOn = qChk.checked; applyQM(); });
+  applyQM();
 
-  function pickVoice(text){
-    if (!voices.length) loadVoices();
-    const chosenName = sel.value || localStorage.getItem("fzn_v40_voice") || "";
-    if (chosenName) {
-      const exact = voices.find(v => v.name === chosenName);
-      if (exact) return exact;
-    }
-    const isHindi = /[\u0900-\u097F]/.test(text);
-    if (isHindi) {
-      return voices.find(v => /hi[-_]?IN/i.test(v.lang) && /google|neural|natural|swara|madhur/i.test(v.name))
-          || voices.find(v => /hi/i.test(v.lang)) || voices[0] || null;
-    }
-    return voices.find(v => /en[-_]?IN/i.test(v.lang) && /google|neural|natural/i.test(v.name))
-        || voices.find(v => /en[-_]?IN/i.test(v.lang))
-        || voices.find(v => /hi[-_]?IN/i.test(v.lang)) || voices[0] || null;
-  }
+  // 3-line Menu Toggle
+  mBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    drawer.classList.toggle("open");
+  });
+  document.addEventListener("click", (e) => {
+    if (!drawer.contains(e.target) && e.target !== mBtn) drawer.classList.remove("open");
+  });
 
-  function cleanText(raw){
-    return String(raw || "")
-      .replace(/```[\s\S]*?```/g, " कोड स्क्रीन पर दिया है। ")
-      .replace(/https?:\/\/\S+/g, "")
-      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
-      .replace(/[*_#`~>|•—–]+/g, " ")
-      .replace(/\s+/g, " ").trim();
-  }
-
-  window.fznStop = function(){
-    speaking = false;
-    try { synth && synth.cancel(); } catch(e){}
-  };
-
-  window.fznSpeak = function(raw){
-    if (!synth || !raw) return;
-    window.fznStop();
-    const txt = cleanText(raw);
-    if (!txt) return;
-    const chunks = txt.match(/[^।.!?\n]+[।.!?\n]*/g) || [txt];
-    speaking = true;
-
-    function next(){
-      if (!speaking || !chunks.length) { speaking = false; return; }
-      const part = chunks.shift().trim();
-      if (!part) { next(); return; }
-      const u = new SpeechSynthesisUtterance(part);
-      const v = pickVoice(part);
-      if (v) u.voice = v;
-      u.lang = v ? v.lang : (/[\u0900-\u097F]/.test(part) ? "hi-IN" : "en-IN");
-      u.rate = 0.96;
-      u.pitch = 1.0;
-      u.onend = () => setTimeout(next, 50);
-      u.onerror = next;
-      synth.speak(u);
-    }
-    next();
-  };
-
-  function getBox(){
-    return Array.from(document.querySelectorAll("textarea, input[type=text], input:not([type])"))
-      .find(e => e.offsetParent !== null && !e.disabled && !e.readOnly) || null;
-  }
-
-  // Clean 1-Tap Mic (No auto-loop, no beep glitch)
-  mic.onclick = (e) => {
-    e.preventDefault();
-    if (speaking) { window.fznStop(); return; }
-    if (!SR) { alert("Mic supported nahi hai"); return; }
-    if (listening) {
-      listening = false;
-      try { rec && rec.stop(); } catch(err){}
-      mic.classList.remove("on");
-      return;
-    }
+  // Hide "50+ Tools" at top AND hide extra bottom bar buttons (only keep Input + Send)
+  function cleanBottomAndTop(){
     const box = getBox();
-    if (!box) { alert("Chat box nahi mila"); return; }
-    rec = new SR();
-    rec.lang = "hi-IN";
-    rec.interimResults = false;
-    rec.continuous = false;
-    listening = true;
-    mic.classList.add("on");
+    const bottomRow = box ? (box.closest("form, .input-bar, .composer, .footer, .bottom") || box.parentElement) : null;
 
-    rec.onresult = (ev) => {
-      const t = ev.results[0][0].transcript;
-      box.value = (box.value.trim() ? box.value.trim() + " " : "") + t;
+    document.querySelectorAll("button, a, div, span").forEach(el => {
+      if (el.id === "fzn-menu-3l" || el.id === "fzn-qm-pill" || el.closest("#fzn-drawer-3l") || el.closest("#qmodal") || el.closest("#fzn-qm-pill")) return;
+      const txt = (el.textContent || "").trim();
+      // Remove "50+ Tools"
+      if (/50\s*\+?\s*(ai\s*)?t(ool)?/i.test(txt) && txt.length < 25) {
+        el.style.setProperty("display", "none", "important");
+      }
+      // Clean bottom bar: keep ONLY Send button, hide +, camera, mic, computer, palette, sparkles
+      if (bottomRow && bottomRow.contains(el) && el.tagName === "BUTTON") {
+        const label = ((el.getAttribute("aria-label") || "") + " " + (el.title || "") + " " + txt).toLowerCase();
+        const isSend = el.type === "submit" || el.id === "send" || /send|↑|➤/.test(label);
+        if (!isSend) {
+          el.style.setProperty("display", "none", "important");
+        }
+      }
+    });
+  }
+  cleanBottomAndTop();
+  setTimeout(cleanBottomAndTop, 400);
+  setTimeout(cleanBottomAndTop, 1200);
+  setTimeout(cleanBottomAndTop, 2500);
+
+  // Drawer Actions
+  function addPhotoName(file){
+    if (!file) return;
+    const box = getBox();
+    if (box) {
+      box.value = (box.value ? box.value + " " : "") + `[Photo: ${file.name}] `;
       box.dispatchEvent(new Event("input", { bubbles: true }));
       box.focus();
-      usedMic = true;
+    }
+  }
+  document.getElementById("m37-cam").onclick = () => { drawer.classList.remove("open"); camInp.click(); };
+  document.getElementById("m37-gal").onclick = () => { drawer.classList.remove("open"); galInp.click(); };
+  camInp.onchange = (e) => addPhotoName(e.target.files[0]);
+  galInp.onchange = (e) => addPhotoName(e.target.files[0]);
+
+  document.getElementById("m37-mic").onclick = () => {
+    drawer.classList.remove("open");
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const box = getBox();
+    if (!SR || !box) { alert("Mic not supported"); return; }
+    const r = new SR(); r.lang = "hi-IN"; r.interimResults = false; r.continuous = false;
+    r.onresult = (ev) => {
+      box.value = (box.value ? box.value + " " : "") + ev.results[0][0].transcript;
+      box.dispatchEvent(new Event("input", { bubbles: true }));
+      box.focus();
     };
-    rec.onend = () => { listening = false; mic.classList.remove("on"); };
-    rec.onerror = () => { listening = false; mic.classList.remove("on"); };
-    try { rec.start(); } catch(err){ listening = false; mic.classList.remove("on"); }
+    r.start();
   };
 
-  // Auto-read ONLY when message was dictated via mic
+  document.getElementById("m37-qhub").onclick = () => {
+    drawer.classList.remove("open");
+    const qm = document.getElementById("qmodal");
+    if (qm) qm.style.display = "flex";
+  };
+  document.getElementById("m37-stop").onclick = () => {
+    drawer.classList.remove("open");
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch(e){}
+  };
+  document.getElementById("m37-clear").onclick = () => {
+    drawer.classList.remove("open");
+    const box = getBox();
+    if (box) { box.value = ""; box.dispatchEvent(new Event("input", { bubbles: true })); box.focus(); }
+  };
+
+  // Hook Quantum Mode into ask() for crisp, fast, high-IQ style answers
   function hookAsk(){
-    if (typeof window.ask === "function" && !window.ask._v40) {
+    if (typeof window.ask === "function" && !window.ask._v37) {
       const orig = window.ask;
-      const w = async function(){
-        const auto = usedMic; usedMic = false;
-        const res = await orig.apply(this, arguments);
-        if (auto && res && res.ok && res.tx) setTimeout(() => window.fznSpeak(res.tx), 200);
-        return res;
+      const w = async function(txt, raw){
+        if (qOn && !raw && typeof txt === "string") {
+          txt = "[QUANTUM MODE ON: Reply ultra-fast, crisp, direct, and high-IQ in natural Hindi/Hinglish. No filler or long intros.]\n" + txt;
+        }
+        return await orig.call(this, txt, raw);
       };
-      w._v40 = true;
+      w._v37 = true;
       window.ask = w;
     }
   }
   hookAsk();
   setTimeout(hookAsk, 1000);
-
-  // Add manual Listen / Stop buttons inside every AI reply bubble
-  const obs = new MutationObserver(() => {
-    document.querySelectorAll(".msg.a, .ai-msg, .bot, .bubble.a").forEach(el => {
-      if (el.querySelector(".fzn-v40-bar")) return;
-      const bar = document.createElement("div");
-      bar.className = "fzn-v40-bar";
-      const play = document.createElement("button");
-      play.type = "button"; play.className = "fzn-v40-btn"; play.textContent = "🔊 Suno";
-      play.onclick = () => {
-        const c = el.cloneNode(true);
-        c.querySelectorAll(".fzn-v40-bar").forEach(x => x.remove());
-        window.fznSpeak(c.innerText || c.textContent || "");
-      };
-      const stp = document.createElement("button");
-      stp.type = "button"; stp.className = "fzn-v40-btn"; stp.textContent = "⏹ Stop";
-      stp.onclick = () => window.fznStop();
-      bar.append(play, stp);
-      el.appendChild(bar);
-    });
-  });
-  obs.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
-<!-- === END v40 === -->
+<!-- === END v37 === -->
+<!-- === FAIZAN AI: EYE-COMFORT READABILITY v38 === -->
+<style>
+  /* 1. Clean, easy-to-read mobile font (No harsh Courier monospace) */
+  body, header, nav, main, section, button, input, textarea, select, label, p, span, li, td, th, div.msg, .bubble, .card, .modal {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif !important;
+    text-shadow: none !important;
+  }
+
+  /* Keep monospace ONLY for actual code blocks */
+  code, pre, pre code {
+    font-family: "Courier New", Consolas, monospace !important;
+    text-shadow: none !important;
+  }
+
+  /* 2. Soft, high-contrast, eye-friendly text for AI & User messages */
+  .msg.a, .ai-msg, .bot, [data-role="assistant"], .bubble.a, .row.a .bubble {
+    color: #edf2f7 !important;
+    font-size: 15.5px !important;
+    line-height: 1.72 !important;
+    letter-spacing: 0.15px !important;
+    font-weight: 400 !important;
+    border: 1px solid rgba(0, 229, 255, 0.35) !important;
+    border-left: 3px solid #00d4aa !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+    padding: 14px 16px !important;
+  }
+
+  /* Soften bold, italic & heading colors so they stand out without hurting eyes */
+  .msg.a strong, .msg.a b, .ai-msg strong, .bot strong, .bubble.a strong {
+    color: #7ee787 !important;
+    font-weight: 600 !important;
+  }
+  .msg.a em, .msg.a i, .ai-msg em, .bot em {
+    color: #f2cc60 !important;
+    font-style: italic !important;
+  }
+  .msg.a h1, .msg.a h2, .msg.a h3, .msg.a h4, .ai-msg h3, .bot h3 {
+    color: #79c0ff !important;
+    font-weight: 600 !important;
+  }
+  .msg.a a, .ai-msg a, .bot a {
+    color: #d2a8ff !important;
+  }
+  .msg.a code, .ai-msg code, .bot code, pre, pre code {
+    color: #ffd866 !important;
+    border: 1px solid rgba(255, 216, 102, 0.3) !important;
+    box-shadow: none !important;
+  }
+
+  /* User message bubble: crisp & comfortable */
+  .msg.u, .user-msg, .bubble.u, .row.u .bubble {
+    color: #f5f7fa !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    border: 1px solid rgba(179, 136, 255, 0.45) !important;
+    border-right: 3px solid #b388ff !important;
+    box-shadow: none !important;
+  }
+
+  /* Input box: clean readable text */
+  textarea, input[type="text"], input[type="search"], input:not([type]) {
+    color: #f0f6fc !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    border: 1.2px solid rgba(0, 229, 255, 0.5) !important;
+    box-shadow: none !important;
+  }
+  textarea::placeholder, input::placeholder {
+    color: #9aa8b8 !important;
+    opacity: 0.9 !important;
+  }
+
+  /* Calmer buttons so screen feels clean, not blinding */
+  button, .btn, [role="button"] {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    font-weight: 500 !important;
+    border-width: 1px !important;
+  }
+</style>
+<!-- === END v38 === -->
+<!-- === FAIZAN AI: NANO BANANA IMAGE STUDIO v39 === -->
+<style>
+  #fzn-img-modal {
+    position: fixed; inset: 0; z-index: 99999999;
+    background: rgba(3, 8, 12, 0.94); backdrop-filter: blur(8px);
+    display: none; flex-direction: column; padding: 14px;
+    font-family: system-ui, -apple-system, sans-serif; color: #eef2f6;
+  }
+  #fzn-img-modal.open { display: flex; }
+  .fi-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .fi-head h3 { margin: 0; font-size: 16px; color: #79c0ff; }
+  .fi-close { background: #1d1118; border: 1px solid #ff4d94; color: #ff85b3; border-radius: 8px; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+  .fi-lbl { font-size: 12px; color: #9aa8b8; margin: 6px 0 3px; }
+  .fi-inp, .fi-sel, .fi-txt {
+    width: 100%; box-sizing: border-box; background: #0c141c;
+    border: 1px solid rgba(0, 229, 255, 0.45); color: #f0f6fc;
+    border-radius: 10px; padding: 9px 11px; font-size: 14px; outline: none;
+  }
+  .fi-txt { min-height: 70px; resize: vertical; }
+  .fi-btn {
+    margin-top: 10px; width: 100%; padding: 11px;
+    background: linear-gradient(135deg, #00c853, #00b8d4);
+    border: none; border-radius: 10px; color: #04120c;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  #fi-status { font-size: 12.5px; color: #f2cc60; margin-top: 8px; min-height: 18px; }
+  #fi-preview { margin-top: 10px; flex: 1; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  #fi-preview img { max-width: 100%; border-radius: 12px; border: 1px solid rgba(126, 231, 135, 0.4); }
+  #fi-dl { display: none; padding: 8px 16px; background: #132a3e; border: 1px solid #00e5ff; color: #79c0ff; border-radius: 8px; text-decoration: none; font-size: 13px; }
+</style>
+
+<div id="fzn-img-modal">
+  <div class="fi-head">
+    <h3>🎨 Nano Banana Image Studio (9 Models)</h3>
+    <button type="button" class="fi-close" id="fi-close-btn">X</button>
+  </div>
+  <div class="fi-lbl">API Key (sirf tere phone mein save hogi):</div>
+  <input type="password" id="fi-key" class="fi-inp" placeholder="Apni Gemini API key yahan paste karo...">
+  <div class="fi-lbl">Model chuno:</div>
+  <select id="fi-model" class="fi-sel">
+    <option value="gemini-2.5-flash-image">gemini-2.5-flash-image</option>
+    <option value="gemini-3-pro-image-preview">gemini-3-pro-image-preview</option>
+    <option value="gemini-3-pro-image">gemini-3-pro-image</option>
+    <option value="nano-banana-pro-preview">nano-banana-pro-preview</option>
+    <option value="gemini-3.1-flash-image-preview">gemini-3.1-flash-image-preview</option>
+    <option value="gemini-3.1-flash-image">gemini-3.1-flash-image</option>
+    <option value="gemini-3.1-flash-lite-image">gemini-3.1-flash-lite-image</option>
+    <option value="gemini-nano-banana-2.1">gemini-nano-banana-2.1</option>
+    <option value="gemini-nano-banana-3">gemini-nano-banana-3</option>
+  </select>
+  <div class="fi-lbl">Image Prompt likho:</div>
+  <textarea id="fi-prompt" class="fi-txt" placeholder="Jaise: Big Halku drinking chai at an Indian village tapri, 4K realistic..."></textarea>
+  <button type="button" class="fi-btn" id="fi-gen-btn">⚡ Generate Image</button>
+  <div id="fi-status"></div>
+  <div id="fi-preview">
+    <img id="fi-img" alt="Generated" style="display:none">
+    <a id="fi-dl" download="faizan-ai-image.png">⬇ Download Image</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const modal = document.getElementById("fzn-img-modal");
+  const keyInp = document.getElementById("fi-key");
+  const modelSel = document.getElementById("fi-model");
+  const promptInp = document.getElementById("fi-prompt");
+  const genBtn = document.getElementById("fi-gen-btn");
+  const statusEl = document.getElementById("fi-status");
+  const imgEl = document.getElementById("fi-img");
+  const dlEl = document.getElementById("fi-dl");
+
+  keyInp.value = localStorage.getItem("fzn_img_api_key") || "";
+  keyInp.addEventListener("input", () => localStorage.setItem("fzn_img_api_key", keyInp.value.trim()));
+
+  document.getElementById("fi-close-btn").onclick = () => modal.classList.remove("open");
+
+  // Add "🎨 Image Generator" inside existing ☰ drawer menu
+  function addMenuItem(){
+    const drawer = document.getElementById("fzn-drawer-3l");
+    if (!drawer || document.getElementById("m39-img")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "m39-img";
+    btn.className = "fzn-d-item";
+    btn.textContent = "🎨 Image Studio (9 Models)";
+    btn.onclick = () => {
+      drawer.classList.remove("open");
+      modal.classList.add("open");
+    };
+    drawer.insertBefore(btn, drawer.firstChild);
+  }
+  addMenuItem();
+  setTimeout(addMenuItem, 800);
+
+  genBtn.onclick = async () => {
+    const key = keyInp.value.trim();
+    const model = modelSel.value;
+    const prompt = promptInp.value.trim();
+    if (!key) { statusEl.textContent = "⚠️ Pehle API Key daalo."; return; }
+    if (!prompt) { statusEl.textContent = "⚠️ Pehle image prompt likho."; return; }
+
+    statusEl.textContent = "⏳ Image ban rahi hai (" + model + ")...";
+    imgEl.style.display = "none";
+    dlEl.style.display = "none";
+
+    try {
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key);
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        statusEl.textContent = "❌ Error (" + res.status + "): " + (data?.error?.message || "Failed. Dusra model try karo.");
+        return;
+      }
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+      if (!imgPart) {
+        statusEl.textContent = "⚠️ Is model ne image return nahi ki. Dusra model try karo.";
+        return;
+      }
+      const mime = imgPart.inlineData.mimeType || "image/png";
+      const src = "data:" + mime + ";base64," + imgPart.inlineData.data;
+      imgEl.src = src;
+      imgEl.style.display = "block";
+      dlEl.href = src;
+      dlEl.style.display = "inline-block";
+      statusEl.textContent = "✅ Image ready (" + model + ")!";
+    } catch (e) {
+      statusEl.textContent = "❌ Network error: " + e.message;
+    }
+  };
+})();
+</script>
+<!-- === END v39 === -->
 </body>
 </html>
