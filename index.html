@@ -1091,141 +1091,123 @@ srch.oninput=()=>render(srch.value);
 })();
 </script>
 <!-- /QHUB33 -->
-<!-- === FAIZAN AI: GEMINI CLEAN PLUS MENU v34 === -->
+<!-- === FAIZAN AI: CLEAN TOP MENU v35 === -->
 <style>
-  /* Hide cluttering floating buttons (moved inside + menu) */
-  #qfab, #fzn-mic-btn, #hacker-voice-fab { display: none !important; }
-
-  /* Floating Gemini-Style (+) Button */
-  #fzn-plus-btn {
+  /* Clean Top-Right 3-Line Menu Button */
+  #fzn-menu-3l {
     position: fixed;
-    left: 12px;
-    bottom: 16px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    top: 10px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     background: #061712;
-    border: 1.8px solid #00f7ff;
+    border: 1.5px solid #00f7ff;
     color: #00f7ff;
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1;
+    font-size: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 999999;
-    box-shadow: 0 0 12px rgba(0, 247, 255, 0.55);
-    transition: transform .18s;
+    z-index: 9999999;
+    box-shadow: 0 0 12px rgba(0,247,255,0.45);
+    padding: 0;
   }
-  #fzn-plus-btn.open {
-    transform: rotate(45deg);
-    border-color: #ff2ef5;
-    color: #ff2ef5;
-    box-shadow: 0 0 16px rgba(255, 46, 245, 0.7);
-  }
-
-  /* Side Pop-up Menu next to + */
-  #fzn-plus-menu {
+  #fzn-drawer-3l {
     position: fixed;
-    left: 12px;
-    bottom: 68px;
+    top: 56px;
+    right: 12px;
     width: 215px;
-    background: rgba(4, 14, 12, 0.96);
+    background: rgba(4,14,12,0.97);
     border: 1.5px solid #00ff41;
-    border-radius: 16px;
+    border-radius: 14px;
     padding: 8px;
     display: none;
     flex-direction: column;
     gap: 6px;
-    z-index: 999999;
-    box-shadow: 0 0 22px rgba(0, 255, 65, 0.35);
-    backdrop-filter: blur(8px);
+    z-index: 9999999;
+    box-shadow: 0 0 22px rgba(0,255,65,0.35);
     font-family: monospace;
   }
-  #fzn-plus-menu.show { display: flex; }
-  .fzn-m-item {
+  #fzn-drawer-3l.open { display: flex; }
+  .fzn-d-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 9px 12px;
+    gap: 8px;
+    padding: 9px 11px;
     border-radius: 10px;
-    background: rgba(0, 255, 65, 0.08);
-    border: 1px solid rgba(0, 255, 65, 0.25);
+    background: rgba(0,255,65,0.08);
+    border: 1px solid rgba(0,255,65,0.28);
     color: #b8ffcb;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     text-align: left;
   }
-  .fzn-m-item:hover {
-    background: rgba(0, 247, 255, 0.16);
+  .fzn-d-item:hover {
     border-color: #00f7ff;
     color: #00f7ff;
   }
-
-  /* Gemini-style Live Typing & Chat Count Bar */
-  #fzn-live-counter {
-    position: fixed;
-    left: 64px;
-    bottom: 62px;
-    background: rgba(5, 16, 13, 0.9);
-    border: 1px solid rgba(0, 247, 255, 0.45);
-    color: #00f7ff;
-    font-family: monospace;
-    font-size: 10.5px;
-    padding: 2px 9px;
-    border-radius: 10px;
-    z-index: 999998;
-    pointer-events: none;
-    letter-spacing: 0.3px;
+  /* Hide old floating buttons so bottom stays super clean */
+  #qfab, #fzn-mic-btn, #hacker-voice-fab, #fzn-plus-btn, #fzn-live-counter {
+    display: none !important;
+  }
+  /* Give input box breathing room */
+  textarea, input[type="text"], input:not([type]) {
+    min-width: 120px !important;
+    flex: 1 1 auto !important;
   }
 </style>
 
-<input type="file" id="fzn-cam-inp" accept="image/*" capture="environment" style="display:none">
-<input type="file" id="fzn-gal-inp" accept="image/*" style="display:none">
+<input type="file" id="v35-cam" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="v35-gal" accept="image/*" style="display:none">
 
-<div id="fzn-live-counter">Chat: 0 | 0 words</div>
-
-<button id="fzn-plus-btn" type="button" title="All Features">+</button>
-<div id="fzn-plus-menu">
-  <button class="fzn-m-item" type="button" id="fm-cam">📷 Camera</button>
-  <button class="fzn-m-item" type="button" id="fm-gal">🖼️ Gallery Photo</button>
-  <button class="fzn-m-item" type="button" id="fm-mic">🎤 Voice Type</button>
-  <button class="fzn-m-item" type="button" id="fm-qhub">⚛ Q-HUB (70 Tools)</button>
-  <button class="fzn-m-item" type="button" id="fm-stop">🔇 Stop Voice</button>
-  <button class="fzn-m-item" type="button" id="fm-clear">🧹 Clear Box</button>
+<button id="fzn-menu-3l" type="button" title="Menu">☰</button>
+<div id="fzn-drawer-3l">
+  <button class="fzn-d-item" type="button" id="m35-cam">📷 Camera</button>
+  <button class="fzn-d-item" type="button" id="m35-gal">🖼️ Gallery Photo</button>
+  <button class="fzn-d-item" type="button" id="m35-qhub">⚛ Q-HUB (70 Tools)</button>
+  <button class="fzn-d-item" type="button" id="m35-stop">🔇 Stop Voice</button>
+  <button class="fzn-d-item" type="button" id="m35-clear">🧹 Clear Box</button>
 </div>
 
 <script>
 (function(){
-  const plusBtn = document.getElementById("fzn-plus-btn");
-  const menu = document.getElementById("fzn-plus-menu");
-  const counter = document.getElementById("fzn-live-counter");
-  const camInp = document.getElementById("fzn-cam-inp");
-  const galInp = document.getElementById("fzn-gal-inp");
+  const mBtn = document.getElementById("fzn-menu-3l");
+  const drawer = document.getElementById("fzn-drawer-3l");
+  const camInp = document.getElementById("v35-cam");
+  const galInp = document.getElementById("v35-gal");
 
   const getBox = () => Array.from(document.querySelectorAll("textarea, input[type=text], input:not([type])"))
     .find(e => e.offsetParent !== null && !e.disabled && e.id !== "qsearch") || null;
 
-  // Toggle (+) menu
-  plusBtn.addEventListener("click", (e) => {
+  mBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    const open = menu.classList.toggle("show");
-    plusBtn.classList.toggle("open", open);
+    drawer.classList.toggle("open");
   });
   document.addEventListener("click", (e) => {
-    if (!menu.contains(e.target) && e.target !== plusBtn) {
-      menu.classList.remove("show");
-      plusBtn.classList.remove("open");
-    }
+    if (!drawer.contains(e.target) && e.target !== mBtn) drawer.classList.remove("open");
   });
 
-  // Camera & Gallery triggers
-  document.getElementById("fm-cam").onclick = () => { menu.classList.remove("show"); plusBtn.classList.remove("open"); camInp.click(); };
-  document.getElementById("fm-gal").onclick = () => { menu.classList.remove("show"); plusBtn.classList.remove("open"); galInp.click(); };
+  // Hide "50 AI Tools" text/button at top & extra icons (✨, 🖥️, 🎨) in bottom bar
+  function cleanUI(){
+    document.querySelectorAll("button, a, div, span").forEach(el => {
+      const txt = (el.textContent || "").trim();
+      if (el.children.length === 0 && /50\s*ai\s*tools?/i.test(txt)) {
+        el.style.display = "none";
+      }
+      if (el.tagName === "BUTTON" && el.id !== "fzn-menu-3l" && !el.closest("#fzn-drawer-3l") && !el.closest("#qmodal")) {
+        if (/^[✨🖥️💻🎨]$/.test(txt) || (txt === "+" && el.id !== "fzn-menu-3l")) {
+          el.style.display = "none";
+        }
+      }
+    });
+  }
+  cleanUI();
+  setTimeout(cleanUI, 600);
+  setTimeout(cleanUI, 1500);
 
-  function handleFile(file){
+  function addPhotoName(file){
     if (!file) return;
     const box = getBox();
     if (box) {
@@ -1234,73 +1216,27 @@ srch.oninput=()=>render(srch.value);
       box.focus();
     }
   }
-  camInp.onchange = (e) => handleFile(e.target.files[0]);
-  galInp.onchange = (e) => handleFile(e.target.files[0]);
+  document.getElementById("m35-cam").onclick = () => { drawer.classList.remove("open"); camInp.click(); };
+  document.getElementById("m35-gal").onclick = () => { drawer.classList.remove("open"); galInp.click(); };
+  camInp.onchange = (e) => addPhotoName(e.target.files[0]);
+  galInp.onchange = (e) => addPhotoName(e.target.files[0]);
 
-  // Voice Mic inside + menu (triggers clean existing mic if present)
-  document.getElementById("fm-mic").onclick = () => {
-    menu.classList.remove("show"); plusBtn.classList.remove("open");
-    const oldMic = document.getElementById("fzn-mic-btn") || document.getElementById("hacker-voice-fab");
-    if (oldMic) oldMic.click();
-    else {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const box = getBox();
-      if (!SR || !box) return;
-      const r = new SR(); r.lang = "hi-IN"; r.interimResults = false;
-      r.onresult = (ev) => {
-        box.value = (box.value ? box.value + " " : "") + ev.results[0][0].transcript;
-        box.dispatchEvent(new Event("input", { bubbles: true }));
-        box.focus();
-      };
-      r.start();
-    }
-  };
-
-  // Q-HUB 70 Tools inside + menu
-  document.getElementById("fm-qhub").onclick = () => {
-    menu.classList.remove("show"); plusBtn.classList.remove("open");
+  document.getElementById("m35-qhub").onclick = () => {
+    drawer.classList.remove("open");
     const qm = document.getElementById("qmodal");
     if (qm) qm.style.display = "flex";
   };
-
-  // Stop speech & Clear box
-  document.getElementById("fm-stop").onclick = () => {
-    menu.classList.remove("show"); plusBtn.classList.remove("open");
+  document.getElementById("m35-stop").onclick = () => {
+    drawer.classList.remove("open");
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch(e){}
   };
-  document.getElementById("fm-clear").onclick = () => {
-    menu.classList.remove("show"); plusBtn.classList.remove("open");
+  document.getElementById("m35-clear").onclick = () => {
+    drawer.classList.remove("open");
     const box = getBox();
     if (box) { box.value = ""; box.dispatchEvent(new Event("input", { bubbles: true })); box.focus(); }
   };
-
-  // Gemini-Style Live Chat & Typing Counter
-  let totalChats = Number(localStorage.getItem("fzn_total_chats") || 0);
-  function updCounter(){
-    const box = getBox();
-    const txt = box ? box.value.trim() : "";
-    const words = txt ? txt.split(/\s+/).length : 0;
-    const chars = txt.length;
-    counter.textContent = `Chat #${totalChats} | ${words} words (${chars} chars)`;
-  }
-  document.addEventListener("input", updCounter, true);
-  setInterval(updCounter, 700);
-
-  // Increment chat count when user sends a message
-  document.addEventListener("click", (e) => {
-    const t = e.target;
-    if (t && (t.matches("button[type=submit], #send, .send") || /send/i.test(t.textContent || ""))) {
-      const box = getBox();
-      if (box && box.value.trim()) {
-        totalChats++;
-        localStorage.setItem("fzn_total_chats", totalChats);
-        setTimeout(updCounter, 150);
-      }
-    }
-  }, true);
-  updCounter();
 })();
 </script>
-<!-- === END v34 === -->
+<!-- === END v35 === -->
 </body>
 </html>
