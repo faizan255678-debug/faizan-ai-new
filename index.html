@@ -853,5 +853,177 @@ document.getElementById("camMic").onclick = ()=>{
 })();
 </script>
 
+
+<!-- === FAIZAN AI: HACKER UI v25 === -->
+<style>
+  /* 1. Unique Deep Hacker Background */
+  body, html {
+    background: radial-gradient(circle at 15% 20%, #071915 0%, #04080d 50%, #020306 100%) !important;
+    color: #e6f1f5 !important;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif !important;
+  }
+
+  /* 2. Glowing Hacker Side Border Line */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100vh;
+    background: linear-gradient(180deg, #00ff41, #00e5ff, #b300ff, #00ff41);
+    background-size: 100% 300%;
+    animation: hackerSideFlow 3.5s linear infinite;
+    box-shadow: 0 0 14px rgba(0, 255, 65, 0.8), 0 0 25px rgba(0, 229, 255, 0.45);
+    z-index: 9998;
+    pointer-events: none;
+  }
+  @keyframes hackerSideFlow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 0% 300%; }
+  }
+
+  /* 3. Colorful Box (Koshthak) for AI Replies - Rounded Gemini Style */
+  .msg.a, .ai-msg, .bot, [data-role="assistant"], .bubble.a, .row.a .bubble {
+    background: linear-gradient(145deg, rgba(6, 22, 24, 0.92), rgba(10, 14, 28, 0.94)) !important;
+    border: 1.5px solid transparent !important;
+    background-image:
+      linear-gradient(145deg, #061618, #0a0e1c),
+      linear-gradient(135deg, #00ff41, #00e5ff, #ff4dff) !important;
+    background-origin: border-box !important;
+    background-clip: padding-box, border-box !important;
+    border-radius: 22px !important;
+    padding: 14px 18px !important;
+    box-shadow: 0 4px 20px rgba(0, 229, 255, 0.14), inset 0 0 12px rgba(0, 255, 65, 0.05) !important;
+    line-height: 1.65 !important;
+    letter-spacing: 0.2px !important;
+  }
+
+  /* 4. Colorful Highlighted Words inside AI Box */
+  .msg.a strong, .msg.a b, .ai-msg strong, .bot strong, .bubble.a strong {
+    color: #00ff88 !important;
+    font-weight: 600 !important;
+  }
+  .msg.a em, .ai-msg em, .bot em {
+    color: #ffd166 !important;
+    font-style: normal !important;
+  }
+  .msg.a h1, .msg.a h2, .msg.a h3, .ai-msg h3, .bot h3 {
+    color: #00e5ff !important;
+    margin: 6px 0 !important;
+  }
+  .msg.a code, .ai-msg code, .bot code, .bubble.a code {
+    background: rgba(0, 255, 65, 0.12) !important;
+    color: #7dff9b !important;
+    border: 1px solid rgba(0, 255, 65, 0.35) !important;
+    border-radius: 6px !important;
+    padding: 2px 6px !important;
+    font-family: "Courier New", monospace !important;
+  }
+
+  /* Simple Rounded User Bubble (Gemini Style) */
+  .msg.u, .user-msg, .bubble.u {
+    background: linear-gradient(135deg, #132a3e, #0f1e2e) !important;
+    border: 1px solid rgba(0, 229, 255, 0.35) !important;
+    border-radius: 20px !important;
+    color: #eaf7ff !important;
+    padding: 11px 16px !important;
+  }
+
+  /* 5. Hacker Coding Search Overlay */
+  #hck-search-hud {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 145px;
+    max-width: 420px;
+    background: rgba(3, 12, 8, 0.94);
+    border: 1px solid #00ff41;
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: #00ff41;
+    box-shadow: 0 0 22px rgba(0, 255, 65, 0.35);
+    display: none;
+    z-index: 9997;
+    overflow: hidden;
+  }
+  #hck-search-hud .hud-title {
+    color: #00e5ff;
+    font-weight: bold;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #hck-search-hud .hud-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #00ff41;
+    animation: hckBlink 0.7s infinite;
+  }
+  @keyframes hckBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+</style>
+
+<div id="hck-search-hud">
+  <div class="hud-title"><span class="hud-dot"></span> FAIZAN AI // PROCESSING</div>
+  <div id="hck-search-line">&gt; Initializing neural scan...</div>
+</div>
+
+<script>
+(function(){
+  const hud = document.getElementById("hck-search-hud");
+  const line = document.getElementById("hck-search-line");
+  const codes = [
+    "> SCANNING_DATA_STREAM [OK]",
+    "> DECRYPTING_QUERY_NODES...",
+    "> EXECUTING_MATRIX_SOLVER v25",
+    "> COMPILING_OPTIMAL_ANSWER...",
+    "> SYNCING_RESPONSE_BUFFER [98%]",
+    "> STREAMING_OUTPUT >> READY"
+  ];
+  let timer = null, idx = 0;
+
+  window.showHackerSearch = function(){
+    if(!hud) return;
+    hud.style.display = "block";
+    clearInterval(timer);
+    idx = 0;
+    line.textContent = codes[0];
+    timer = setInterval(() => {
+      idx = (idx + 1) % codes.length;
+      line.textContent = codes[idx];
+    }, 550);
+  };
+
+  window.hideHackerSearch = function(){
+    clearInterval(timer);
+    if(hud) hud.style.display = "none";
+  };
+
+  // Auto-hook into window.ask() so hacker coding animation plays while AI thinks
+  const wrapAsk = () => {
+    if(typeof window.ask === "function" && !window.ask._hckWrapped){
+      const origAsk = window.ask;
+      const wrapped = async function(txt, raw){
+        window.showHackerSearch();
+        try {
+          return await origAsk.apply(this, arguments);
+        } finally {
+          window.hideHackerSearch();
+        }
+      };
+      wrapped._hckWrapped = true;
+      window.ask = wrapped;
+    }
+  };
+  window.addEventListener("load", () => {
+    wrapAsk();
+    setTimeout(wrapAsk, 800);
+  });
+})();
+</script>
+<!-- === END HACKER UI v25 === -->
+
 </body>
 </html>
