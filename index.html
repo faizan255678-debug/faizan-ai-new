@@ -589,160 +589,6 @@ document.getElementById("camMic").onclick = ()=>{
 
 
 
-<style>
-  #hacker-voice-fab {
-    position: fixed;
-    right: 16px;
-    bottom: 84px;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: #050d07;
-    border: 2px solid #00ff41;
-    color: #00ff41;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 14px rgba(0,255,65,0.55), inset 0 0 8px rgba(0,255,65,0.25);
-    cursor: pointer;
-    z-index: 9999;
-    transition: transform .15s, box-shadow .2s;
-  }
-  #hacker-voice-fab.listening {
-    background: #001a08;
-    animation: hckPulse 1s infinite;
-    box-shadow: 0 0 24px rgba(0,255,65,0.95);
-  }
-  #hacker-voice-fab.speaking {
-    border-color: #00ffe1;
-    color: #00ffe1;
-    box-shadow: 0 0 22px rgba(0,255,225,0.9);
-  }
-  @keyframes hckPulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-    100% { transform: scale(1); }
-  }
-  #hacker-voice-status {
-    position: fixed;
-    right: 80px;
-    bottom: 98px;
-    background: rgba(5,13,7,0.92);
-    border: 1px solid #00ff41;
-    color: #00ff41;
-    font-family: monospace;
-    font-size: 11px;
-    padding: 4px 9px;
-    border-radius: 6px;
-    display: none;
-    z-index: 9999;
-  }
-</style>
-
-<div id="hacker-voice-status"></div>
-<button id="hacker-voice-fab" title="Hacker Voice Mode (ON/OFF)">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-    <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
-    <line x1="12" y1="19" x2="12" y2="22"></line>
-    <line x1="8" y1="22" x2="16" y2="22"></line>
-  </svg>
-</button>
-
-<script>
-// === FAIZAN AI: CLEAN TAP-TO-TYPE MIC v26 (NO BEEP LOOP) ===
-(function(){
-  const fab = document.getElementById("hacker-voice-fab");
-  const badge = document.getElementById("hacker-voice-status");
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  let rec = null;
-  let isListening = false;
-
-  function showStatus(txt, show=true){
-    if(!badge) return;
-    badge.textContent = txt;
-    badge.style.display = show ? "block" : "none";
-  }
-
-  function getInputBox(){
-    return document.querySelector("textarea, input[type=text], #inp, #msg, #input");
-  }
-
-  function stopMic(){
-    isListening = false;
-    try { if(rec) rec.stop(); } catch(e){}
-    if(fab) fab.classList.remove("listening");
-    showStatus("", false);
-  }
-
-  function startMic(){
-    if(!SR){
-      showStatus("MIC NOT SUPPORTED");
-      setTimeout(() => showStatus("", false), 1500);
-      return;
-    }
-    try { if(rec) rec.abort(); } catch(e){}
-
-    rec = new SR();
-    rec.lang = "hi-IN";
-    rec.interimResults = true;
-    rec.continuous = false;
-    rec.maxAlternatives = 1;
-
-    isListening = true;
-    if(fab) fab.classList.add("listening");
-    showStatus("BOLIYE...");
-
-    let finalTxt = "";
-    const box = getInputBox();
-    const prevVal = box && box.value.trim() ? box.value.trim() + " " : "";
-
-    rec.onresult = (ev) => {
-      let live = "";
-      for(let k = ev.resultIndex; k < ev.results.length; k++){
-        const res = ev.results[k];
-        const txt = res[0] ? res[0].transcript : "";
-        if(res.isFinal) finalTxt += txt + " ";
-        else live += txt;
-      }
-      if(box){
-        box.value = (prevVal + finalTxt + live).trim();
-        box.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-    };
-
-    // Chup hote hi band — koi auto-restart nahi, sirf text box me likhkar chhod dega
-    rec.onend = () => {
-      isListening = false;
-      if(fab) fab.classList.remove("listening");
-      if(box && box.value.trim()){
-        box.focus();
-        showStatus("LIKH DIYA // SEND KARO");
-        setTimeout(() => showStatus("", false), 1800);
-      } else {
-        showStatus("", false);
-      }
-    };
-
-    rec.onerror = () => {
-      isListening = false;
-      if(fab) fab.classList.remove("listening");
-      showStatus("", false);
-    };
-
-    try { rec.start(); } catch(e){ stopMic(); }
-  }
-
-  if(fab){
-    fab.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if(isListening) stopMic();
-      else startMic();
-    });
-  }
-})();
-</script>
 
 
 <!-- === FAIZAN AI: HACKER UI v25 === -->
@@ -915,6 +761,164 @@ document.getElementById("camMic").onclick = ()=>{
 })();
 </script>
 <!-- === END HACKER UI v25 === -->
+
+
+<style>
+  #hacker-voice-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 84px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #050d07;
+    border: 2px solid #00ff41;
+    color: #00ff41;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px rgba(0,255,65,0.55);
+    cursor: pointer;
+    z-index: 99999;
+  }
+  #hacker-voice-fab.listening {
+    background: #002b10;
+    border-color: #00ffe1;
+    color: #00ffe1;
+    box-shadow: 0 0 22px rgba(0,255,225,0.95);
+  }
+  #hacker-voice-status {
+    position: fixed;
+    right: 78px;
+    bottom: 98px;
+    background: rgba(5,13,7,0.95);
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    font-family: monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    display: none;
+    z-index: 99999;
+  }
+</style>
+
+<div id="hacker-voice-status"></div>
+<button id="hacker-voice-fab" type="button" title="Tap to Type by Voice">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+    <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+    <line x1="12" y1="19" x2="12" y2="22"></line>
+    <line x1="8" y1="22" x2="16" y2="22"></line>
+  </svg>
+</button>
+
+<script>
+// === FAIZAN AI: CLEAN v27 TAP-TO-TYPE ONLY (NO AUTO RESTART) ===
+(function(){
+  const fab = document.getElementById("hacker-voice-fab");
+  const badge = document.getElementById("hacker-voice-status");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  let rec = null;
+  let active = false;
+
+  function show(txt, ms){
+    if(!badge) return;
+    if(!txt){ badge.style.display = "none"; return; }
+    badge.textContent = txt;
+    badge.style.display = "block";
+    if(ms) setTimeout(() => { if(!active) badge.style.display = "none"; }, ms);
+  }
+
+  // Find the actual visible chat input box (textarea or text input)
+  function findChatBox(){
+    const list = Array.from(document.querySelectorAll("textarea, input[type=text], input:not([type])"));
+    return list.find(el => el.offsetParent !== null && !el.disabled && !el.readOnly) || list[0] || null;
+  }
+
+  function stopNow(){
+    active = false;
+    fab.classList.remove("listening");
+    if(rec){
+      try { rec.onend = null; rec.onerror = null; rec.abort(); } catch(e){}
+      rec = null;
+    }
+    show("", 0);
+  }
+
+  function startOnce(){
+    if(!SR){
+      show("MIC SUPPORT NAHI HAI", 2000);
+      return;
+    }
+    const box = findChatBox();
+    if(!box){
+      show("CHAT BOX NAHI MILA", 2000);
+      return;
+    }
+
+    stopNow();
+    rec = new SR();
+    rec.lang = "hi-IN";
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+
+    active = true;
+    fab.classList.add("listening");
+    show("BOLIYE...");
+
+    const before = box.value.trim() ? box.value.trim() + " " : "";
+    let finalText = "";
+
+    rec.onresult = function(ev){
+      let live = "";
+      for(let i = ev.resultIndex; i < ev.results.length; i++){
+        const t = (ev.results[i][0] && ev.results[i][0].transcript) ? ev.results[i][0].transcript : "";
+        if(ev.results[i].isFinal) finalText += t + " ";
+        else live += t;
+      }
+      box.value = (before + finalText + live).trim();
+      box.dispatchEvent(new Event("input", { bubbles: true }));
+      box.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+
+    rec.onend = function(){
+      active = false;
+      fab.classList.remove("listening");
+      rec = null;
+      if(box.value.trim()){
+        box.focus();
+        show("LIKH DIYA ✓", 1500);
+      } else {
+        show("", 0);
+      }
+    };
+
+    rec.onerror = function(){
+      active = false;
+      fab.classList.remove("listening");
+      rec = null;
+      show("RUKA", 1200);
+    };
+
+    try {
+      rec.start();
+    } catch(err) {
+      stopNow();
+      show("MIC ERROR", 1500);
+    }
+  }
+
+  fab.addEventListener("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    if(active) stopNow();
+    else startOnce();
+  });
+})();
+</script>
 
 </body>
 </html>
