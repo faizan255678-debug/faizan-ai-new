@@ -1618,5 +1618,45 @@ srch.oninput=()=>render(srch.value);
 })();
 </script>
 <!-- /AUTOIMG -->
+<!-- === GPT_STYLE_BRAIN === -->
+<script>
+(function(){
+  const BRAIN_PROMPT = `You are a highly intelligent, natural, warm, and super helpful AI assistant (similar to ChatGPT).
+Rules:
+1. Understand the user\x27s exact intent carefully, even if written in short, broken Hindi, Hinglish, or English.
+2. Reply in the exact same language/style the user uses (Romanized Hindi/Hinglish -> natural Hinglish; Devanagari -> Devanagari; English -> clear Indian English).
+3. Answer directly first, without robotic intros or unnecessary fluff.
+4. Keep explanations clear, practical, structured, and easy to read.
+5. Remember the context of the previous messages in this conversation.`;
+
+  let hist = [];
+
+  function hookAsk(){
+    if (typeof window.ask === "function" && !window.ask._gptBrain) {
+      const orig = window.ask;
+      const w = async function(txt, raw){
+        if (!raw && typeof txt === "string" && txt.trim()) {
+          hist.push("User: " + txt.trim());
+          if (hist.length > 10) hist = hist.slice(-10);
+          const ctx = hist.slice(0, -1).join("\n");
+          const fullPrompt = BRAIN_PROMPT + (ctx ? "\n\nRecent Chat Context:\n" + ctx : "") + "\n\nCurrent User Message: " + txt.trim();
+          const res = await orig.call(this, fullPrompt, raw);
+          if (res && res.ok && res.tx) {
+            hist.push("AI: " + res.tx.slice(0, 400));
+          }
+          return res;
+        }
+        return await orig.apply(this, arguments);
+      };
+      w._gptBrain = true;
+      window.ask = w;
+    }
+  }
+  hookAsk();
+  setTimeout(hookAsk, 800);
+  setTimeout(hookAsk, 2000);
+})();
+</script>
+<!-- /GPT_STYLE_BRAIN -->
 </body>
 </html>
